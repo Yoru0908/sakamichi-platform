@@ -102417,6 +102417,61 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.7766635,
+          35.6291251
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:ef5ac85e28274a104ba6",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:ef5ac85e28274a104ba6",
+        "name": "Brave Point台場店",
+        "category": "日向ちゃんねる関連",
+        "subcategory": "日向ちゃんねる関連",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "Brave Point台場店",
+        "sceneNote": "【白熱】サバゲーフィールドを貸し切って、本気の缶蹴りバトルロワイヤル開幕！ https://youtu.be/NbqKlO5gUQI",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "日向ちゃんねる関連"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhrZCvUvAQNC14a4jpwQsjLasJjHvu24ZpP_181nDj8XgXPf-LN6LkMlxchfFGvoQM5_JwlAcE7XbjvaLyql9wDZHmYFODQk330rZf4gCDRfenQDuC1GgAFQFLYaFgzWVs8Hl11Jz1HoSN4ORyHHhsIADTdD8WpaTdj6gUoLavhPOQjlCIByGVXdVG9jBvPZJ68xaJuFLEEV30i7cmV371HSbuUwsbxoJa-cmF3VQ8fTVj5HaDfhADMvCU%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "日向ちゃんねる関連",
+          "tags": [
+            "日向坂46",
+            "日向ちゃんねる関連"
+          ],
+          "name": "Brave Point台場店",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "日向ちゃんねる関連",
+          "subcategory": "日向ちゃんねる関連",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.6978838,
           35.6701869
         ]
@@ -257396,6 +257451,124 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "大衆酒場 番屋横丁",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7006964,
+          35.6595049
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:e1aee72bc9940effe035",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:e1aee72bc9940effe035",
+        "name": "渋谷スクランブル交差点",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "渋谷スクランブル交差点",
+        "sceneNote": "FLASHスペシャルグラビアBEST2020年早春号松田好花ソログラビア撮影場所。この位置から西方面を背景に撮影している。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgbFzruzXrJL0V8BBBk1Wuo2MISbFJOIFrx5YZmUG5DASG6pjFpDv-JdL-z-zGccf2BSW6gvBgVppGV7fZYhQVU0qwR3QAK8oAcg0Q3riOsV9tGESR6lK1d6s77Fdi09L0AGwl6jIhv8j3Y0zgwuRnCTGw8dVZsKpq1Yt_9_cqvG8_WRnE1nulhXgF05gnlz06bjFGC7tou7d6-0_Hy0tDlmzWu_KITrcR-IyU9-bsYMUBONg2uvMHz5wc%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjbOfApyP7vA_F7o-r2k-g1FENCiNvTqQ2HBPh2LDkCWG7EjNefTYbOhWGJ70Eu0eXmfelcguKEM5EA5CZCgtIcbdjeD1VrFCobXeqkq4P2yAHYL8e875SgvL3Hs9OQ8tH5lltll6_RELNDrdXXWgQUdSte5lVH7Rn8MfjIIlNHkGkCECvOu9vFGUpKecdMzo44kw4-fi3EK5rO0xikeM5j7F2XMa-wGFej7wrobFvuBBS7Cd7zMohUCDk%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiO73B85dDLETMKbjy15yF57rph3Ec9CejTb9QjkIsQhP9JihJPVSr1DXhiVQDjty5GQlK4Frz-gGqSFDF7eydYeDXcwA8ZSNwAAQljFVq9cRgPNJGOsPdgTU_SYBPKtumtceGzdePXevdpAeDrBmjktQTARDN15OBrP4uGdxbEpSsBRXfqfucEwje3zyw-yIMsNQQTWbfv5ExcBnblcrv6nJvawy4CedEqxM5uU0j99Ef_FiRlsk8Oeio%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZipuXxfurUzDTDUH2S40dTbhrqk5YL4hK3h56AIn7TWV1mVVggcRaLqc9i_GTjARYk5he8CjuDeoS5_iFpe14Ia4YRW11aTGWbYhNx-G-PSc8IHD409df3UeOWQzBRrg_e2wtCw7KIsCJQEArzeZATGlj7um1qFwwVexLMSku8zNDd29H9ITeV6ywgGaDiWlsY0VWi8ZyFaSo02lp3u3Xt4bF9EUHfFypWHTo036Xzq4SfTIzJgQQ0uh30%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "渋谷スクランブル交差点",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6982039,
+          35.6466622
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:e700f8b4fc6437dc97b0",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:e700f8b4fc6437dc97b0",
+        "name": "inTHE studio nakameguro｜インザスタジオ 中目黒",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "inTHE studio nakameguro｜インザスタジオ 中目黒",
+        "sceneNote": "FLASHスペシャルグラビアBEST2020年早春号松田好花ソログラビア撮影場所。４Fの屋内スタジオと同スタジオ所在のメゾン太陽ビル屋上にて撮影している。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhMCITTJnp_ki3lfskodqzFcgCUSrxYBAIXwJKUeem-pq6QOnsUki2PuN627kNwhysvUrO1PKNYueFPb0hcR9IQdIHiadCJeXd_Cp8k-tF3Yx3v_FcQH02jDC0ZkA73uNA5vknE-F-hxGMdUYhXhKj21oW55w9yfT2x5cLHCqFyMdhaqmxG4r7JhM-dwvjGPYMPy_y7EpFOQ1tz5XA5utHWX2FAl1BxIUfSRp6GjMzi-xXO_LtVNArnars%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZipaaGZdokvOTBycx1HsSAakLZ9BicY0W3k-GHsBci6KvGZt6ciCS6NVLtJutcBUbudmKsdhyLVcTFmHzlfuGGkJmDCFIfVdikNGnTMHx6FXagHDLVGEV8T0A_MAJqKiIiq67FYL3PR6857R7qX9IbJzI7P92CrgSMQPSJ_WSK43D_tOPuOWiQWNIoliXXA9XiifKU8MNkOH8bhdtSo-OaVTxjUZ7qlVyZ69VmOIJJlgzgy3qVN0uPChFQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhFLuJxnZ4b4kCIE1Vnuhig4f7irwI7wAUhaX5HfbXM_yzw1TsyUgBPl4jge2JNUQdphotj8qsp39j25m5UdoJml0sdTlv7GMs7f3kTiFQgpO-QjSg-1LfRCc54AmOF3lCHQWEEoD_RUHV2NuUsuhx5gSulOu1dahZ5Idi2xPpZRLl9ofSx1GZpL9OEByWCkp2F3HUnrHEQ4K8UCgqKw_xLDiSJJ8Uioh3qD-v-L2pCMVP-kGAAkf51fWc%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZirYC88b_CZIDAe2AyDJYLNr6lhn7yX-d0zhS-pZ0k4kHnbBanN4KkXUbOnxzP-88ceXAnuu-YESOOgNgc7NA6UVwbATTP_lsrBNMN51Wt30flucjJSJke9F7hzUnkvdYTUJed4SYgJndvuiwoJqwnSd4B7THYkVrz0YcBS5_JKIWeok4NS3ECgWo6T9prjuurnegkgf5JyzPohSf3mhRapUC2EsT1bvuDcaTxxRMbzqcYWgeotH1gmv2I%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiA7-SRVVDDq47jOCQ5KZPa3rZt9NepH4zWmDQa42AMu93HdscsvjzHPzhxM_N4BMEeRhIfgl6PN5xHBhwXM9g75rwrKJT-1Af8jFWIKiG2i8wd050tE-hA0lOIEYxuKjixZDOvG50hHQqkl1S2Y59lAJJIb2vDV_sqGY-V_HApYVbOsq18rh8vaJiO8byorS15RdClEqyQm7a6_LLDli--341TfUAmU84BcLPmaljTTIxDuHWm7nlDBlE%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjTFGMAEhVldH2mMrHcofMzwkbBPNdg7pizp4Q1Ig-OZuYyxJuVEEZDD7m5TDSSlfirTSrfPLDrfXHlGZsT1W26d9hCBg52eUnQDKAnhlZhm4bZ2jJg0JIvCR19K3NUw8sX5i4RWGP_NtUDieR42KUcE69Q-1OBNgByEpCaUJslxu79_Xz-lyLvJgzTKtZXXTrhx26ZSU_P5Y6_9jGwrca6XBbgB-_Xx6ghcHN6AkYtKRp90kz3vUwTqiE%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "inTHE studio nakameguro｜インザスタジオ 中目黒",
           "group": "日向坂46"
         },
         "classification": {
