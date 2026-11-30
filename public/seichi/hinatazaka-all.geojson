@@ -257589,6 +257589,230 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.8047524,
+          35.7208155
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:21b97c3b2bbb5ac606a6",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:21b97c3b2bbb5ac606a6",
+        "name": "称福寺墓地西側の壁",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "称福寺墓地西側の壁",
+        "sceneNote": "2019.05.24発売「FLASHスペシャル グラビアBEST 2019年初夏号」小坂菜緒ソログラビア撮影場所(左下の自転車と一緒の写真）、貸金業者の看板と背景の緑のネットからの推定。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjpdbrQG5QUBRxIJmacWqMidhylE1eK0IJQXW-JCj-_f_GGf_AfhS_ugS1esyxJwBNA0u0jgkl0K1NP3a9wBNAGMAf43kw4dZepWBNOJh6eqxY9HmdPe4V8ZfPwr8Ihd6HcODCijdojt5eUpsH8a1hsRg23JS71LQExUhw5dJQmcoTAaCNceGZZ_F9vk7AjsQ39YrGX6HceRAz2nSRkXrfMVd6LQ8kWATiAkkkmDeieJQeTjlOnMlX_x7E%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "称福寺墓地西側の壁",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1060781,
+          34.8773992
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b754d0539aa85b58210",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b754d0539aa85b58210",
+        "name": "唐揚げ&酒場 いずから",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "唐揚げ&酒場 いずから",
+        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花が訪れた唐揚げ居酒屋さん。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg4asJD6EUDpS4icDRX5jdq0bKE4WOy1lrnrdJL4RhyL9hnFh-aiCvwulc0iScr01PAaS_icq2gRSZ92GGgpV5bydz0kF4ah8ylB_WDABnJiIzOGDlSFNiViaboLozYflQiJzqvGpjlX5EP8EnU2ikhVG66Wx72AER_y6SC9YQSSUkanjMTjW96JJwfrTkJQX9LpfiSctXAynWCcmKX53MHof-X__-6M1GEWHzWHV_9Cbor7o8tSOox7DQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgV3VcGVw26VguexpdXxxxZrxfytnUk4mwJ3P_MY_XIFpc8wsxB4AZiMkWIV81govG_7cXJnsrXJdgl3jPOpkyusQd4p20Y7U4OMHqyHpd3fbt88KgjJYrVq2cddfolY0Z2ZtdyYoJx-Rx_QMDmmuaUsAr3MnBCsFr7yQpt3YFQ0cKjR62b0oVEWO5HoONEn3BwLC6TFcfIUFHnf2UNDLsRpdkFh-bvB1gsRjLnY1nbAQCuhBd9jFJjWIw%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiWpwR3hew7I6UZ3urQzTrevT25--s3Tn20YURAnjVzezasXWgDDsa0w7AO5bRknMvt6DFEQxVUK12nOCrEzjJ2ZwZ1eBej0MRU3fvG0gDIF0TvcAWDTyH80pyR53VW7avm4nuLaTWFV6hgIxtlCjjBnZ-UxfaEro_97mxOJeOoGygleccEytXLKDYR_LX-FXRRZBsZAiwtMfa58zX4g_B_F26fvBbf1SadlQwadSJ9Bn25SRTeeHiBeTw%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhHTQB0_1lJJaDMD1MwEIszy7aqmeFusvGU4bpwXMXwTAGoyqMOAjFwV1qLvHN0mGZVrptoiLe6rtV3cd7ibFkLl6GYT4_ep0ycMwZGz0TFXFYeSsEfj7IODcbY-0_81vSD-PFP5li7J5_bb1lNhCfQ5KMIvUVzRUwmLitlrPBQje7fJveH7LMNYFjV94DzReST5K3QkaVZPRsatHnp8VlrGTWLC2LB4N3Zp2ZEpXiwvzXOw9lUMpCYS3E%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgsg5sUzFIMPHVsXGEMwoKowCn3Z1MT9w_WGlSSRPV1CSvsBFVHpzwgq4bNqfDSVX6ICZb9ljn98RT-ZlXIM1fmFRJhJT88HGf0u5OymT-ZnvbMp9dsr88aSyE6zgMYKxKnTzFKEkUnLxF5TorOmXl22_PrrRC1l1qQa0lzPAS3valsINtNuq7CqidSzQMSv4zRBG60ItsdtqEeyxv7SrNkx6rmBVrh7Vv7sziTY4I3zZ8uLWx0YcLIakY%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhFufZeU17bzFl7bIPyjvLxlq4rlFuR9ZySdoli3YK6o1WqcaQS3egTkUbtiCpYte-dt2Zgk9_VcBWkjM0TADBVKkSwlVrKoewITUr_5K_q7hJrt1v0ZEFRpndnmdqxARWBWzdDdB1qTJv3vSlEtF5639zT3TjQchiUzfta_6SHiX8ww_TZDztTzEFUz-9aMAhy3Fo2mCAoJaV_V7TAE713fHjnKuO5uNq2HwrDWPyeTULdStg6WGJJMAM%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "唐揚げ&酒場 いずから",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.0916882,
+          34.8579495
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:26d81d9d118b9b9a161e",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:26d81d9d118b9b9a161e",
+        "name": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
+        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花たちが訪れた、今回の旅のゴール。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhTkpYo6lgCqbznmJsECFJ6ibScrME4Qu2tP0Aol0S9fPLoQVZpIJsWMCv9uMTlELD_zsRAZDdBAUpb3Ax2eIv8mfCbzDfLIALxMEUBIHKxFBeuT8mxlR65wHxzaQfqcs0oXdkbcWA3wT0qPD5rqH-KhdtJa3-YB1znZTZAncnrwyVezcchWeHe5q1LkYDB6F_aH4SK7NqEIASWTDxiMofCq_Bo7PmIkINM2YZE084X3n6JN5xVuX6Z_IM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiD0VWkLqNhHT5StsUp3bYn9av29Jrq9ykLB51SuehzcqASlIHsSJpAUN_N7ogpSFMfNLMiKySn8CtczrT3N7w8mUvNSsdPxVDNuU2bcgAgGO2-HiQkHBmetHn-E-9KL36hO47e4oWqhP9e87Mk8Sk4SqkZlf1Bu0awHhOv7W6lThDObFBdQNCW6fbPBWuAQw10B83531yRzTq1QyJHoGsgMQaQIUduq79RcS0rpcplyHWHnEIgo7EjOTs%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.571256,
+          35.6218831
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:3742489a4effb8b6a0ff",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:3742489a4effb8b6a0ff",
+        "name": "登戸の渡しの碑",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "登戸の渡しの碑",
+        "sceneNote": "",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "登戸の渡しの碑",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.7228027,
           35.6124722
         ]
