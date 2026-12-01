@@ -37622,6 +37622,59 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.558659,
+          35.6294168
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:4c3456c9f99a86a96b49",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:4c3456c9f99a86a96b49",
+        "name": "カリタス女子中学高等学校",
+        "category": "ひなあい関連",
+        "subcategory": "ひなあい関連",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "カリタス女子中学高等学校",
+        "sceneNote": "#223,224,225「メンバーバラバラ大作戦！軍団対抗真夏の大運動会!!」会場。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "ひなあい関連"
+        ],
+        "images": [],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "ひなあい関連",
+          "tags": [
+            "日向坂46",
+            "ひなあい関連"
+          ],
+          "name": "カリタス女子中学高等学校",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "ひなあい関連",
+          "subcategory": "ひなあい関連",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           129.0675706,
           32.8636497
         ]
@@ -156613,7 +156666,8 @@
           "映画・ドラマ・TV番組・雑誌・新聞"
         ],
         "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjLg9nBk1_eYHG9LwVNE1JoHdPYT9QrMIg17mrQvW8gMVPZg1Wckc3ojINh8zFrYRbt95QAGbaMdxAfwM69evDsYjxuGqO9c761UFrwpocTDqUIeeEAif3NHa3vU6xRhSnCA5rcsZkWoipfbglN5mVG9g7zyFKsOyUbCMZmFFdMpIu9_uKhSKt_KTY7q_plN4xRtfZZkzNMbo2e7DSuLTXN51v2s7Sa_b94SJ10_ZGn2tftIae17OslivU%3Ffife%3Ds16383"
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjLg9nBk1_eYHG9LwVNE1JoHdPYT9QrMIg17mrQvW8gMVPZg1Wckc3ojINh8zFrYRbt95QAGbaMdxAfwM69evDsYjxuGqO9c761UFrwpocTDqUIeeEAif3NHa3vU6xRhSnCA5rcsZkWoipfbglN5mVG9g7zyFKsOyUbCMZmFFdMpIu9_uKhSKt_KTY7q_plN4xRtfZZkzNMbo2e7DSuLTXN51v2s7Sa_b94SJ10_ZGn2tftIae17OslivU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhuvbpCmQ3Dhz9x0EvvFCWtDgP7t6ktKEox9cpxOUcsrXv8hJXfpwH3V5Rm_3RwFujGx1mIM3a0pjlRBPU1eslpRhOsKjFgT_ibfCJk7FYOsnAx5X7gah8ep5BAEq-zw28s05vVjp2Lf8K_FP-h53Dk53Jwz5J6tMXaf94bpY1aG_yfdbY2Y3RCsCblRuHydzgwMaO4vZJV9qZCA5V6VX2-RyNt8MO2UHZMzBNMT8YfWHcYyV09nchEDGk%3Ffife%3Ds16383"
         ],
         "members": [],
         "source": {
@@ -156626,6 +156680,62 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "称福寺墓地東側の壁",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8047524,
+          35.7208155
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:21b97c3b2bbb5ac606a6",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:21b97c3b2bbb5ac606a6",
+        "name": "称福寺墓地西側の壁",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "称福寺墓地西側の壁",
+        "sceneNote": "2019.05.24発売「FLASHスペシャル グラビアBEST 2019年初夏号」小坂菜緒ソログラビア撮影場所(左下の自転車と一緒の写真）、貸金業者の看板と背景の緑のネットからの推定。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjpdbrQG5QUBRxIJmacWqMidhylE1eK0IJQXW-JCj-_f_GGf_AfhS_ugS1esyxJwBNA0u0jgkl0K1NP3a9wBNAGMAf43kw4dZepWBNOJh6eqxY9HmdPe4V8ZfPwr8Ihd6HcODCijdojt5eUpsH8a1hsRg23JS71LQExUhw5dJQmcoTAaCNceGZZ_F9vk7AjsQ39YrGX6HceRAz2nSRkXrfMVd6LQ8kWATiAkkkmDeieJQeTjlOnMlX_x7E%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZibk4QMCYcLqfL6hCQ62WaJwkmY2u9XCt9vOVEosWQ0Ag14BN47LCBxiBIPjp2lrzbJ7YjaKTS_76Pw2c9FPslYDZLrqIFY2_QCJIyMgYi9f7IUZJO3Ox8AD30sDTeSvzzuL4elCLcaU2ysIC9fbuYPi5-IZC9ie6grMwUJITf08xr3yzUG5jVeHGvz6ft16Z788g05__EQJn2KhynWs2M-ICh81q6NAO-BRtRxkt-PLF1azqveHeXVTBA%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "称福寺墓地西側の壁",
           "group": "日向坂46"
         },
         "classification": {
@@ -158478,6 +158588,64 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "青海南ふ頭公園",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4872194,
+          35.3110893
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:11f3a6f9a15a6393b736",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:11f3a6f9a15a6393b736",
+        "name": "江ノ島駅",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "江ノ島駅",
+        "sceneNote": "2022.01.15 O.A「土曜はナニする」で長濱ねるが訪れた場所。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7tNSsWLGFpDmW1hdfMsS1WDqrpukdquuHZnQZbc1iQmPyBEfrXb6bhMTmBQLrXGTBwKP-zm4jxNNxyfUpPBXqvrdIIEcgz02e8gLLKi_-rbSxcmuwmxcf_P20X_erGgJF5y6PVtRT2RI7ekXA5Ds3dWFhNxfvSP5SljiVOBOcfOibYwlAU6uastPMKyPkrlY4W897xipGGnicuTrwL1j9xTnjijTE2mUuM4vMZKrFIojd6ms36Y9FPbUc%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7uZVy5517T6vEjZijJLX-6_bhrZxrHdnEtQcta7eyLR0gdrIWuBSo3AaWqVWlOS6RzlRiV0YiqsazlO3w4PcFAYjYR3_oVB652kDH00j65nJzAz6mDn6eiiMpibe29eI7YqCmcjRlK9-1H-z4idmHW9TIb46gu2d1ut4zz2BguXWPwIyTAbpq8ic9QFh72n071Yy8K4565d72eNfnnUCUWP4C7eL5_6i9yi9-mNBa1V3eKiUqe7QFG54Q%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7fVyA6zRGGp7e8JaJc4AMMUPRi0ng52KNLzMhfFIYlGbkhT8zpEUZYDySoRNIPQ-IXpBWCPk-BRZeAdExpYo8wuDCuNkeENj3HNy23RyBKaGoli5gXtObhO-adCoGOH0cDMNIpfgZaiYxil9SHi231S4ue9dgTHCXRRdq7oXkxvKRbtTP6j8skxpxgMuJPwiw61gRA4NHl8SqiqfCPTlDJRjKFqP7odSKSD6NP44k91q2_-QjnmRqPDTY%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7h06UijrAR-vt4hzemrqJBlCEyxlFlDBYwbw0H3TcOABnjtiLypRyf2ssc4gYLLEep9m5nz6rEx_TPSsDiFGXC8oFGrSd0-9jrYviJZTgSXPoDIAPQiH85zIwl5gHCyzoZ0tOCPNW7AwYr32lSKkCXC7F-ITQtZANtAugW8lTrkSsObAUUAUboApP7egMwOVheBb-WCeyYD2RJJ5cPnIPHYLlKMb9gJD8i6y32mRufZP_Zx7wHHSa3Djg%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "江ノ島駅",
           "group": "日向坂46"
         },
         "classification": {
@@ -160724,6 +160892,62 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "みどりの村吉田口バス停",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.990808,
+          36.0328197
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:d9cc7ad150dab0ed02c5",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:d9cc7ad150dab0ed02c5",
+        "name": "巣掛トンネル",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "巣掛トンネル",
+        "sceneNote": "2023.02.27 O.A.の帰れマンデーで齊藤京子たちが道の駅の看板を見つけたポイント。しかし道の駅は3.5キロも先だった。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6Ag_BXXr32NqKQu_gE4sUt_tWZ4AMrHSVAe7m62fRRuQwvXl3odJOy7Zff2LjIPGdIoI__7UvdFyqIv-PrQZ3CaOYrRXq4TonYF5OKrUuDGsrDyeRPCeTLExRIVrijSH3JrNyqQzI5vTXb2F2RAEoXWvm3ApWGmGjMzypLWzMB6eExva1xjRcXLQN11miqvfGBUXLHZUBQHMYr5FtdUMLE2faWjjSEVOiLVmnXsxfkV--4QHR7GTWEyiM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7qNu1yW6bFRLzp8N1RMrjwyk_K-ps7HaRXbplfv8VD7H_K9nuMmwCEDjTnGq1pubqnBLvQaqbGWevr7-aM0Ia8trwprCHIl5LNV7Z7jaQFJZ4vmVzYVtwWtcdluF8eWGP0m1w4pZSE4qSUaU1_CbBzIHPPSl16whdS_O9whYNHDi82R8zRboy4QEbaUB2y42bgDHGKM40NgxEsFLDZ5RWjRCqNkv24oc3tuOxcxMeEYNlejw5nyIzFGEE%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "巣掛トンネル",
           "group": "日向坂46"
         },
         "classification": {
@@ -165594,6 +165818,177 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          132.4786847,
+          34.3863688
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:ba561d89420b32bfdd2b",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:ba561d89420b32bfdd2b",
+        "name": "（有）森一芳園",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "（有）森一芳園",
+        "sceneNote": "2024.04.27 O.A.「日向坂46竹内希来里の地元できらる」#4のポスター掲示をOKしてくれたお店 https://www.youtube.com/watch?v=w3bezMLc2Mg",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6Xpi5ziobbHpuJOGy5hD3u8HeWY8dfK3-JQS4A3-rlxgu0L8YXGNO-SYBvUn2FKZol6EH5ukcbir6OpBruJqI5zfpmlTdaxJbYJ4rH_FRk08mUpdn8H3byOOPDJQGDhKhTK0Z0f-EiUQq9zczlcKB-KEF4fRfPGgJuT6pWZatV44lxrplDeZoO1YOViLZmDbfe_93tyzSf3T73tMk2KpsbY8NY_C28FY5YTs7KY2Yh_AcvGzN9DrmPhHQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4J1qdGmV0eEV5ql5CH9wIP48GfH_LVzpvnAgCtZ3zrTsOPlYU7NTYNXWjIEm4z3fIzqBWRxD3VB8EculpfUa9t2pxmTcn4qZPtSA3YiscLiFzdfSkatTeYvbsH3ljihyodN4gxnfMPMNcal0f8un52etRWtuaX_EjaZykG21916JVPxGIk5Zk_AO8olPRmvqdc8qs_kZmKdTnsnPL60xiRpT9TAOXbGcTbOLMSsFxZhxEq24AM8DsU4VE%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4B0yFCGQtWMubS7U4QraflVaoHWuNRglF6Wh2IoCDJh3cIiuP23aJpnD6odtG7QmIhTtNt1szh3pR1HLwM_vYuYfhuzqAnXWi-ywGKplEXi9x2KAglrxYV6x_RSRgWCzWQr6uQsY9grJ92-bqokx--VfkBEhexl6eZwgXoY6D9XI6t001hDCY72_mITvDUfIv-VjS5FxU3fnsk1v4dqNJ1rbQOf9TIUVLxXAuzrU4YHJupwf_TUA_xx7A%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4pVkzr5qZMd_oeTDf2QrDbR3FBy-jEjruTrjTZQzmkZwAMhj5o2Y2-I2vmt4KLnj5zvIyNxWSdCAqMUs0Pj1X-62X2t67dUQtsdzNMBChPTrs56ES9NHWh_hT_LpGNQVJIupvqyhsmoxZxGZ0oyxV4EM1j9PXi273_7kbMdWDCl3XGYMzPFdbDL-N4uDtLcm0b2p2ZbFS_zHxkKad8qWGqaM-oprja31xRZPySMbF8IrAkS65U_ko7CGM%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "（有）森一芳園",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.4775334,
+          34.3849989
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b854e821517974bb3ea",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b854e821517974bb3ea",
+        "name": "カリッジュ 段原店",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "カリッジュ 段原店",
+        "sceneNote": "2024.04.27 O.A.「日向坂46竹内希来里の地元できらる」#4のポスター掲示をOKしてくれたお店 https://www.youtube.com/watch?v=w3bezMLc2Mg",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4vucAXcAHga6LrRyRtm_J3GLeRwSKr0WrV32GS1TTben-YNTm3GQM4YiTE2EuoHhcbmm-qgPzld5Pad1Gg5NsnJD7fnzi62tCAYpQ6QOmVQH5N2FCz6cJvrdoO-H8frIGA9dL8NQSiWi3Ywl2zO6DVshoLkP9F5lxI2PnbRMSkhyYlopaNGuYmMciu-QxZzwXvWOy2_j6q5PFHFAonwvQXwsaJ91zcymK-Ss-EAx5urkfQBCgdDhn4Ujk%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7aOVelrJ8NwwnQXhGA5WmA-HHzm6l-cz-_hJcNbbWLu0x_gm7G-fjdhKFv5Nxwjz2D-jIPkN36kjqNe68VnaMMC0oiBTj9hA2sx04r4YBCnRoZbwy8ntHHXkkJ_TVYno-4khve5DdCH3LDZ1eyodHgmtcB-b1Deq7BGTml95mfDKmumJt6-wyao5dmu6Azlc8Ne_NARlyDILJqBO-CDL04m_tmeSN7j1wWMxchQYLXgBa5alXk6niA9Iw%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "カリッジュ 段原店",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.477554,
+          34.3849386
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:848a53103a2ba270a660",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:848a53103a2ba270a660",
+        "name": "force",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "force",
+        "sceneNote": "2024.05.04 O.A.「日向坂46竹内希来里の地元できらる」#5でポスターを張ってもらったお店 https://www.youtube.com/watch?v=LH0BGKIt6dg",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR69bxjl4RUZXXp91zTj-UxJi1N9CPzf97BAa9IId9gNNDRIoURJPlv5EHj9puPD8YTwON35GsizC8L6p0xTfXRsFhn3pO12asDaSmtkOUXXaCdeBNmgksBvybl-ukd6V7w56EyGtlws97cBPPiYTxYvkN0WP1dvM3EFIHE72Md1oO-vMxP2YtiALMdw_H2HoOeGkNG5Eqx7UsGckc3RRQXsMcPRXahJLmrjYwrpUv5CacXc_GcIcUFBl7M%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR46IwPy6CdoMygWznokXSdqPl1LoGPE_e2_Hvi2rBEcMf7p77mGFikV1ZcECEyih1zlbI4Fjnn37ODJVQeigrHpJOlj0tPHeFwep23x7xOLkCEC2y7eqvk2ta6Jr2HelAbbO22ePkTVO1FfMuuR65jPwXzjQqRgB1A1yCq-JsrR-CtqiNnfmZ6OdyGmuFc7oMXIeSCkxYBSdpsJL38NoCFrfT2itzRnCx9PZWAmMpKeGQnzC2ztBLHzfGA%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5WScJmoVzewHgZiPU6RmnGc7Ugr5WHSyJdI0zjZ887gprp8WXuWCzIVxLxwBQHTa5tp_EOGQDYufs9xRYa_EAe2N3_VYKNv6NHzSXDNekvW8BQBMOc9PcZnryIzA3_A67A7ZmYdSZxhDqZscM9x9dnpEnhioxZFk_LFrE19J-iYCoM5j7laoMl-zHWJyUyrO1Zimq6SMcPj1TXJmTPip12RckzIzPX7-wMPrrNMDA0-3DZTc-gXgrhZIM%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "force",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.6454807,
           35.3364711
         ]
@@ -169316,6 +169711,70 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.6499597,
+          35.5860722
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:57a0b2ddea30085406c0",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:57a0b2ddea30085406c0",
+        "name": "等々力球場",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "等々力球場",
+        "sceneNote": "2024.11.25配信『けやき坂46＆日向坂46 BEST MUSIC VIDEO COLLECTION 2015-2024』CMの撮影地 https://youtu.be/Z4rfoxNZZvc https://youtu.be/3DkGBgPjmEQ",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4Rofw8tCXudsmJUPZHS3Rvlx9DW0sY-tG2OcvRPRiRPigLJ7UBZ9McwSJez5I3FZ1dM0h2cq11fTjFY50Ug_hArsweDMpSKh9yqSWC4uKkSUG9TRGHc3w0kEIXm-xknzY2Civ2swrcCtN0IpMVu4cgdLC2e9Rtt9q-MOss2tjJ_C8tCaqAO_HrTlWXY6hfyKkygH-QV7fv_cZA9XjvMXSntMETWzXWkdCWcyxO_Z8jGf91maCdz6S6OXM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4yunpzeBptTPsKkBfJ9UoeUBf4-POPkEAXpY-YueIVXWJAHMfZOWBtEfZVSuUKYmTHMV16zQCeMhJHWEQv18Sxsz2otnjH_FLe78P_05CNgv4dNryOFiPSCrmaXqGJkvvfiIry4f1GCWktF8zoiHLwDiPMdbc_zuLSaNY7SYZEcuiehJ5zND5FOgtVrcteJ1icpPOgoyeYc1leo6m1w_4PgQ8AlEklzrOScbLhinnIBKULzzl0zzELe2M%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7YyuPKV-6wctJ67b3dxMMREuZL_m3sL_SGhtkkOj9xr2urqbMu_p_Se_z0je5m7dl9uB0cHg3W6BADlokuWXTT_giv9LAqEfTcdvb-VuqJr_SNldwQye3x5Z8N7KNzAwOm2bDfyOs1-pKvcAbZaz01gr387gQjaOE8CCInEd5xwewNNQ5aQMTfcKWeMSKKyofLrTahYyeMx_4Bx95Mrsu5i10v0MdOwqH1PIfo18JQsEUjkA9JpXOC8Z4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7jaZl7wN_4lbCF-mxla7Gyniif90dDwoEIfNT7OpGB0H4u6rkVGac3ffuYCjdgupjyFdmSEYxdKlqVFXDlPVD1Y-fbeCt_-PH0DIEotr7JZGVQTo5p0p8QDBfmIi7oYX9MSqvyTIeqrkPPmvS_W0O6qqpjuyDAsjeqbEXlQZCN47SJuvd_3BwBfx4jzEGWNawc-DEkoyalkxeQLm4YMs68BaUNlJ0lFc7R-rK6plx_PMYlSECLMElMaS4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5aeqcOmVLnt60e6Ulg6kX7i-vnVxXFs9bDPaI-uOoFNRquoUwvxWbqTojh1t0f915Aqk4ofnqdNxXBH2iueLVe7GbtaYjfgVGFcPyErNnsKzjzfJFgBOvOdnU9OpqsCcI6LJmC82NzPoDlveensln4u1ByusRCiqntD3uPqzoxELZqU2sMFiljwvGUqGrj-fjt0yFI7QUpvU5GSOex8bJ9gHG47lz3DnWC07RIZpZ-IZrFqaHBgE6epdU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6vwb8TAtnKUeEpBxr5eGBXGWb0-C-n1M-VGpR2zwVEN1k5Z6BOM63pCZWl1YJEEXJe0HHcEX0iqKy7l00Vty0ZGwW-cGT_ucfv2WGOqC-Ya5jGC4hllXJFBxNnFtKlGOCKaUGaQhDZQgfmz-GzzVXlj87g0ff189YN00-vhggrtoZy-lNUDWx3lWCDa9Ql743cK280mlhcQaLPhBeSRzWyvtWU8pJgPYCXnXkkfEjR3RLYeMEgJqJZabw%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7Kgx1SDaOBfLjlDMPaan_HvfnTKNpgo0HljJdDZRu-_jXyurOat18rIHSlRX3D3aWRTElDE4S6lejZ6rDd7WfNUvU_DWvS2hyEsO81sqv0UP1OA9K43zFYPmLdQvuvkcgWOk4X3bVLBfv1nuvUEcslT3yLJwGQEYnjc_wkbfzVE1jlH_VuF71OWffq_sVV8WeFNvGhcg_YygCTwk04ldfIsWDdSzzXo2pd7af_PriKse6lqQaqwk9tTMc%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6ZPkR1ohV_aNUbwC-o6fBg2uVDEFx5khIgg3s7pFWgnedyjWaK7zpvg4E3P_DGlnfHhY46Zeow7eORg7gSa9H1kwNUO8HzjpDHm-994yiiua5Ha0j1Y2PcWs_LM7JJ8fMzgYvQWKXtA13KJNurvo91V26eeiyPhRVX5X4fVBh-g-pj-IvHvP5mql47ZOGaqwIDpCXOnAlFNRWy4BaWx6S6S3JDRdi4Hi4uBxvvbtqxVY_icTXfkfVj8bo%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4cluZC8H2z7mMhP9feHKrXPjihK3xuysdsBnKNfhxF6A91AnSGLx7hNrSrpjZXqskOIVvz2TN0RcNr6JtnAjGZK1qfONOO-mF6yHpyOB_FGaKZCftTGnBoUOvlDxA6Atnv8PKhPflYsERtlkyN9fs0iyHCLeobggxYqD_lAlq7Hs2bA5RTF3LaGqTGt38xCGrTXdlSHwVrQxspQ0TWMqioUVvI0kAiDRPPxwJqqDdd-8RYKByckoAHBZg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5tUC4boYHghIVf0LTZz4LvX8s7SMOXBks52FkENymPkH9qdQNyGfh607i8-Ry4VBY5pg32S9IqyhQqOU0XEkwr1cjnZT6EF6ZKGv5uFZ23IEns0dZcXyc5IXvxtZ_OS52kr0WK_b3FYPrghG-5XJLSNB-cqSMujuq7MsH8j7S0D1E73Y_ADZEZ9TxEt8es9sGLDkd-M2eY20uxLCeW0BFMswAO_mVIevPppB88WcdISRbK7GyA-9Sp1uY%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "等々力球場",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           141.3351319,
           43.1130532
         ]
@@ -170263,6 +170722,469 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "悟空茶荘",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.9188414,
+          35.1206655
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:b8552c0755e125a78c7a",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:b8552c0755e125a78c7a",
+        "name": "神池（三嶋大社）",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "神池（三嶋大社）",
+        "sceneNote": "2025.02.15 O.A.「しずおかごはんが食べたい！」で髙橋未来虹と山口陽世がオープニングで立ってた場所 https://www.sut-tv.com/program/shizuokagohangatabetai/?archive=18",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "神池（三嶋大社）",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.9146689,
+          35.1194963
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:73e0e612c6f6786412a5",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:73e0e612c6f6786412a5",
+        "name": "和カフェ 兎月園",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "和カフェ 兎月園",
+        "sceneNote": "2025.02.15 O.A.「しずおかごはんが食べたい！」で髙橋未来虹と山口陽世が訪れたお店 https://www.sut-tv.com/program/shizuokagohangatabetai/?archive=18",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5sQvsk4C-lX6hWHzZiuSPL4ZmYosfpbXUC4WEADGhij2wEAykixBbAMiJ4Zh8JdjXvXCsw7_HBTLFf_wKguV5Q90vKZcM2gE1ssjV-inU-xWzRyNMOggpnnNsDU0b--6RcuPSJu5VzOASdY48qcJXrJQWm9Sng4_Ks3J8nlNjnzc0nPMrtZxPLIX46AycKr2czNIfFTew7F6qxdnxo0FI4SZXL1O5JOlwIjkVhAftQ-S077w9t5OjPvT4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4jTSwlDcpe7bY0hguuYFw7WR2chJawMjifqhLizK_-ecT4b3UyzQRUOYhKJBICkz2UVieKnp_M7mWQH3eWkcR7PgP7RhHynH34a6PEOT8PykDj2xO9mSw0nE7p5HmgKDLjHSQRXxoO9OT9gxgiNv9s1QLokPX06FqRp91pRILLP0BKlf9EXroIy4fpA2KDj6k9Zt110yU4WNf5NYbdh3-7Mi551KtGEBK6YztWSZ0oictzbrIZiJWAdkM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7awLId0-EPArlJbfE8hJAueDfTnnHFS1EDKZ9S25jSvxYaGpTETDnRPr_OwMRYhkL9cJ2Gp4juXriJQEcO1ZLQ2W9LefsumdYqfXGkU4j_A_ceLHoHl5jEnEJmKmxriM6PzqvH-iRZhI39fkButxVPacHQ4riG9vUnxeP43oxB6WEmdwZrNeZ-DOBeov8GBml7TYbnCMEOzs63euO-1-joUqphdK-cxhGg8P0wFm0XKmT3XRv50KlG1sU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR66NE94I7e14gF4WJAWVs2pkTdWlSk4yiucf1biib0U6LZjmNbif8YfImfFKr5S26Tj_bcnDWNq_6yEU3rqCv6tiCVYfRi8vfr5WsP6SzCUdkNCqidNDvzPzkvHk0IgGCgctdGKyDjlUdibO4Z466s-sDRt0ms3PmNpXclnQofVcTkuq7saUoFp5zPBg0Gkkh-baSrvPSsiqiLtM20bJ2Moe_MNPf6NT-QzB85eRhziC0ZOylSgYqfNPsg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6HWhRV16ccOcn47ihu0eml9WShibiRhnHpQl8Czr9x9f45p9kc9k1qmO9K3bqmTaHXBAK2t5DMoV5sxnl-OcajuiDW0IPD7ywdiOnUPtkQQoBDtVr7bZ-f58xt8FwdQ3PuV5-xhRkeTlqLfKDW4d_cHpCMpH8-HEspnJP5_ZBk4SgIPcLiqpEQ7tvUlhGqGHIuLad8HxCdBu-Y-UwzPAjVd-WpRubAVy3OAh4xeITfekBvvNl7JrgQ4bQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6TUCmXGveDNZWpdVVZPuYhs_TuGZ3Pa4IBeWrPd_VZi7aqjekVjoW7ydLZlod2mQoMXf5NIJxmrPRrlZEGVw8EWuV2z-h3XcHv0v0wc0Y0DemnrCPnQsRBEPiYfYB6FSt4Tsx9ZoMfnFWr-fO8aL8rGwkIwd8DwUYaY5-uM_rsT7hLaolMZsG7srmZQ8ol87bZPBSBUT8oxpAfirC12u3LtqNyXK66Xg2zqRY0CzEqldcvM1ixb25wKOg%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "和カフェ 兎月園",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.9182649,
+          35.1201193
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:dd84d9737f6359a59bf3",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:dd84d9737f6359a59bf3",
+        "name": "三島 食彩あら川 丸平",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "三島 食彩あら川 丸平",
+        "sceneNote": "2025.02.15 O.A.「しずおかごはんが食べたい！」で髙橋未来虹と山口陽世が訪れたお店 https://www.sut-tv.com/program/shizuokagohangatabetai/?archive=18",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7XJ79aS9WZSwXsRhZcqwbcdWuP04WKHicrmktwehzTl6vn-EQf54dwzyClKUTrJyYzsv-NdUZz28K8xLhEa-LvtBux_b_fTsY-cEpr7LwibTO3f2Is9_jxx0hTKCXjGioEfr5HDmoDNN0Aqu8UuC89LSz1844ucccW6yKbPuVkFd4eDRG6hBaSsupwu_pIasRKUFYTUc7LO8cbHUrFcOcln7qJPbpQj_bVDTpoooXeb46jPkgKNQC5Xmw%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR50xl5l1bFKBEs97S0HfCYJ5l64v8ZRwYTC_YE58C7ynRFzCsDUunWMZSn04usTEkGth3y7hBo1JE6xfA_gAcZSE7py1mPLNe3Q9K9ZPQxyJpuIB8iiExIiGGJ58MTXrJRYLXHXPv87TdxC2HL8x7U3cpuJC1L8LQZ6mB9Y5v8wOBZ2aVx5lFtPa2AZVkMTwsU2agczAOosr4ymz663vSpafKWKZ910Drewp--i6N9r4pN15GA5lwL4HUc%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7kWMk8V6ywVboVskPWLNQZNr1FUJ2jZ4-CUuRNkmthLdjRJ7hDFtJrewvY0-yj_y8QHGpeC5RErTtoCgM62IL1jVIzNuEiiyor605N-2kQuPO8rAO-U4kik6B1KYNjBGKw09iXOyh0dizhi_ppAVlYHFMas2C72zxcEnX0tCUP5IWOEL44qtWeNLEihOOWRoYyIVQWnQDXiURJhbydFY-R0hihGtbRevRxMcQxTWLq9_2-MBUCmSjXbvg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4U-M5MaeiBatRJr0cHxoPJ3JiOeLVExp_pg8kSKdvYqO1woR0LzzunNVP0cSC4dHdZ2t9OjJIimAiRWcgFQXy-O3zULfFlgLa6z33X0ZAfe9PdyWBFbOPinY64WzbzCVafoGEg_-8pk3ncR73Psh-MgPdf10DJTtgQkAxtZvzJ1ic8todivbYZcyaHwQfNUGFGhJGBdzmpH9zi-99SlHkAdZSL9zeowTNJbcokZNKIK0NtGiJODgfRj-k%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5dwsetztl8cHGNih8GJx5KW79VJk3UffZHpV9nL9m1UQarr6GHEUhdN9vb3GACUpwk0efkgE8BklakLr2wXGsMvJ3wd1SZ68f9Pc9otbxZen93eldd1b5lJLOSzMOWutPj9HTgcVALUa8mfpWPiGdiiEasHPwEyNmP0hR-YBStxLqvoGSGV7WeIl8J0jKwvuYg8tsXyw_j9pfcAI9vQwCMNuNoxptUqohcnzIhk--60q8khRjBGSJmfuM%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "三島 食彩あら川 丸平",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.8565537,
+          35.1064307
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:89099a241894361b028c",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:89099a241894361b028c",
+        "name": "ハンバーグステーキ そよかぜ",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "ハンバーグステーキ そよかぜ",
+        "sceneNote": "2025.02.15 O.A.「しずおかごはんが食べたい！」で髙橋未来虹と山口陽世が訪れたお店 https://www.sut-tv.com/program/shizuokagohangatabetai/?archive=18",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7x2yNfentw4wv1120bxhmOcAtzKfG992PMa-Cy92XeSkgXTJZsDSPYNVTOpCxAezvJ4sn1u4kJLPFk-wtjBvwBq5Og4gd84LlEp0prpy4Peojk15E-CD47hwVZ0V_673VUK93SRuwRJv4nb1y8_7JmjYTD4OEZjVpC0AxKHFcvhBlRonV2F-HyZq8_XEZYr6cuQ22cBilrgxX9_OxouRcBg7KLx77Cs_HVX6lAg3bBTJER416FUokNzoc%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5xgJ7b538ZWkNYqN6ppe6ZzkmtT3dHY3yJy71SZLvJDgZI4aeB0OoaMRe6sico2eCIWJcoOJq3mj-14KXfF4tUl2mhn3SKktGR5eLW5fov-Wip4bLadw-tHL8dUUcLkqXqAM-Dthcki12viDrJ0wiPbt_h5JKMLSDbXRqpvb_ttKk0y4ow7MWccNnAyLrFXX48vfJOo-5TIicD-HmpzmcRTR5ngoio5nKqVllETAdmADYiOFp3_KPDu4g%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6Rw0oNgtNp4YOstGIwWqpxTze14MHUHsLHtI56LM58ynfHxO-WLutlKXYFFVqw5yP3D5pnhZpstR1cXifoTfeZf-eh_IqKeov1Xua_nExmFr5mpoDbD8xBNWij3TnwiWNBx1CW5BrDh4gXjYc-d29zOmtIKyR5mgH6LJ_Gc10ut2gyzoEeisx9S-qYk3lUqhAig6phxkHgajG8AMayc_xxHpH7-LEAtcFRPzd7tDfiu-adQ5lgMKwwD48%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR646o9aRJkDLnp29-8G9zUdteZZbC_FN8GeMaNGCFo0goNJHGchemb756NXmSS8n-OrjuIJ1gakVx90l1iioMe954zDHiUxLxTgeaKcEb1GzIl2tgAYF2lwSEjW-r_6IIQ8DrVBGqulod3dWzGz2UV0MpnG-bwTMN3JpR-FoDXCYF6p2hyNuA7b3ud2PJFBwLUy6-ln9zaBX3BCRnaD9Z2NGUnjGNKpFhpFMzZp9XFhxva5EgPH9q85mv4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6xCTLtAffochedv6tMVFXvVB7GggjIznPwnhznYZ5s8LrzusbQTgBNfGLsBHl0bFqsKI3vrokGDgHlPBHbxffgipChexTLz-Qdm2KlwuHIyX_ka5ac5_CSzuo77PoOlQT_yYSuZhG4wPKsAq4R8n9gX4jkXGsJ3jPrYbjqoV9BpGE7FoAEYxv_IbT2T9_KybEZ3ipOteigLa4su8TzVEOng8x0rU2zWYahJLpidW_ErW8SpJoH02fJ9Fg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR67M4OtuMRvPZPm24YHioTIEy5boiuUmLo_l9O0G04DQdIYMp0-eGxtHUm6rSTbDN-fkQbiePVxaClGVZ5Hldk-3_lVktrzP57jfyo6Nbo7PY6706ePOtS2oSAqaC0b3Ih8Mo50lqrFMJKPv4BI0i5N27rjRUbi6DHrcrUPQjEOyZ6wJhdJ-Fw1l-_-Mt3rF6sly1fgdFkx_LjL7yt3JztnM6jTsSVI_dti0M0AS-r4dmdNbE6_O0mHnts%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4wEIn0FJghFzD5cvbcmm_BFiSqA6Us7roT1u1e8KhaBHGOxuTQa1MQAVF9h2BwSZ6j5MXhedPDUvEVyHWeEbr07a4UyvmGSxITk6d6CWLP0RPM_QpCY-7kurDbLJzWLeqzaX3SVaouSal_wEciAP2svmyBZH6RdsE_HW_gH56kIRw8KJw3iKHNLKxHDcnTXrc8kedfzxlOe4yPAVWASS7IOIgQZsHRF_R8G7N0Oo01sMchkYXuFMbGVUA%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "ハンバーグステーキ そよかぜ",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.8579701,
+          35.0839084
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:a0497156a9ee490cad3d",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:a0497156a9ee490cad3d",
+        "name": "港八十三番地",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "港八十三番地",
+        "sceneNote": "2025.02.15 O.A.「しずおかごはんが食べたい！」で髙橋未来虹と山口陽世が訪れた場所 https://www.sut-tv.com/program/shizuokagohangatabetai/?archive=18",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7Hr1oPdBU66HYZPfUgFXL8l7GRxJxkaz3sMmtNh3-0T09leT2AJB5HhtN2uwGYH-QzmlozX7EbAuepRupuP9RXyQ9szGuMBtRtVvtr278suluFMv1p7SGAPo9ziSplmNu0t5KoAAFcL6yFJ_Yk-A-l2Iu3PAi85UWDpPIjbrIDPdr7ut_d3sudwNez0Zd5DDUoZqwniyU_KUCN0qtlAu6uZCMDtdCDiko5V5ExiMbvGdBBUWEyOPCIeeQ%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "港八十三番地",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.8581967,
+          35.0840434
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:eb30b6b363ddaf887455",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:eb30b6b363ddaf887455",
+        "name": "沼津港深海水族館",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "沼津港深海水族館",
+        "sceneNote": "2025.02.15 O.A.「しずおかごはんが食べたい！」で髙橋未来虹と山口陽世が訪れた場所 https://www.sut-tv.com/program/shizuokagohangatabetai/?archive=18",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7h5Pq-MrSLCgPDFnY2Nb8cZeFdtlQ1TrBhzB5XPbTE9hFRXfmJQ9iuBIy5RGAgfiUvAqVTTfNnMTnWrOeQcl0vtUpKYC13ogZ15rnIXzA4yFRz0krg6611-1HcAT__qNIJJqHxqHY0U2Wdv7Q9y-7xwtpy4HfnoS9eZXRUtcRdPuFn_V05ZrAmB6JRqSuGSCy_bXpdZvh4r35rVnHi38nmVts6MZK2G7tVliJ1KOrIZSEPujiKthPdRq4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7ah7aydlvg2aY8rSxpGPrpOA1BGfTlaIksIPCt-YnIgMvNO8BQYgo5IQ5lyKM5Nv5LLcB6a984obPfg25qpVCxFlRayyk759CqUXaVpSAqdtNXd1XSOenZ16O_tesQh6v6rWs77tMj3xrgyA2BmXQeqIBIG2vmqAAIRCOZOH8yQmRwIgWlUujjv2IAutep2lUSS53mW0zVznHvuwJbw1MFsi2JSV45wZBXfsUfrLz4wEs-H5vK1Ppt5o8%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4PyFd0feKFYuEo3ZpBh0p7u_Cwv38VUNZIovmLEHv131xia-boP1lWT0CznObMqfq_3K6zlJDsX6B05S8Je-3PWWG9YvXnNmfzeEW5_iKLkfUU4UjH9E4j0DT8JW4AKNcx3xpAoJf_3sD--ZiQvcALFAh7figtrgbfdCfxnYtIP5ECCg6VScYV3F6hDUmIyQ0shLmy10of2UZasC-Gq8lLieqQ3-NmdtH1G3btCr6sqXlBXmLlqW7qkc0%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "沼津港深海水族館",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.8581039,
+          35.0844011
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c8add459329cf78ff574",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c8add459329cf78ff574",
+        "name": "Bakery La Torretta (ラ トレッタ)",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "Bakery La Torretta (ラ トレッタ)",
+        "sceneNote": "2025.02.15 O.A.「しずおかごはんが食べたい！」で髙橋未来虹と山口陽世が訪れたお店 https://www.sut-tv.com/program/shizuokagohangatabetai/?archive=18",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4GhzMVCwLbKMdTm9fRB9tu3SuFv7MfV9V071s8MCL2OeesNk-OdDwVtsu8_1QNTQ35edP_2gK2o7xit0WvGdiRymWD7Dgkg8gyQrvTmQ89XgS2UXiuhVBfomuravS2tNDZ5xMOFrI5G9OvnOOcWEsyjjX8C_1IvRQqXoTDIFoYdrNmy1JjUXu4Dnq5tTPuRaSdz6VwPWNnFP9eHaqcXUsy4Y3Ty8na847oRyNdTT3Z6fNyE0b8WYFR6O8%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6k4zqGB9KrYGybzE9oe6YAifwom2BatYyrA6tBE_hyxLW_4DJQpiyrfEF0VGFQbjJ8XpCnjSpjOaFMtkKFWmEUE0SbhoRcAmVeioFCSnP7bTcq-rkKDinZ9S3va9rOe9qYt37B9kj10NGGb9IKKtVIoIgtEKo4H4tlIkZ8GUGxQT5eTH7UrsVsp3MM9XcmvFRHnw8CrOgw1xIMeunNRA56Ot_TduEYOgBnU1tNpqas0ndd_IiHbHxmD0M%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6NihqPYjnRlkVY-a0_0a54DzknNbQutYauysbt8oOBcZXWgVP-Df6kRWUVlAiPpOF-PRJL6zSQnlYE_ED1HJscQJqDoil1nEoxGl5FrE5SPxl_6DyHdz96Mo26D1U7JKUMxRhJp37X8cIHI0LoIe3fENOKXA8wIiIzxyeh9iNrXKRMCfIEMOmkztRvp-wkDFR5kU87L4EAUPoWr9p_Ccuxa1Pt80AoJHVAqtBxJPVKMecZmj0LVH-6nxk%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "Bakery La Torretta (ラ トレッタ)",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.8581943,
+          35.0838374
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0b6f63ca4ee2b04229a9",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0b6f63ca4ee2b04229a9",
+        "name": "LOCO MARINO COFFEE（ロコマリーノコーヒー）",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "LOCO MARINO COFFEE（ロコマリーノコーヒー）",
+        "sceneNote": "2025.02.15 O.A.「しずおかごはんが食べたい！」で髙橋未来虹と山口陽世が訪れたお店 https://www.sut-tv.com/program/shizuokagohangatabetai/?archive=18",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6QdbAps_RkObo9IuVVsc2d91r8jZ91XhuBMTJ7d7MjGBE26OwCA7PRuJGWzJp6eCMgJFo146PRuwGX7YnKKqJ7DRwnnTnWPlL2rXYCkA62XFt-3FVJy1GtQg6XL_yvRAg36V9QZJEgJqn1avsRWuPo99M9LO8ngVNr6SvCOUtwSUiN8hD9G68QKUFL7AkF34BfYi6FSz58iuFRK6ZPO4CLLVd237QPs_1AJRswT19tiKbNB2DpCaWVOO4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4wpMA-DYdh8oaqfTYzWgZAyXCEI9PoR-Nw13R5VRJF7o8U_vjReCO5AaEvefTX_rvZqxn3tMWMQZmE8vMUtGYFwaUkewTWGBhWoNfnGXsYsqIu6Ueh2bCXgSDEtPnHRk5ag8lRX49xUBg6mMyCeUBuYRF17GNgptAhu3hPgLuDvV-c8KgF2PPvy7yFEiDUNd41LkFIxuvyTQZ7VaDA7d-RKcPNpdpd0bG-jM5NiLKzUkEHM85SW6syIVg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5YluAqgbGMZ6eGfmYQgT7mCRGoYQqcp2KCLeHeDx7Vd94NlfhPl4lGoo0-0V_PRwfo63vsklYp5zYrRpnl5jZny8gFMMT2zkRblBwZf5nT6pVnuzM9ecjS7oMEflAuwlDvparpw9tS6HdT-05ffjNV5atoH-bJ2z2jcso4Xj1R2Z2magza5i4-leOCm3mP3_uZR34scLtHyVVNS6Cx1dmkS6KSPS4gXrU8zXvIV8Yl0qMlv_8_8iy-j3w%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5mOWmb--cnuibWcVdAgMckKEtXfx01OI_qtRifS6bYFVtdzR3mnaJaoVX_rFY5SlPmsSIm-5kRKHielBy3n5-WuUrj0fWXTu-V8gOG9sEmE_-HzM4cNavW7Ox3yxg1jv__axPtVc1fb0saEC1K6oyQD_AHbcLcX2-q-95RHRkeVGUig8rXzVfcXGCz73wl6dbS3L-meITOOGUZo7luejnSp7BicTx0oj5azxCNuqRAB6qdZf64C8cTCgU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7shamMZLnVgQNlQyb96_LAwxUIwJKWv9BWwQzXCbLggou-ncG71x6qiAIy-RONgZlThaAquQRBtssS2FxzP__DCzQvaPA_v8Hifvggm7wzEsdF63_RbTV7vg5ck-d5EI7HDJp7ZjZionwCbNi8U2EJaCJ6xZSj7ol9No8zzsdxKbMZogjJsQjdz_gH2sLX9DmJryybLWLlu0c6vdKF5tE9_TIdaDCLgHOEodmyaOFjpoc29JXHQSmoNbY%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7pmSrqEZJSfYLmB16zZUrbWmf3TJkfmcK-Wu3igJFPwIbk5ZQpl_ON02fCmtXlDAHp0YYachte1I8g9dehmX_InZ-9npX23OC9jNOcCKKbW_XW14adChqgl2SimfE1P8DmEnOog3xQXdrlkyqxlQhAvEcQRBGWYYS4Uj-Cv72AkA-APqgE83fdhu_om87TJpgm1TA3jr-3b_CYlrs8uUOJc52bG9SAG8_tUggb-k6588XSWWR4q2VcQ1c%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4YfjMTeBD9yclK8jMAll8kcdzbR0osk9m3n7yCORdYxFn0_JIGnGMO1ehnlhF8368q_p-cuHYWAvkOX84m5WpXSYHANAHO2ulO6irQbWNgETWTTTQd0_40ut7PZXH_gyJLUtcMlHzzGG12sqMc5cE77MjOPnORPthLORIbJOdezieeBV50zmtgCtrSXxjMj15nAiZV1THyOrIG5uJ73c9ji0h7RrRy2Sk4hpcvUbHN1zRxGJ5Pjy8fXkI%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "LOCO MARINO COFFEE（ロコマリーノコーヒー）",
           "group": "日向坂46"
         },
         "classification": {
@@ -179324,70 +180246,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.6499597,
-          35.5860722
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:57a0b2ddea30085406c0",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:57a0b2ddea30085406c0",
-        "name": "等々力球場",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "等々力球場",
-        "sceneNote": "『けやき坂46＆日向坂46 BEST MUSIC VIDEO COLLECTION 2015-2024』CMの撮影地 https://youtu.be/Z4rfoxNZZvc https://youtu.be/3DkGBgPjmEQ",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4Rofw8tCXudsmJUPZHS3Rvlx9DW0sY-tG2OcvRPRiRPigLJ7UBZ9McwSJez5I3FZ1dM0h2cq11fTjFY50Ug_hArsweDMpSKh9yqSWC4uKkSUG9TRGHc3w0kEIXm-xknzY2Civ2swrcCtN0IpMVu4cgdLC2e9Rtt9q-MOss2tjJ_C8tCaqAO_HrTlWXY6hfyKkygH-QV7fv_cZA9XjvMXSntMETWzXWkdCWcyxO_Z8jGf91maCdz6S6OXM%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4yunpzeBptTPsKkBfJ9UoeUBf4-POPkEAXpY-YueIVXWJAHMfZOWBtEfZVSuUKYmTHMV16zQCeMhJHWEQv18Sxsz2otnjH_FLe78P_05CNgv4dNryOFiPSCrmaXqGJkvvfiIry4f1GCWktF8zoiHLwDiPMdbc_zuLSaNY7SYZEcuiehJ5zND5FOgtVrcteJ1icpPOgoyeYc1leo6m1w_4PgQ8AlEklzrOScbLhinnIBKULzzl0zzELe2M%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7YyuPKV-6wctJ67b3dxMMREuZL_m3sL_SGhtkkOj9xr2urqbMu_p_Se_z0je5m7dl9uB0cHg3W6BADlokuWXTT_giv9LAqEfTcdvb-VuqJr_SNldwQye3x5Z8N7KNzAwOm2bDfyOs1-pKvcAbZaz01gr387gQjaOE8CCInEd5xwewNNQ5aQMTfcKWeMSKKyofLrTahYyeMx_4Bx95Mrsu5i10v0MdOwqH1PIfo18JQsEUjkA9JpXOC8Z4%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7jaZl7wN_4lbCF-mxla7Gyniif90dDwoEIfNT7OpGB0H4u6rkVGac3ffuYCjdgupjyFdmSEYxdKlqVFXDlPVD1Y-fbeCt_-PH0DIEotr7JZGVQTo5p0p8QDBfmIi7oYX9MSqvyTIeqrkPPmvS_W0O6qqpjuyDAsjeqbEXlQZCN47SJuvd_3BwBfx4jzEGWNawc-DEkoyalkxeQLm4YMs68BaUNlJ0lFc7R-rK6plx_PMYlSECLMElMaS4%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5aeqcOmVLnt60e6Ulg6kX7i-vnVxXFs9bDPaI-uOoFNRquoUwvxWbqTojh1t0f915Aqk4ofnqdNxXBH2iueLVe7GbtaYjfgVGFcPyErNnsKzjzfJFgBOvOdnU9OpqsCcI6LJmC82NzPoDlveensln4u1ByusRCiqntD3uPqzoxELZqU2sMFiljwvGUqGrj-fjt0yFI7QUpvU5GSOex8bJ9gHG47lz3DnWC07RIZpZ-IZrFqaHBgE6epdU%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6vwb8TAtnKUeEpBxr5eGBXGWb0-C-n1M-VGpR2zwVEN1k5Z6BOM63pCZWl1YJEEXJe0HHcEX0iqKy7l00Vty0ZGwW-cGT_ucfv2WGOqC-Ya5jGC4hllXJFBxNnFtKlGOCKaUGaQhDZQgfmz-GzzVXlj87g0ff189YN00-vhggrtoZy-lNUDWx3lWCDa9Ql743cK280mlhcQaLPhBeSRzWyvtWU8pJgPYCXnXkkfEjR3RLYeMEgJqJZabw%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7Kgx1SDaOBfLjlDMPaan_HvfnTKNpgo0HljJdDZRu-_jXyurOat18rIHSlRX3D3aWRTElDE4S6lejZ6rDd7WfNUvU_DWvS2hyEsO81sqv0UP1OA9K43zFYPmLdQvuvkcgWOk4X3bVLBfv1nuvUEcslT3yLJwGQEYnjc_wkbfzVE1jlH_VuF71OWffq_sVV8WeFNvGhcg_YygCTwk04ldfIsWDdSzzXo2pd7af_PriKse6lqQaqwk9tTMc%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6ZPkR1ohV_aNUbwC-o6fBg2uVDEFx5khIgg3s7pFWgnedyjWaK7zpvg4E3P_DGlnfHhY46Zeow7eORg7gSa9H1kwNUO8HzjpDHm-994yiiua5Ha0j1Y2PcWs_LM7JJ8fMzgYvQWKXtA13KJNurvo91V26eeiyPhRVX5X4fVBh-g-pj-IvHvP5mql47ZOGaqwIDpCXOnAlFNRWy4BaWx6S6S3JDRdi4Hi4uBxvvbtqxVY_icTXfkfVj8bo%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4cluZC8H2z7mMhP9feHKrXPjihK3xuysdsBnKNfhxF6A91AnSGLx7hNrSrpjZXqskOIVvz2TN0RcNr6JtnAjGZK1qfONOO-mF6yHpyOB_FGaKZCftTGnBoUOvlDxA6Atnv8PKhPflYsERtlkyN9fs0iyHCLeobggxYqD_lAlq7Hs2bA5RTF3LaGqTGt38xCGrTXdlSHwVrQxspQ0TWMqioUVvI0kAiDRPPxwJqqDdd-8RYKByckoAHBZg%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5tUC4boYHghIVf0LTZz4LvX8s7SMOXBks52FkENymPkH9qdQNyGfh607i8-Ry4VBY5pg32S9IqyhQqOU0XEkwr1cjnZT6EF6ZKGv5uFZ23IEns0dZcXyc5IXvxtZ_OS52kr0WK_b3FYPrghG-5XJLSNB-cqSMujuq7MsH8j7S0D1E73Y_ADZEZ9TxEt8es9sGLDkd-M2eY20uxLCeW0BFMswAO_mVIevPppB88WcdISRbK7GyA-9Sp1uY%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "等々力球場",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.4731059,
           35.6234405
         ]
@@ -179815,177 +180673,6 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "ロイヤルガーデンカフェ青山",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          132.4786847,
-          34.3863688
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:ba561d89420b32bfdd2b",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:ba561d89420b32bfdd2b",
-        "name": "（有）森一芳園",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "（有）森一芳園",
-        "sceneNote": "竹内希来里の地元できらるのポスター掲示をOKしてくれたお店 https://www.youtube.com/watch?v=w3bezMLc2Mg",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6Xpi5ziobbHpuJOGy5hD3u8HeWY8dfK3-JQS4A3-rlxgu0L8YXGNO-SYBvUn2FKZol6EH5ukcbir6OpBruJqI5zfpmlTdaxJbYJ4rH_FRk08mUpdn8H3byOOPDJQGDhKhTK0Z0f-EiUQq9zczlcKB-KEF4fRfPGgJuT6pWZatV44lxrplDeZoO1YOViLZmDbfe_93tyzSf3T73tMk2KpsbY8NY_C28FY5YTs7KY2Yh_AcvGzN9DrmPhHQ%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4J1qdGmV0eEV5ql5CH9wIP48GfH_LVzpvnAgCtZ3zrTsOPlYU7NTYNXWjIEm4z3fIzqBWRxD3VB8EculpfUa9t2pxmTcn4qZPtSA3YiscLiFzdfSkatTeYvbsH3ljihyodN4gxnfMPMNcal0f8un52etRWtuaX_EjaZykG21916JVPxGIk5Zk_AO8olPRmvqdc8qs_kZmKdTnsnPL60xiRpT9TAOXbGcTbOLMSsFxZhxEq24AM8DsU4VE%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4B0yFCGQtWMubS7U4QraflVaoHWuNRglF6Wh2IoCDJh3cIiuP23aJpnD6odtG7QmIhTtNt1szh3pR1HLwM_vYuYfhuzqAnXWi-ywGKplEXi9x2KAglrxYV6x_RSRgWCzWQr6uQsY9grJ92-bqokx--VfkBEhexl6eZwgXoY6D9XI6t001hDCY72_mITvDUfIv-VjS5FxU3fnsk1v4dqNJ1rbQOf9TIUVLxXAuzrU4YHJupwf_TUA_xx7A%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4pVkzr5qZMd_oeTDf2QrDbR3FBy-jEjruTrjTZQzmkZwAMhj5o2Y2-I2vmt4KLnj5zvIyNxWSdCAqMUs0Pj1X-62X2t67dUQtsdzNMBChPTrs56ES9NHWh_hT_LpGNQVJIupvqyhsmoxZxGZ0oyxV4EM1j9PXi273_7kbMdWDCl3XGYMzPFdbDL-N4uDtLcm0b2p2ZbFS_zHxkKad8qWGqaM-oprja31xRZPySMbF8IrAkS65U_ko7CGM%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "（有）森一芳園",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          132.4775334,
-          34.3849989
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b854e821517974bb3ea",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b854e821517974bb3ea",
-        "name": "カリッジュ 段原店",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "カリッジュ 段原店",
-        "sceneNote": "竹内希来里の地元できらるのポスター掲示をOKしてくれたお店 https://www.youtube.com/watch?v=w3bezMLc2Mg",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4vucAXcAHga6LrRyRtm_J3GLeRwSKr0WrV32GS1TTben-YNTm3GQM4YiTE2EuoHhcbmm-qgPzld5Pad1Gg5NsnJD7fnzi62tCAYpQ6QOmVQH5N2FCz6cJvrdoO-H8frIGA9dL8NQSiWi3Ywl2zO6DVshoLkP9F5lxI2PnbRMSkhyYlopaNGuYmMciu-QxZzwXvWOy2_j6q5PFHFAonwvQXwsaJ91zcymK-Ss-EAx5urkfQBCgdDhn4Ujk%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7aOVelrJ8NwwnQXhGA5WmA-HHzm6l-cz-_hJcNbbWLu0x_gm7G-fjdhKFv5Nxwjz2D-jIPkN36kjqNe68VnaMMC0oiBTj9hA2sx04r4YBCnRoZbwy8ntHHXkkJ_TVYno-4khve5DdCH3LDZ1eyodHgmtcB-b1Deq7BGTml95mfDKmumJt6-wyao5dmu6Azlc8Ne_NARlyDILJqBO-CDL04m_tmeSN7j1wWMxchQYLXgBa5alXk6niA9Iw%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "カリッジュ 段原店",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          132.477554,
-          34.3849386
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:848a53103a2ba270a660",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:848a53103a2ba270a660",
-        "name": "force",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "force",
-        "sceneNote": "竹内希来里の地元できらるでポスターを張ってもらったお店 https://www.youtube.com/watch?v=LH0BGKIt6dg",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR69bxjl4RUZXXp91zTj-UxJi1N9CPzf97BAa9IId9gNNDRIoURJPlv5EHj9puPD8YTwON35GsizC8L6p0xTfXRsFhn3pO12asDaSmtkOUXXaCdeBNmgksBvybl-ukd6V7w56EyGtlws97cBPPiYTxYvkN0WP1dvM3EFIHE72Md1oO-vMxP2YtiALMdw_H2HoOeGkNG5Eqx7UsGckc3RRQXsMcPRXahJLmrjYwrpUv5CacXc_GcIcUFBl7M%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR46IwPy6CdoMygWznokXSdqPl1LoGPE_e2_Hvi2rBEcMf7p77mGFikV1ZcECEyih1zlbI4Fjnn37ODJVQeigrHpJOlj0tPHeFwep23x7xOLkCEC2y7eqvk2ta6Jr2HelAbbO22ePkTVO1FfMuuR65jPwXzjQqRgB1A1yCq-JsrR-CtqiNnfmZ6OdyGmuFc7oMXIeSCkxYBSdpsJL38NoCFrfT2itzRnCx9PZWAmMpKeGQnzC2ztBLHzfGA%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5WScJmoVzewHgZiPU6RmnGc7Ugr5WHSyJdI0zjZ887gprp8WXuWCzIVxLxwBQHTa5tp_EOGQDYufs9xRYa_EAe2N3_VYKNv6NHzSXDNekvW8BQBMOc9PcZnryIzA3_A67A7ZmYdSZxhDqZscM9x9dnpEnhioxZFk_LFrE19J-iYCoM5j7laoMl-zHWJyUyrO1Zimq6SMcPj1TXJmTPip12RckzIzPX7-wMPrrNMDA0-3DZTc-gXgrhZIM%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "force",
           "group": "日向坂46"
         },
         "classification": {
@@ -181109,469 +181796,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          138.9188414,
-          35.1206655
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:b8552c0755e125a78c7a",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:b8552c0755e125a78c7a",
-        "name": "神池（三嶋大社）",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "神池（三嶋大社）",
-        "sceneNote": "静岡ご飯が食べたいで髙橋未来虹と山口陽世がオープニングで立ってた場所 https://tver.jp/episodes/epf8nhdvkf",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "神池（三嶋大社）",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.9146689,
-          35.1194963
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:73e0e612c6f6786412a5",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:73e0e612c6f6786412a5",
-        "name": "和カフェ 兎月園",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "和カフェ 兎月園",
-        "sceneNote": "しずおかごはんが食べたいで髙橋未来虹と山口陽世が訪れたお店 https://tver.jp/episodes/epf8nhdvkf",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5sQvsk4C-lX6hWHzZiuSPL4ZmYosfpbXUC4WEADGhij2wEAykixBbAMiJ4Zh8JdjXvXCsw7_HBTLFf_wKguV5Q90vKZcM2gE1ssjV-inU-xWzRyNMOggpnnNsDU0b--6RcuPSJu5VzOASdY48qcJXrJQWm9Sng4_Ks3J8nlNjnzc0nPMrtZxPLIX46AycKr2czNIfFTew7F6qxdnxo0FI4SZXL1O5JOlwIjkVhAftQ-S077w9t5OjPvT4%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4jTSwlDcpe7bY0hguuYFw7WR2chJawMjifqhLizK_-ecT4b3UyzQRUOYhKJBICkz2UVieKnp_M7mWQH3eWkcR7PgP7RhHynH34a6PEOT8PykDj2xO9mSw0nE7p5HmgKDLjHSQRXxoO9OT9gxgiNv9s1QLokPX06FqRp91pRILLP0BKlf9EXroIy4fpA2KDj6k9Zt110yU4WNf5NYbdh3-7Mi551KtGEBK6YztWSZ0oictzbrIZiJWAdkM%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7awLId0-EPArlJbfE8hJAueDfTnnHFS1EDKZ9S25jSvxYaGpTETDnRPr_OwMRYhkL9cJ2Gp4juXriJQEcO1ZLQ2W9LefsumdYqfXGkU4j_A_ceLHoHl5jEnEJmKmxriM6PzqvH-iRZhI39fkButxVPacHQ4riG9vUnxeP43oxB6WEmdwZrNeZ-DOBeov8GBml7TYbnCMEOzs63euO-1-joUqphdK-cxhGg8P0wFm0XKmT3XRv50KlG1sU%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR66NE94I7e14gF4WJAWVs2pkTdWlSk4yiucf1biib0U6LZjmNbif8YfImfFKr5S26Tj_bcnDWNq_6yEU3rqCv6tiCVYfRi8vfr5WsP6SzCUdkNCqidNDvzPzkvHk0IgGCgctdGKyDjlUdibO4Z466s-sDRt0ms3PmNpXclnQofVcTkuq7saUoFp5zPBg0Gkkh-baSrvPSsiqiLtM20bJ2Moe_MNPf6NT-QzB85eRhziC0ZOylSgYqfNPsg%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6HWhRV16ccOcn47ihu0eml9WShibiRhnHpQl8Czr9x9f45p9kc9k1qmO9K3bqmTaHXBAK2t5DMoV5sxnl-OcajuiDW0IPD7ywdiOnUPtkQQoBDtVr7bZ-f58xt8FwdQ3PuV5-xhRkeTlqLfKDW4d_cHpCMpH8-HEspnJP5_ZBk4SgIPcLiqpEQ7tvUlhGqGHIuLad8HxCdBu-Y-UwzPAjVd-WpRubAVy3OAh4xeITfekBvvNl7JrgQ4bQ%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6TUCmXGveDNZWpdVVZPuYhs_TuGZ3Pa4IBeWrPd_VZi7aqjekVjoW7ydLZlod2mQoMXf5NIJxmrPRrlZEGVw8EWuV2z-h3XcHv0v0wc0Y0DemnrCPnQsRBEPiYfYB6FSt4Tsx9ZoMfnFWr-fO8aL8rGwkIwd8DwUYaY5-uM_rsT7hLaolMZsG7srmZQ8ol87bZPBSBUT8oxpAfirC12u3LtqNyXK66Xg2zqRY0CzEqldcvM1ixb25wKOg%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "和カフェ 兎月園",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.9182649,
-          35.1201193
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:dd84d9737f6359a59bf3",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:dd84d9737f6359a59bf3",
-        "name": "三島 食彩あら川 丸平",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "三島 食彩あら川 丸平",
-        "sceneNote": "しずおかごはんが食べたいで髙橋未来虹と山口陽世が訪れたお店 https://tver.jp/episodes/epf8nhdvkf",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7XJ79aS9WZSwXsRhZcqwbcdWuP04WKHicrmktwehzTl6vn-EQf54dwzyClKUTrJyYzsv-NdUZz28K8xLhEa-LvtBux_b_fTsY-cEpr7LwibTO3f2Is9_jxx0hTKCXjGioEfr5HDmoDNN0Aqu8UuC89LSz1844ucccW6yKbPuVkFd4eDRG6hBaSsupwu_pIasRKUFYTUc7LO8cbHUrFcOcln7qJPbpQj_bVDTpoooXeb46jPkgKNQC5Xmw%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR50xl5l1bFKBEs97S0HfCYJ5l64v8ZRwYTC_YE58C7ynRFzCsDUunWMZSn04usTEkGth3y7hBo1JE6xfA_gAcZSE7py1mPLNe3Q9K9ZPQxyJpuIB8iiExIiGGJ58MTXrJRYLXHXPv87TdxC2HL8x7U3cpuJC1L8LQZ6mB9Y5v8wOBZ2aVx5lFtPa2AZVkMTwsU2agczAOosr4ymz663vSpafKWKZ910Drewp--i6N9r4pN15GA5lwL4HUc%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7kWMk8V6ywVboVskPWLNQZNr1FUJ2jZ4-CUuRNkmthLdjRJ7hDFtJrewvY0-yj_y8QHGpeC5RErTtoCgM62IL1jVIzNuEiiyor605N-2kQuPO8rAO-U4kik6B1KYNjBGKw09iXOyh0dizhi_ppAVlYHFMas2C72zxcEnX0tCUP5IWOEL44qtWeNLEihOOWRoYyIVQWnQDXiURJhbydFY-R0hihGtbRevRxMcQxTWLq9_2-MBUCmSjXbvg%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4U-M5MaeiBatRJr0cHxoPJ3JiOeLVExp_pg8kSKdvYqO1woR0LzzunNVP0cSC4dHdZ2t9OjJIimAiRWcgFQXy-O3zULfFlgLa6z33X0ZAfe9PdyWBFbOPinY64WzbzCVafoGEg_-8pk3ncR73Psh-MgPdf10DJTtgQkAxtZvzJ1ic8todivbYZcyaHwQfNUGFGhJGBdzmpH9zi-99SlHkAdZSL9zeowTNJbcokZNKIK0NtGiJODgfRj-k%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5dwsetztl8cHGNih8GJx5KW79VJk3UffZHpV9nL9m1UQarr6GHEUhdN9vb3GACUpwk0efkgE8BklakLr2wXGsMvJ3wd1SZ68f9Pc9otbxZen93eldd1b5lJLOSzMOWutPj9HTgcVALUa8mfpWPiGdiiEasHPwEyNmP0hR-YBStxLqvoGSGV7WeIl8J0jKwvuYg8tsXyw_j9pfcAI9vQwCMNuNoxptUqohcnzIhk--60q8khRjBGSJmfuM%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "三島 食彩あら川 丸平",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.8565537,
-          35.1064307
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:89099a241894361b028c",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:89099a241894361b028c",
-        "name": "ハンバーグステーキ そよかぜ",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "ハンバーグステーキ そよかぜ",
-        "sceneNote": "しずおかごはんが食べたいで髙橋未来虹と山口陽世が訪れたお店 https://tver.jp/episodes/epf8nhdvkf",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7x2yNfentw4wv1120bxhmOcAtzKfG992PMa-Cy92XeSkgXTJZsDSPYNVTOpCxAezvJ4sn1u4kJLPFk-wtjBvwBq5Og4gd84LlEp0prpy4Peojk15E-CD47hwVZ0V_673VUK93SRuwRJv4nb1y8_7JmjYTD4OEZjVpC0AxKHFcvhBlRonV2F-HyZq8_XEZYr6cuQ22cBilrgxX9_OxouRcBg7KLx77Cs_HVX6lAg3bBTJER416FUokNzoc%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5xgJ7b538ZWkNYqN6ppe6ZzkmtT3dHY3yJy71SZLvJDgZI4aeB0OoaMRe6sico2eCIWJcoOJq3mj-14KXfF4tUl2mhn3SKktGR5eLW5fov-Wip4bLadw-tHL8dUUcLkqXqAM-Dthcki12viDrJ0wiPbt_h5JKMLSDbXRqpvb_ttKk0y4ow7MWccNnAyLrFXX48vfJOo-5TIicD-HmpzmcRTR5ngoio5nKqVllETAdmADYiOFp3_KPDu4g%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6Rw0oNgtNp4YOstGIwWqpxTze14MHUHsLHtI56LM58ynfHxO-WLutlKXYFFVqw5yP3D5pnhZpstR1cXifoTfeZf-eh_IqKeov1Xua_nExmFr5mpoDbD8xBNWij3TnwiWNBx1CW5BrDh4gXjYc-d29zOmtIKyR5mgH6LJ_Gc10ut2gyzoEeisx9S-qYk3lUqhAig6phxkHgajG8AMayc_xxHpH7-LEAtcFRPzd7tDfiu-adQ5lgMKwwD48%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR646o9aRJkDLnp29-8G9zUdteZZbC_FN8GeMaNGCFo0goNJHGchemb756NXmSS8n-OrjuIJ1gakVx90l1iioMe954zDHiUxLxTgeaKcEb1GzIl2tgAYF2lwSEjW-r_6IIQ8DrVBGqulod3dWzGz2UV0MpnG-bwTMN3JpR-FoDXCYF6p2hyNuA7b3ud2PJFBwLUy6-ln9zaBX3BCRnaD9Z2NGUnjGNKpFhpFMzZp9XFhxva5EgPH9q85mv4%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6xCTLtAffochedv6tMVFXvVB7GggjIznPwnhznYZ5s8LrzusbQTgBNfGLsBHl0bFqsKI3vrokGDgHlPBHbxffgipChexTLz-Qdm2KlwuHIyX_ka5ac5_CSzuo77PoOlQT_yYSuZhG4wPKsAq4R8n9gX4jkXGsJ3jPrYbjqoV9BpGE7FoAEYxv_IbT2T9_KybEZ3ipOteigLa4su8TzVEOng8x0rU2zWYahJLpidW_ErW8SpJoH02fJ9Fg%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR67M4OtuMRvPZPm24YHioTIEy5boiuUmLo_l9O0G04DQdIYMp0-eGxtHUm6rSTbDN-fkQbiePVxaClGVZ5Hldk-3_lVktrzP57jfyo6Nbo7PY6706ePOtS2oSAqaC0b3Ih8Mo50lqrFMJKPv4BI0i5N27rjRUbi6DHrcrUPQjEOyZ6wJhdJ-Fw1l-_-Mt3rF6sly1fgdFkx_LjL7yt3JztnM6jTsSVI_dti0M0AS-r4dmdNbE6_O0mHnts%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4wEIn0FJghFzD5cvbcmm_BFiSqA6Us7roT1u1e8KhaBHGOxuTQa1MQAVF9h2BwSZ6j5MXhedPDUvEVyHWeEbr07a4UyvmGSxITk6d6CWLP0RPM_QpCY-7kurDbLJzWLeqzaX3SVaouSal_wEciAP2svmyBZH6RdsE_HW_gH56kIRw8KJw3iKHNLKxHDcnTXrc8kedfzxlOe4yPAVWASS7IOIgQZsHRF_R8G7N0Oo01sMchkYXuFMbGVUA%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "ハンバーグステーキ そよかぜ",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.8579701,
-          35.0839084
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:a0497156a9ee490cad3d",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:a0497156a9ee490cad3d",
-        "name": "港八十三番地",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "港八十三番地",
-        "sceneNote": "しずおかごはんが食べたいで髙橋未来虹と山口陽世が訪れた場所 https://tver.jp/episodes/epf8nhdvkf",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7Hr1oPdBU66HYZPfUgFXL8l7GRxJxkaz3sMmtNh3-0T09leT2AJB5HhtN2uwGYH-QzmlozX7EbAuepRupuP9RXyQ9szGuMBtRtVvtr278suluFMv1p7SGAPo9ziSplmNu0t5KoAAFcL6yFJ_Yk-A-l2Iu3PAi85UWDpPIjbrIDPdr7ut_d3sudwNez0Zd5DDUoZqwniyU_KUCN0qtlAu6uZCMDtdCDiko5V5ExiMbvGdBBUWEyOPCIeeQ%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "港八十三番地",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.8581967,
-          35.0840434
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:eb30b6b363ddaf887455",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:eb30b6b363ddaf887455",
-        "name": "沼津港深海水族館",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "沼津港深海水族館",
-        "sceneNote": "しずおかごはんが食べたいで髙橋未来虹と山口陽世が訪れた場所 https://tver.jp/episodes/epf8nhdvkf",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7h5Pq-MrSLCgPDFnY2Nb8cZeFdtlQ1TrBhzB5XPbTE9hFRXfmJQ9iuBIy5RGAgfiUvAqVTTfNnMTnWrOeQcl0vtUpKYC13ogZ15rnIXzA4yFRz0krg6611-1HcAT__qNIJJqHxqHY0U2Wdv7Q9y-7xwtpy4HfnoS9eZXRUtcRdPuFn_V05ZrAmB6JRqSuGSCy_bXpdZvh4r35rVnHi38nmVts6MZK2G7tVliJ1KOrIZSEPujiKthPdRq4%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7ah7aydlvg2aY8rSxpGPrpOA1BGfTlaIksIPCt-YnIgMvNO8BQYgo5IQ5lyKM5Nv5LLcB6a984obPfg25qpVCxFlRayyk759CqUXaVpSAqdtNXd1XSOenZ16O_tesQh6v6rWs77tMj3xrgyA2BmXQeqIBIG2vmqAAIRCOZOH8yQmRwIgWlUujjv2IAutep2lUSS53mW0zVznHvuwJbw1MFsi2JSV45wZBXfsUfrLz4wEs-H5vK1Ppt5o8%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4PyFd0feKFYuEo3ZpBh0p7u_Cwv38VUNZIovmLEHv131xia-boP1lWT0CznObMqfq_3K6zlJDsX6B05S8Je-3PWWG9YvXnNmfzeEW5_iKLkfUU4UjH9E4j0DT8JW4AKNcx3xpAoJf_3sD--ZiQvcALFAh7figtrgbfdCfxnYtIP5ECCg6VScYV3F6hDUmIyQ0shLmy10of2UZasC-Gq8lLieqQ3-NmdtH1G3btCr6sqXlBXmLlqW7qkc0%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "沼津港深海水族館",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.8581039,
-          35.0844011
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c8add459329cf78ff574",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c8add459329cf78ff574",
-        "name": "Bakery La Torretta (ラ トレッタ)",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "Bakery La Torretta (ラ トレッタ)",
-        "sceneNote": "しずおかごはんが食べたいで髙橋未来虹と山口陽世が訪れたお店 https://tver.jp/episodes/epf8nhdvkf",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4GhzMVCwLbKMdTm9fRB9tu3SuFv7MfV9V071s8MCL2OeesNk-OdDwVtsu8_1QNTQ35edP_2gK2o7xit0WvGdiRymWD7Dgkg8gyQrvTmQ89XgS2UXiuhVBfomuravS2tNDZ5xMOFrI5G9OvnOOcWEsyjjX8C_1IvRQqXoTDIFoYdrNmy1JjUXu4Dnq5tTPuRaSdz6VwPWNnFP9eHaqcXUsy4Y3Ty8na847oRyNdTT3Z6fNyE0b8WYFR6O8%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6k4zqGB9KrYGybzE9oe6YAifwom2BatYyrA6tBE_hyxLW_4DJQpiyrfEF0VGFQbjJ8XpCnjSpjOaFMtkKFWmEUE0SbhoRcAmVeioFCSnP7bTcq-rkKDinZ9S3va9rOe9qYt37B9kj10NGGb9IKKtVIoIgtEKo4H4tlIkZ8GUGxQT5eTH7UrsVsp3MM9XcmvFRHnw8CrOgw1xIMeunNRA56Ot_TduEYOgBnU1tNpqas0ndd_IiHbHxmD0M%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6NihqPYjnRlkVY-a0_0a54DzknNbQutYauysbt8oOBcZXWgVP-Df6kRWUVlAiPpOF-PRJL6zSQnlYE_ED1HJscQJqDoil1nEoxGl5FrE5SPxl_6DyHdz96Mo26D1U7JKUMxRhJp37X8cIHI0LoIe3fENOKXA8wIiIzxyeh9iNrXKRMCfIEMOmkztRvp-wkDFR5kU87L4EAUPoWr9p_Ccuxa1Pt80AoJHVAqtBxJPVKMecZmj0LVH-6nxk%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "Bakery La Torretta (ラ トレッタ)",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.8581943,
-          35.0838374
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0b6f63ca4ee2b04229a9",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0b6f63ca4ee2b04229a9",
-        "name": "LOCO MARINO COFFEE（ロコマリーノコーヒー）",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "LOCO MARINO COFFEE（ロコマリーノコーヒー）",
-        "sceneNote": "しずおかごはんが食べたいで髙橋未来虹と山口陽世が訪れたお店 https://tver.jp/episodes/epf8nhdvkf",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6QdbAps_RkObo9IuVVsc2d91r8jZ91XhuBMTJ7d7MjGBE26OwCA7PRuJGWzJp6eCMgJFo146PRuwGX7YnKKqJ7DRwnnTnWPlL2rXYCkA62XFt-3FVJy1GtQg6XL_yvRAg36V9QZJEgJqn1avsRWuPo99M9LO8ngVNr6SvCOUtwSUiN8hD9G68QKUFL7AkF34BfYi6FSz58iuFRK6ZPO4CLLVd237QPs_1AJRswT19tiKbNB2DpCaWVOO4%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4wpMA-DYdh8oaqfTYzWgZAyXCEI9PoR-Nw13R5VRJF7o8U_vjReCO5AaEvefTX_rvZqxn3tMWMQZmE8vMUtGYFwaUkewTWGBhWoNfnGXsYsqIu6Ueh2bCXgSDEtPnHRk5ag8lRX49xUBg6mMyCeUBuYRF17GNgptAhu3hPgLuDvV-c8KgF2PPvy7yFEiDUNd41LkFIxuvyTQZ7VaDA7d-RKcPNpdpd0bG-jM5NiLKzUkEHM85SW6syIVg%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5YluAqgbGMZ6eGfmYQgT7mCRGoYQqcp2KCLeHeDx7Vd94NlfhPl4lGoo0-0V_PRwfo63vsklYp5zYrRpnl5jZny8gFMMT2zkRblBwZf5nT6pVnuzM9ecjS7oMEflAuwlDvparpw9tS6HdT-05ffjNV5atoH-bJ2z2jcso4Xj1R2Z2magza5i4-leOCm3mP3_uZR34scLtHyVVNS6Cx1dmkS6KSPS4gXrU8zXvIV8Yl0qMlv_8_8iy-j3w%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5mOWmb--cnuibWcVdAgMckKEtXfx01OI_qtRifS6bYFVtdzR3mnaJaoVX_rFY5SlPmsSIm-5kRKHielBy3n5-WuUrj0fWXTu-V8gOG9sEmE_-HzM4cNavW7Ox3yxg1jv__axPtVc1fb0saEC1K6oyQD_AHbcLcX2-q-95RHRkeVGUig8rXzVfcXGCz73wl6dbS3L-meITOOGUZo7luejnSp7BicTx0oj5azxCNuqRAB6qdZf64C8cTCgU%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7shamMZLnVgQNlQyb96_LAwxUIwJKWv9BWwQzXCbLggou-ncG71x6qiAIy-RONgZlThaAquQRBtssS2FxzP__DCzQvaPA_v8Hifvggm7wzEsdF63_RbTV7vg5ck-d5EI7HDJp7ZjZionwCbNi8U2EJaCJ6xZSj7ol9No8zzsdxKbMZogjJsQjdz_gH2sLX9DmJryybLWLlu0c6vdKF5tE9_TIdaDCLgHOEodmyaOFjpoc29JXHQSmoNbY%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7pmSrqEZJSfYLmB16zZUrbWmf3TJkfmcK-Wu3igJFPwIbk5ZQpl_ON02fCmtXlDAHp0YYachte1I8g9dehmX_InZ-9npX23OC9jNOcCKKbW_XW14adChqgl2SimfE1P8DmEnOog3xQXdrlkyqxlQhAvEcQRBGWYYS4Uj-Cv72AkA-APqgE83fdhu_om87TJpgm1TA3jr-3b_CYlrs8uUOJc52bG9SAG8_tUggb-k6588XSWWR4q2VcQ1c%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4YfjMTeBD9yclK8jMAll8kcdzbR0osk9m3n7yCORdYxFn0_JIGnGMO1ehnlhF8368q_p-cuHYWAvkOX84m5WpXSYHANAHO2ulO6irQbWNgETWTTTQd0_40ut7PZXH_gyJLUtcMlHzzGG12sqMc5cE77MjOPnORPthLORIbJOdezieeBV50zmtgCtrSXxjMj15nAiZV1THyOrIG5uJ73c9ji0h7RrRy2Sk4hpcvUbHN1zRxGJ5Pjy8fXkI%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "LOCO MARINO COFFEE（ロコマリーノコーヒー）",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.6871948,
           36.9299005
         ]
@@ -181585,7 +181809,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "道の駅 湯西川",
-        "sceneNote": "ボロいい宿で平岡海月と山下葉留花がおとずれた場所 https://x.com/ariyoshieeeee/status/1891104864702239122",
+        "sceneNote": "ボロいい宿で平岡海月と山下葉留花がおとずれた場所",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -181641,7 +181865,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "古民家食堂六代目へいじ",
-        "sceneNote": "ボロいい宿で平岡海月と山下葉留花がおとずれた場所 https://x.com/ariyoshieeeee/status/1891104864702239122",
+        "sceneNote": "ボロいい宿で平岡海月と山下葉留花がおとずれた場所",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -181699,7 +181923,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "林道",
-        "sceneNote": "ボロいい宿で平岡海月と山下葉留花が犬の散歩の途中でやまびこを楽しんだ場所 https://x.com/ariyoshieeeee/status/1891104864702239122",
+        "sceneNote": "ボロいい宿で平岡海月と山下葉留花が犬の散歩の途中でやまびこを楽しんだ場所",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -181757,7 +181981,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "湯西川ダックツアー（水陸両用バス）",
-        "sceneNote": "ボロいい宿で平岡海月と山下葉留花が乗った水陸両用バス https://x.com/ariyoshieeeee/status/1891104864702239122",
+        "sceneNote": "ボロいい宿で平岡海月と山下葉留花が乗った水陸両用バス",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -181815,7 +182039,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "湯西川水の郷",
-        "sceneNote": "ボロいい宿で平岡海月と山下葉留花が足湯に入った場所 https://x.com/ariyoshieeeee/status/1891104864702239122",
+        "sceneNote": "ボロいい宿で平岡海月と山下葉留花が足湯に入った場所",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -209580,64 +209804,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.4872194,
-          35.3110893
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:11f3a6f9a15a6393b736",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:11f3a6f9a15a6393b736",
-        "name": "江ノ島駅",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "江ノ島駅",
-        "sceneNote": "2022.01.15 O.A「土曜はナニする」で長濱ねるが訪れた場所。",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7tNSsWLGFpDmW1hdfMsS1WDqrpukdquuHZnQZbc1iQmPyBEfrXb6bhMTmBQLrXGTBwKP-zm4jxNNxyfUpPBXqvrdIIEcgz02e8gLLKi_-rbSxcmuwmxcf_P20X_erGgJF5y6PVtRT2RI7ekXA5Ds3dWFhNxfvSP5SljiVOBOcfOibYwlAU6uastPMKyPkrlY4W897xipGGnicuTrwL1j9xTnjijTE2mUuM4vMZKrFIojd6ms36Y9FPbUc%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7uZVy5517T6vEjZijJLX-6_bhrZxrHdnEtQcta7eyLR0gdrIWuBSo3AaWqVWlOS6RzlRiV0YiqsazlO3w4PcFAYjYR3_oVB652kDH00j65nJzAz6mDn6eiiMpibe29eI7YqCmcjRlK9-1H-z4idmHW9TIb46gu2d1ut4zz2BguXWPwIyTAbpq8ic9QFh72n071Yy8K4565d72eNfnnUCUWP4C7eL5_6i9yi9-mNBa1V3eKiUqe7QFG54Q%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7fVyA6zRGGp7e8JaJc4AMMUPRi0ng52KNLzMhfFIYlGbkhT8zpEUZYDySoRNIPQ-IXpBWCPk-BRZeAdExpYo8wuDCuNkeENj3HNy23RyBKaGoli5gXtObhO-adCoGOH0cDMNIpfgZaiYxil9SHi231S4ue9dgTHCXRRdq7oXkxvKRbtTP6j8skxpxgMuJPwiw61gRA4NHl8SqiqfCPTlDJRjKFqP7odSKSD6NP44k91q2_-QjnmRqPDTY%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7h06UijrAR-vt4hzemrqJBlCEyxlFlDBYwbw0H3TcOABnjtiLypRyf2ssc4gYLLEep9m5nz6rEx_TPSsDiFGXC8oFGrSd0-9jrYviJZTgSXPoDIAPQiH85zIwl5gHCyzoZ0tOCPNW7AwYr32lSKkCXC7F-ITQtZANtAugW8lTrkSsObAUUAUboApP7egMwOVheBb-WCeyYD2RJJ5cPnIPHYLlKMb9gJD8i6y32mRufZP_Zx7wHHSa3Djg%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "江ノ島駅",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.6500858,
           35.6144421
         ]
@@ -232104,62 +232270,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          138.990808,
-          36.0328197
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:d9cc7ad150dab0ed02c5",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:d9cc7ad150dab0ed02c5",
-        "name": "巣掛トンネル",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "巣掛トンネル",
-        "sceneNote": "2023.02.27 O.A.の帰れマンデーで齊藤京子たちが道の駅の看板を見つけたポイント。しかし道の駅は3.5キロも先だった。",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6Ag_BXXr32NqKQu_gE4sUt_tWZ4AMrHSVAe7m62fRRuQwvXl3odJOy7Zff2LjIPGdIoI__7UvdFyqIv-PrQZ3CaOYrRXq4TonYF5OKrUuDGsrDyeRPCeTLExRIVrijSH3JrNyqQzI5vTXb2F2RAEoXWvm3ApWGmGjMzypLWzMB6eExva1xjRcXLQN11miqvfGBUXLHZUBQHMYr5FtdUMLE2faWjjSEVOiLVmnXsxfkV--4QHR7GTWEyiM%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7qNu1yW6bFRLzp8N1RMrjwyk_K-ps7HaRXbplfv8VD7H_K9nuMmwCEDjTnGq1pubqnBLvQaqbGWevr7-aM0Ia8trwprCHIl5LNV7Z7jaQFJZ4vmVzYVtwWtcdluF8eWGP0m1w4pZSE4qSUaU1_CbBzIHPPSl16whdS_O9whYNHDi82R8zRboy4QEbaUB2y42bgDHGKM40NgxEsFLDZ5RWjRCqNkv24oc3tuOxcxMeEYNlejw5nyIzFGEE%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "巣掛トンネル",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           138.988356,
           36.029767
         ]
@@ -235896,6 +236006,296 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "対島の滝（名もなき橋）",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1115688,
+          34.8777127
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c431e16922995a222dac",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c431e16922995a222dac",
+        "name": "伊豆テディベア・ミュージアム(2)",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "伊豆テディベア・ミュージアム(2)",
+        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花が「入りたい！×3」と連呼したが、明らかにガイド誌に掲載されているので通過した美術館。かつて松田好花もベスコングルメのロケで通過した。(この地点でロケ日が2026.07.07であることが判明した。）",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjSbbMs-watjzS8IbnZYl0dNqdPv9HZb5HvZiNXKipRnGXYIZ-tGghoQRaz4-4Wj_jWvKc0Eaz1g6inJ9qB_WPpx3P9CWB2ygBv6SgyWI1uvNcDnvOGyBN-XTJgTffrkF9WwegqmApbn27tdZYmKm0EZxiTfCOI0IKg_XH_KzwdeavHq0i1FlS4TFUfAYL1XVScbrOPfwAlFf2DA7CRWaratln2hjln6bp7wqVG_UKGU31GKbPAjARDWXE%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjHIrc6fHUNt7X8mOGrM9Fg96dKb-RCONgo_HOW_wmgWUWF8oMMFwrkt0lZsnhBYRAg93zw-yf4B7OSMyNGhL3luNRI0HTWx4FEoQoINhnzKizgJRrUiUZpctn8evkHqch83wms1u-VxKoLnm6dQnI12cJ3SH8HodTswSVpplrmOvTVk0PAzubauyDMveI7fLsVlJ1W-2a7K4H9ivEtYjPIiAvh28dQisZ8zc6X_GzMrXuixwoGiB-sy2Q%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "伊豆テディベア・ミュージアム(2)",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1120519,
+          34.8778731
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:bae2ed9652131cf9470a",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:bae2ed9652131cf9470a",
+        "name": "ケニーズハウスカフェ 伊豆高原本店(2)",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "ケニーズハウスカフェ 伊豆高原本店(2)",
+        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で定休日のため、富田鈴花たちが通過したお店。かつて松田好花もベスコングルメのロケで通過した。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgxKkub7KMcQXeoJTL0bxjvrzP0o1Up5bNfYq6aRGzVJAQwIfOWXvdUyaHG2TfaTT6MpE7EShp109sbRnYXUD7-ceiO9VlAl8jD8WsNqmO5vUTg_vA9ASDh5Kdi0UMOBkLYP5caccWqtqyRwuTKA_Xrq8A_Ywp-EOmNvju4GuY88FLKolpX7fvJW4MQDohROUW0mwfWAp3E4auDmwmUe2NDDmHhvx62gnbyNlD-uS5QN7JR4d-Onm8J4B8%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjDtLp8bS9zu0hn7N8bLSn-Fns9vUrhVpeElYsJ-IF_EsL0qUbu-woo_qLGkciv4FnBUhguMazguZutbr6CWqo9BfkdjkLDgXu1bGwJOCICaFQSiF_-TqvSZl-scVkmR0Nhx-SZtyO2dDTMiLIaque-EjtkJYJyXLhYv3AJlX8ZS7i9XmWp11tSTfqlkV8iALUHlGd2SKLzgjA4ZkzZugQSLPPZWlv220fFTOaTgPWaNde5bncwpkmADAA%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "ケニーズハウスカフェ 伊豆高原本店(2)",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1125876,
+          34.8781615
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c82d2d4aca739b698352",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c82d2d4aca739b698352",
+        "name": "大衆酒場 番屋横丁",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "大衆酒場 番屋横丁",
+        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花たちが訪れたお店。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiiegKOH7VYVDrAzMx5j5_eEEXObNzFcFZjltHxCEBbtYNWWT32pn5afXDnIlbn2WmKi9L2mnK0klryKIFi_IN0ZQmddK1MyNd9s8rRagep1C9kLESqZWZ9ZwZ4oTAOxfeStEO12clNeuGrzdiF_Z7Ol8E0xKeYM9WCO612ptfaXIgDEbLqAArkFp-hoHkXVLDaJItlLj6lumvdZ9mthJCX83BP6BB_s6YEBMPS3VtDXb0Nklh9PTRQkk0%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjDRk5O6qFneexnuX99GpedaOLJWXRdj0zh18SrrG063xHYkUVnUKvrgfIfMbV54Uwq6tje9URaUPKcAZIzqR3D4OvGDdaqyFuRf62jOqOAFKRhsYDACOW4RiFduI37StFjbYi7MscqPiuN6-1ST6nURnF2MjVyqXk-OFkKjmgtsibLt54wq43iLarW14j_2yJbkS1ppwYrmZuVqIgQRJO7nHgwokcwiYBQ-rFWjoBQozzkDsWwWbyn70Q%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgtjY3FF7JlScfXvUj_Ibta3I4q7zsIBTafXP2d5o06iMK_RmA923ioQueZyXKhbQPuaGjxkHeYbuzCZbLuFkXpZTWvPeIhSHuox0hgkT2lIt_xn2shGIWpaEVtDv9HD3tjogYdxwbDwRXLafLNapST-UmzlCUvpXNkptzI3N52uHZMrL3AzCj7pgQhh8MSi9bDDfDGWsG5-luW97elKRcXCWeHUcKK0ebQQqW47QcZdaZLoM73Fr2ygXI%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg2LvMziS-rlQP8s8CSjJroFz8qdOvQ8l2GomSPyOP3Lq5YgdIxCysZ3i0fV4Z5YMldZIuFDpw90ZPUxZTj-9dRvndaZVl_ODY-EXyOPKRMmL4-OHfVh6dwHmx6ZI82wibHcQeiqS291C-z9rOVcXF1pO59ivdAOHkv8mJ1OzEQhEkMZVMvLZhrFvByy6LBI6A3GDkOw0qFEm3pCTOnqB1Bl59z2RYWDG2oYsmqFZdQxCNXoPE5h9_i14c%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiTIdxarrDWsUbrFHJ5Cg1cgEbonD89FfiAdPD0cQJ0FcUazNJBixRoY51geQah0iHzOgo90l6qFpPy4RCgifDvyaB4GYP89tzPKnlPyhDYomtQg-Zsb23mobLHLt1K0Pdzp0h4eEJOXS737A54W8b8bYvU4VjhHKXah2Tzc8DlvVG7e2JwRzldFUbaLcVB3hV65nZd-CUhZB1Nb3jj1EHtUCP-oRaENSKeXEBlWmIZS6ijXTNwUXbEBfM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg8Z1cS4uGpZ2A1AWLseLioG6_CZqRvBv3oa3jEqFqjT3hvvTzIDlphs2otgppK8lLZqXSyPaiSDxsiALelXxwwzYp9vJZRqaGa5EnsWn_ZviveultKLyQqdgWK_ifUEFOjRdnPbAXwzWTjxku8ZKzGvOcC0MDISfp67l3hUJoi5Dv82f4RP0KJm8KoI41RHFU6J4V8w5Et9bdAgBascPM3VBPjT9ouG_57Wi9dbuIubFiC39Npl43G78w%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZj0cpANHp8bSdWuZ2kD_Y8-Vrs-hxZOguY-ayvBbg7C5pfKXPRjQy76SUKqiwyHIm4JLtfdKzavk2nGckjLvRCt3FjNQgRe90_1Vmpnzz5rTcFIf5e7Eurtm6T5r9qrWYrgv91nQT41i-oIPSbe1dHl_HnwN_uRbEGm9YvTmbjrvWV0RGy96Weth-7_0IHthn3QLN0Rq0kJmjA-mykAmEjmJeY7hqh-gxo1ogkMrOFeVeNFFB9WEh6H7Xk%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjhEMXAzoCQwfsFIu66HVAK19yD-3kzlvO4yu47gP5g_nAEa_cMCYupWOOkkxtyhgDAbg-zbHfxfEpgVSSE0_BUgjNrt5JZu6aIeepgIOF9i7Um_rfsfRHQZJ0jkdq0QAjhIkkS8PAw0qd8pvEb_kYpXMIhai9Xm812TRuF3z-LGJWFGAEEmnMIiYD7_jvbj1K9pbH44A9PAml2PBmagcoGAEXhIrdadTsKpG72tX3KIrZpKnyx5689ZXg%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "大衆酒場 番屋横丁",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1060781,
+          34.8773992
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b754d0539aa85b58210",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b754d0539aa85b58210",
+        "name": "唐揚げ&酒場 いずから",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "唐揚げ&酒場 いずから",
+        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花が訪れた唐揚げ居酒屋さん。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg4asJD6EUDpS4icDRX5jdq0bKE4WOy1lrnrdJL4RhyL9hnFh-aiCvwulc0iScr01PAaS_icq2gRSZ92GGgpV5bydz0kF4ah8ylB_WDABnJiIzOGDlSFNiViaboLozYflQiJzqvGpjlX5EP8EnU2ikhVG66Wx72AER_y6SC9YQSSUkanjMTjW96JJwfrTkJQX9LpfiSctXAynWCcmKX53MHof-X__-6M1GEWHzWHV_9Cbor7o8tSOox7DQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgV3VcGVw26VguexpdXxxxZrxfytnUk4mwJ3P_MY_XIFpc8wsxB4AZiMkWIV81govG_7cXJnsrXJdgl3jPOpkyusQd4p20Y7U4OMHqyHpd3fbt88KgjJYrVq2cddfolY0Z2ZtdyYoJx-Rx_QMDmmuaUsAr3MnBCsFr7yQpt3YFQ0cKjR62b0oVEWO5HoONEn3BwLC6TFcfIUFHnf2UNDLsRpdkFh-bvB1gsRjLnY1nbAQCuhBd9jFJjWIw%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiWpwR3hew7I6UZ3urQzTrevT25--s3Tn20YURAnjVzezasXWgDDsa0w7AO5bRknMvt6DFEQxVUK12nOCrEzjJ2ZwZ1eBej0MRU3fvG0gDIF0TvcAWDTyH80pyR53VW7avm4nuLaTWFV6hgIxtlCjjBnZ-UxfaEro_97mxOJeOoGygleccEytXLKDYR_LX-FXRRZBsZAiwtMfa58zX4g_B_F26fvBbf1SadlQwadSJ9Bn25SRTeeHiBeTw%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhHTQB0_1lJJaDMD1MwEIszy7aqmeFusvGU4bpwXMXwTAGoyqMOAjFwV1qLvHN0mGZVrptoiLe6rtV3cd7ibFkLl6GYT4_ep0ycMwZGz0TFXFYeSsEfj7IODcbY-0_81vSD-PFP5li7J5_bb1lNhCfQ5KMIvUVzRUwmLitlrPBQje7fJveH7LMNYFjV94DzReST5K3QkaVZPRsatHnp8VlrGTWLC2LB4N3Zp2ZEpXiwvzXOw9lUMpCYS3E%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgsg5sUzFIMPHVsXGEMwoKowCn3Z1MT9w_WGlSSRPV1CSvsBFVHpzwgq4bNqfDSVX6ICZb9ljn98RT-ZlXIM1fmFRJhJT88HGf0u5OymT-ZnvbMp9dsr88aSyE6zgMYKxKnTzFKEkUnLxF5TorOmXl22_PrrRC1l1qQa0lzPAS3valsINtNuq7CqidSzQMSv4zRBG60ItsdtqEeyxv7SrNkx6rmBVrh7Vv7sziTY4I3zZ8uLWx0YcLIakY%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhFufZeU17bzFl7bIPyjvLxlq4rlFuR9ZySdoli3YK6o1WqcaQS3egTkUbtiCpYte-dt2Zgk9_VcBWkjM0TADBVKkSwlVrKoewITUr_5K_q7hJrt1v0ZEFRpndnmdqxARWBWzdDdB1qTJv3vSlEtF5639zT3TjQchiUzfta_6SHiX8ww_TZDztTzEFUz-9aMAhy3Fo2mCAoJaV_V7TAE713fHjnKuO5uNq2HwrDWPyeTULdStg6WGJJMAM%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "唐揚げ&酒場 いずから",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.0916882,
+          34.8579495
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:26d81d9d118b9b9a161e",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:26d81d9d118b9b9a161e",
+        "name": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
+        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花たちが訪れた、今回の旅のゴール。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhTkpYo6lgCqbznmJsECFJ6ibScrME4Qu2tP0Aol0S9fPLoQVZpIJsWMCv9uMTlELD_zsRAZDdBAUpb3Ax2eIv8mfCbzDfLIALxMEUBIHKxFBeuT8mxlR65wHxzaQfqcs0oXdkbcWA3wT0qPD5rqH-KhdtJa3-YB1znZTZAncnrwyVezcchWeHe5q1LkYDB6F_aH4SK7NqEIASWTDxiMofCq_Bo7PmIkINM2YZE084X3n6JN5xVuX6Z_IM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiD0VWkLqNhHT5StsUp3bYn9av29Jrq9ykLB51SuehzcqASlIHsSJpAUN_N7ogpSFMfNLMiKySn8CtczrT3N7w8mUvNSsdPxVDNuU2bcgAgGO2-HiQkHBmetHn-E-9KL36hO47e4oWqhP9e87Mk8Sk4SqkZlf1Bu0awHhOv7W6lThDObFBdQNCW6fbPBWuAQw10B83531yRzTq1QyJHoGsgMQaQIUduq79RcS0rpcplyHWHnEIgo7EjOTs%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
           "group": "日向坂46"
         },
         "classification": {
@@ -257297,180 +257697,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.1115688,
-          34.8777127
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c431e16922995a222dac",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c431e16922995a222dac",
-        "name": "伊豆テディベア・ミュージアム(2)",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "伊豆テディベア・ミュージアム(2)",
-        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花が「入りたい！×3」と連呼したが、明らかにガイド誌に掲載されているので通過した美術館。かつて松田好花もベスコングルメのロケで通過した。(この地点でロケ日が2026.07.07であることが判明した。）",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjSbbMs-watjzS8IbnZYl0dNqdPv9HZb5HvZiNXKipRnGXYIZ-tGghoQRaz4-4Wj_jWvKc0Eaz1g6inJ9qB_WPpx3P9CWB2ygBv6SgyWI1uvNcDnvOGyBN-XTJgTffrkF9WwegqmApbn27tdZYmKm0EZxiTfCOI0IKg_XH_KzwdeavHq0i1FlS4TFUfAYL1XVScbrOPfwAlFf2DA7CRWaratln2hjln6bp7wqVG_UKGU31GKbPAjARDWXE%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjHIrc6fHUNt7X8mOGrM9Fg96dKb-RCONgo_HOW_wmgWUWF8oMMFwrkt0lZsnhBYRAg93zw-yf4B7OSMyNGhL3luNRI0HTWx4FEoQoINhnzKizgJRrUiUZpctn8evkHqch83wms1u-VxKoLnm6dQnI12cJ3SH8HodTswSVpplrmOvTVk0PAzubauyDMveI7fLsVlJ1W-2a7K4H9ivEtYjPIiAvh28dQisZ8zc6X_GzMrXuixwoGiB-sy2Q%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "伊豆テディベア・ミュージアム(2)",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.1120519,
-          34.8778731
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:bae2ed9652131cf9470a",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:bae2ed9652131cf9470a",
-        "name": "ケニーズハウスカフェ 伊豆高原本店(2)",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "ケニーズハウスカフェ 伊豆高原本店(2)",
-        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で定休日のため、富田鈴花たちが通過したお店。かつて松田好花もベスコングルメのロケで通過した。",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgxKkub7KMcQXeoJTL0bxjvrzP0o1Up5bNfYq6aRGzVJAQwIfOWXvdUyaHG2TfaTT6MpE7EShp109sbRnYXUD7-ceiO9VlAl8jD8WsNqmO5vUTg_vA9ASDh5Kdi0UMOBkLYP5caccWqtqyRwuTKA_Xrq8A_Ywp-EOmNvju4GuY88FLKolpX7fvJW4MQDohROUW0mwfWAp3E4auDmwmUe2NDDmHhvx62gnbyNlD-uS5QN7JR4d-Onm8J4B8%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjDtLp8bS9zu0hn7N8bLSn-Fns9vUrhVpeElYsJ-IF_EsL0qUbu-woo_qLGkciv4FnBUhguMazguZutbr6CWqo9BfkdjkLDgXu1bGwJOCICaFQSiF_-TqvSZl-scVkmR0Nhx-SZtyO2dDTMiLIaque-EjtkJYJyXLhYv3AJlX8ZS7i9XmWp11tSTfqlkV8iALUHlGd2SKLzgjA4ZkzZugQSLPPZWlv220fFTOaTgPWaNde5bncwpkmADAA%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "ケニーズハウスカフェ 伊豆高原本店(2)",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.1125876,
-          34.8781615
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c82d2d4aca739b698352",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c82d2d4aca739b698352",
-        "name": "大衆酒場 番屋横丁",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "大衆酒場 番屋横丁",
-        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花たちが訪れたお店。",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiiegKOH7VYVDrAzMx5j5_eEEXObNzFcFZjltHxCEBbtYNWWT32pn5afXDnIlbn2WmKi9L2mnK0klryKIFi_IN0ZQmddK1MyNd9s8rRagep1C9kLESqZWZ9ZwZ4oTAOxfeStEO12clNeuGrzdiF_Z7Ol8E0xKeYM9WCO612ptfaXIgDEbLqAArkFp-hoHkXVLDaJItlLj6lumvdZ9mthJCX83BP6BB_s6YEBMPS3VtDXb0Nklh9PTRQkk0%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjDRk5O6qFneexnuX99GpedaOLJWXRdj0zh18SrrG063xHYkUVnUKvrgfIfMbV54Uwq6tje9URaUPKcAZIzqR3D4OvGDdaqyFuRf62jOqOAFKRhsYDACOW4RiFduI37StFjbYi7MscqPiuN6-1ST6nURnF2MjVyqXk-OFkKjmgtsibLt54wq43iLarW14j_2yJbkS1ppwYrmZuVqIgQRJO7nHgwokcwiYBQ-rFWjoBQozzkDsWwWbyn70Q%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgtjY3FF7JlScfXvUj_Ibta3I4q7zsIBTafXP2d5o06iMK_RmA923ioQueZyXKhbQPuaGjxkHeYbuzCZbLuFkXpZTWvPeIhSHuox0hgkT2lIt_xn2shGIWpaEVtDv9HD3tjogYdxwbDwRXLafLNapST-UmzlCUvpXNkptzI3N52uHZMrL3AzCj7pgQhh8MSi9bDDfDGWsG5-luW97elKRcXCWeHUcKK0ebQQqW47QcZdaZLoM73Fr2ygXI%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg2LvMziS-rlQP8s8CSjJroFz8qdOvQ8l2GomSPyOP3Lq5YgdIxCysZ3i0fV4Z5YMldZIuFDpw90ZPUxZTj-9dRvndaZVl_ODY-EXyOPKRMmL4-OHfVh6dwHmx6ZI82wibHcQeiqS291C-z9rOVcXF1pO59ivdAOHkv8mJ1OzEQhEkMZVMvLZhrFvByy6LBI6A3GDkOw0qFEm3pCTOnqB1Bl59z2RYWDG2oYsmqFZdQxCNXoPE5h9_i14c%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiTIdxarrDWsUbrFHJ5Cg1cgEbonD89FfiAdPD0cQJ0FcUazNJBixRoY51geQah0iHzOgo90l6qFpPy4RCgifDvyaB4GYP89tzPKnlPyhDYomtQg-Zsb23mobLHLt1K0Pdzp0h4eEJOXS737A54W8b8bYvU4VjhHKXah2Tzc8DlvVG7e2JwRzldFUbaLcVB3hV65nZd-CUhZB1Nb3jj1EHtUCP-oRaENSKeXEBlWmIZS6ijXTNwUXbEBfM%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg8Z1cS4uGpZ2A1AWLseLioG6_CZqRvBv3oa3jEqFqjT3hvvTzIDlphs2otgppK8lLZqXSyPaiSDxsiALelXxwwzYp9vJZRqaGa5EnsWn_ZviveultKLyQqdgWK_ifUEFOjRdnPbAXwzWTjxku8ZKzGvOcC0MDISfp67l3hUJoi5Dv82f4RP0KJm8KoI41RHFU6J4V8w5Et9bdAgBascPM3VBPjT9ouG_57Wi9dbuIubFiC39Npl43G78w%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZj0cpANHp8bSdWuZ2kD_Y8-Vrs-hxZOguY-ayvBbg7C5pfKXPRjQy76SUKqiwyHIm4JLtfdKzavk2nGckjLvRCt3FjNQgRe90_1Vmpnzz5rTcFIf5e7Eurtm6T5r9qrWYrgv91nQT41i-oIPSbe1dHl_HnwN_uRbEGm9YvTmbjrvWV0RGy96Weth-7_0IHthn3QLN0Rq0kJmjA-mykAmEjmJeY7hqh-gxo1ogkMrOFeVeNFFB9WEh6H7Xk%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjhEMXAzoCQwfsFIu66HVAK19yD-3kzlvO4yu47gP5g_nAEa_cMCYupWOOkkxtyhgDAbg-zbHfxfEpgVSSE0_BUgjNrt5JZu6aIeepgIOF9i7Um_rfsfRHQZJ0jkdq0QAjhIkkS8PAw0qd8pvEb_kYpXMIhai9Xm812TRuF3z-LGJWFGAEEmnMIiYD7_jvbj1K9pbH44A9PAml2PBmagcoGAEXhIrdadTsKpG72tX3KIrZpKnyx5689ZXg%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "大衆酒場 番屋横丁",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.7006964,
           35.6595049
         ]
@@ -257589,20 +257815,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8047524,
-          35.7208155
+          139.5713284,
+          35.6223453
         ]
       },
       "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:21b97c3b2bbb5ac606a6",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:21b97c3b2bbb5ac606a6",
-        "name": "称福寺墓地西側の壁",
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:5e4e076884c979b05f21",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:5e4e076884c979b05f21",
+        "name": "登戸の渡しの碑付近の河川敷",
         "category": "映画・ドラマ・TV番組・雑誌・新聞",
         "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
         "categoryColor": "#5BC2AE",
         "address": "",
-        "sceneTitle": "称福寺墓地西側の壁",
-        "sceneNote": "2019.05.24発売「FLASHスペシャル グラビアBEST 2019年初夏号」小坂菜緒ソログラビア撮影場所(左下の自転車と一緒の写真）、貸金業者の看板と背景の緑のネットからの推定。",
+        "sceneTitle": "登戸の渡しの碑付近の河川敷",
+        "sceneNote": "2020.02.29発売「月刊エンタメ」2020年4月号齊藤京子ソログラビア撮影場所",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -257611,7 +257837,8 @@
           "映画・ドラマ・TV番組・雑誌・新聞"
         ],
         "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjpdbrQG5QUBRxIJmacWqMidhylE1eK0IJQXW-JCj-_f_GGf_AfhS_ugS1esyxJwBNA0u0jgkl0K1NP3a9wBNAGMAf43kw4dZepWBNOJh6eqxY9HmdPe4V8ZfPwr8Ihd6HcODCijdojt5eUpsH8a1hsRg23JS71LQExUhw5dJQmcoTAaCNceGZZ_F9vk7AjsQ39YrGX6HceRAz2nSRkXrfMVd6LQ8kWATiAkkkmDeieJQeTjlOnMlX_x7E%3Ffife%3Ds16383"
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhx_BUmufr8XWZkx4bw-z5iu0xS_D2cMtrOhs09ktbCTdkRVmcMywQUIeo-c-3fUgJKoj7E8lCjkW-yK-7Ox2eSuaOFm8w17pmyASk83MD19CFZIjh79pDb2EGBfz28JYC_rsNDT81Hr8Je2Fqgu4SxG8NNOLhlEFPYDwchM5F88JrGq3NzDW7v4cZL78ohnIULXXUQoETxY6O6AjfCf_88WBBNpmyb8A5u9K_lBigtJQJLOwHLuZ1z9gY%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZivgm8mA7WiXWroqAx5Wu51oH7Hi3fNfOfXRkbEJFy7xWC2lbCD70OOgncqaRgGi1WErUKSEGdCJTtxTfdwt_ipOod-EWrxWfRzwB5Sl_5yc0hfpOTnslMQikDKcWEz0oiLdRwq9hcT8xsWaxPLZI_BI4f7FIAz8o0j54uUqr4ezxsydiO3kkC8IoEh7p53LBbepTPPYvwBZHb4IJeLQRVoUto1Ax5gYiDOIMdFFxrZN5Y2552NHzxWSQo%3Ffife%3Ds16383"
         ],
         "members": [],
         "source": {
@@ -257623,123 +257850,7 @@
             "日向坂46",
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
-          "name": "称福寺墓地西側の壁",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.1060781,
-          34.8773992
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b754d0539aa85b58210",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:7b754d0539aa85b58210",
-        "name": "唐揚げ&酒場 いずから",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "唐揚げ&酒場 いずから",
-        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花が訪れた唐揚げ居酒屋さん。",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg4asJD6EUDpS4icDRX5jdq0bKE4WOy1lrnrdJL4RhyL9hnFh-aiCvwulc0iScr01PAaS_icq2gRSZ92GGgpV5bydz0kF4ah8ylB_WDABnJiIzOGDlSFNiViaboLozYflQiJzqvGpjlX5EP8EnU2ikhVG66Wx72AER_y6SC9YQSSUkanjMTjW96JJwfrTkJQX9LpfiSctXAynWCcmKX53MHof-X__-6M1GEWHzWHV_9Cbor7o8tSOox7DQ%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgV3VcGVw26VguexpdXxxxZrxfytnUk4mwJ3P_MY_XIFpc8wsxB4AZiMkWIV81govG_7cXJnsrXJdgl3jPOpkyusQd4p20Y7U4OMHqyHpd3fbt88KgjJYrVq2cddfolY0Z2ZtdyYoJx-Rx_QMDmmuaUsAr3MnBCsFr7yQpt3YFQ0cKjR62b0oVEWO5HoONEn3BwLC6TFcfIUFHnf2UNDLsRpdkFh-bvB1gsRjLnY1nbAQCuhBd9jFJjWIw%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiWpwR3hew7I6UZ3urQzTrevT25--s3Tn20YURAnjVzezasXWgDDsa0w7AO5bRknMvt6DFEQxVUK12nOCrEzjJ2ZwZ1eBej0MRU3fvG0gDIF0TvcAWDTyH80pyR53VW7avm4nuLaTWFV6hgIxtlCjjBnZ-UxfaEro_97mxOJeOoGygleccEytXLKDYR_LX-FXRRZBsZAiwtMfa58zX4g_B_F26fvBbf1SadlQwadSJ9Bn25SRTeeHiBeTw%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhHTQB0_1lJJaDMD1MwEIszy7aqmeFusvGU4bpwXMXwTAGoyqMOAjFwV1qLvHN0mGZVrptoiLe6rtV3cd7ibFkLl6GYT4_ep0ycMwZGz0TFXFYeSsEfj7IODcbY-0_81vSD-PFP5li7J5_bb1lNhCfQ5KMIvUVzRUwmLitlrPBQje7fJveH7LMNYFjV94DzReST5K3QkaVZPRsatHnp8VlrGTWLC2LB4N3Zp2ZEpXiwvzXOw9lUMpCYS3E%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgsg5sUzFIMPHVsXGEMwoKowCn3Z1MT9w_WGlSSRPV1CSvsBFVHpzwgq4bNqfDSVX6ICZb9ljn98RT-ZlXIM1fmFRJhJT88HGf0u5OymT-ZnvbMp9dsr88aSyE6zgMYKxKnTzFKEkUnLxF5TorOmXl22_PrrRC1l1qQa0lzPAS3valsINtNuq7CqidSzQMSv4zRBG60ItsdtqEeyxv7SrNkx6rmBVrh7Vv7sziTY4I3zZ8uLWx0YcLIakY%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhFufZeU17bzFl7bIPyjvLxlq4rlFuR9ZySdoli3YK6o1WqcaQS3egTkUbtiCpYte-dt2Zgk9_VcBWkjM0TADBVKkSwlVrKoewITUr_5K_q7hJrt1v0ZEFRpndnmdqxARWBWzdDdB1qTJv3vSlEtF5639zT3TjQchiUzfta_6SHiX8ww_TZDztTzEFUz-9aMAhy3Fo2mCAoJaV_V7TAE713fHjnKuO5uNq2HwrDWPyeTULdStg6WGJJMAM%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "唐揚げ&酒場 いずから",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.0916882,
-          34.8579495
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:26d81d9d118b9b9a161e",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:26d81d9d118b9b9a161e",
-        "name": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
-        "sceneNote": "2026.07.18 O.A.「三つ星MAP」で富田鈴花たちが訪れた、今回の旅のゴール。",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhTkpYo6lgCqbznmJsECFJ6ibScrME4Qu2tP0Aol0S9fPLoQVZpIJsWMCv9uMTlELD_zsRAZDdBAUpb3Ax2eIv8mfCbzDfLIALxMEUBIHKxFBeuT8mxlR65wHxzaQfqcs0oXdkbcWA3wT0qPD5rqH-KhdtJa3-YB1znZTZAncnrwyVezcchWeHe5q1LkYDB6F_aH4SK7NqEIASWTDxiMofCq_Bo7PmIkINM2YZE084X3n6JN5xVuX6Z_IM%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiD0VWkLqNhHT5StsUp3bYn9av29Jrq9ykLB51SuehzcqASlIHsSJpAUN_N7ogpSFMfNLMiKySn8CtczrT3N7w8mUvNSsdPxVDNuU2bcgAgGO2-HiQkHBmetHn-E-9KL36hO47e4oWqhP9e87Mk8Sk4SqkZlf1Bu0awHhOv7W6lThDObFBdQNCW6fbPBWuAQw10B83531yRzTq1QyJHoGsgMQaQIUduq79RcS0rpcplyHWHnEIgo7EjOTs%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "プレジャーリゾート 伊豆赤沢温泉（赤沢温泉ホテル）",
+          "name": "登戸の渡しの碑付近の河川敷",
           "group": "日向坂46"
         },
         "classification": {
