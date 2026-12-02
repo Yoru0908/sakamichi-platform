@@ -258392,61 +258392,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7088885,
-          35.6434306
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:aaa4dcf9683769db0f8a",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:aaa4dcf9683769db0f8a",
-        "name": "恵比寿南二公園(名もなき遊具)",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "恵比寿南二公園(名もなき遊具)",
-        "sceneNote": "「週刊少年マガジン」2025年no.9小坂菜緒ソログラビア撮影場所。",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZifTuqe9hGXSDzonXhxr5DbJALpPIJyM3lPuAVa1zwgw7W3SvZX4thzFJQhpoaM8GxPJydLtbYZe5lPPRm56TSwJOku5Go3-80h1h5Ty5V5n90t3_hyqPVcKPxa2Bev0igTwQPiIIIlnMZTP5HlCDZmOcQ5txUeSPF0YoBibXDIZNnisnh4OEhprifc2j8_D5-pTXEjl2lhRdpjH-nMCTxs3oaxzUUoQlgJJjMSPswYbubZxHjugy6fCMk%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "恵比寿南二公園(名もなき遊具)",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.7088879,
           35.643424
         ]
@@ -258537,6 +258482,116 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "恵比寿南二公園(ボルダリング風斜面)",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7090682,
+          35.6433456
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:aaff61ec107b9df8eed9",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:aaff61ec107b9df8eed9",
+        "name": "恵比寿南二公園(東側外周の路地)",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "恵比寿南二公園(東側外周の路地)",
+        "sceneNote": "PLATINUM FLASH 2023 VOL.21 富田鈴花ソログラビア撮影場所(路面のマークと同じポーズをとっている。)",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhYKhdbwo7Iw8PkHWFZO6jnGqPJ1Ybx5EbBCoIzr4J6A5yydbfMtlbKRfcaDsRa2Tjo8YUnOR_uA2vu6c1HhC-kcO7yEHZXKLAq6YFXiWnibIih-qojJqLm29--aIFmQCH-hvvTE-kbd4CLzQTzZdGU7Ekkf08iHWUyxsSnU_Alpd5tNKaNR1SjEV0r0UxT3HRzep58G11uB9hFvpQWKudSotTBAHVpVMcCpwgnzc4mkVBhOv-bcb53wj0%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "恵比寿南二公園(東側外周の路地)",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7088885,
+          35.6434306
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:aaa4dcf9683769db0f8a",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:aaa4dcf9683769db0f8a",
+        "name": "恵比寿南二公園(名もなき遊具)",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "恵比寿南二公園(名もなき遊具)",
+        "sceneNote": "「週刊少年マガジン」2025年no.9小坂菜緒ソログラビア撮影場所。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZifTuqe9hGXSDzonXhxr5DbJALpPIJyM3lPuAVa1zwgw7W3SvZX4thzFJQhpoaM8GxPJydLtbYZe5lPPRm56TSwJOku5Go3-80h1h5Ty5V5n90t3_hyqPVcKPxa2Bev0igTwQPiIIIlnMZTP5HlCDZmOcQ5txUeSPF0YoBibXDIZNnisnh4OEhprifc2j8_D5-pTXEjl2lhRdpjH-nMCTxs3oaxzUUoQlgJJjMSPswYbubZxHjugy6fCMk%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "恵比寿南二公園(名もなき遊具)",
           "group": "日向坂46"
         },
         "classification": {
