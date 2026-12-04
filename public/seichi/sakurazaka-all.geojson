@@ -87453,6 +87453,63 @@
         "coordSource": "gsi",
         "coordPrecision": "lot"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.710416,
+          35.6832
+        ]
+      },
+      "properties": {
+        "id": "fumi-article:5f500e13ae7bdf74c04e",
+        "sourceKey": "fumi-article:5f500e13ae7bdf74c04e",
+        "name": "新宿御苑",
+        "category": "Blog・MSG",
+        "subcategory": "公式Blog・写真",
+        "categoryColor": "#f59e0b",
+        "address": "東京都新宿区内藤町11",
+        "sceneTitle": "櫻坂46 小田倉麗奈 2026年12月グリーティングカード写真撮影場所",
+        "sceneNote": "fumi Diary 2号店 の公開記事に掲載されたロケ地。東京都新宿区内藤町11",
+        "sourceLabel": "fumi Diary 2号店",
+        "sourceUrl": "https://fumichen2.livedoor.blog/archives/60160702.html",
+        "referenceUrl": "https://fumichen2.livedoor.blog/archives/60160702.html",
+        "tags": [
+          "櫻坂46",
+          "小田倉麗奈"
+        ],
+        "images": [],
+        "members": [
+          "小田倉麗奈"
+        ],
+        "source": {
+          "provider": "fumi Diary 2号店",
+          "url": "https://fumichen2.livedoor.blog/archives/60160702.html",
+          "mapId": "",
+          "layer": "櫻坂46 小田倉麗奈 2026年12月グリーティングカード写真撮影場所",
+          "tags": [
+            "櫻坂46",
+            "小田倉麗奈"
+          ],
+          "name": "新宿御苑",
+          "group": "櫻坂46"
+        },
+        "classification": {
+          "category": "Blog・MSG",
+          "subcategory": "公式Blog・写真",
+          "method": "source-article",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        },
+        "coordSource": "article",
+        "coordPrecision": "exact"
+      }
     }
   ]
 }
