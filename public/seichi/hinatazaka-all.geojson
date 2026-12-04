@@ -161782,7 +161782,7 @@
       },
       "properties": {
         "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:2a972829270ce116440a",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:2a972829270ce116440a",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:2a972829270ce116440a:1774bd06f1",
         "name": "viaton",
         "category": "映画・ドラマ・TV番組・雑誌・新聞",
         "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
@@ -258546,6 +258546,124 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "珈琲天国",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7090917,
+          35.6434317
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c92e22f89d63eb7613de",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c92e22f89d63eb7613de",
+        "name": "恵比寿南二公園(東側外周の路地)",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "恵比寿南二公園(東側外周の路地)",
+        "sceneNote": "2025.01.29発売「週刊少年マガジン」2025年no.9小坂菜緒ソログラビア撮影場所。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjJ2fxa6Yzk20oO_74zh2X_UKMuZKEKMPwwInjsA_yFTB-F9xTLoS19SLAGl3IGRg3Fd5yCrXMUeK8_4PZS51-jQka4fJgQxbaE3HJgmtvL_WToS9zlnUfsNkWRfdZoJSP9aglIYe9184lLGY5DcEW6Pc8zGWoTV1kTL3pDbbWIKLo9Lqc3x4KB3_udWXv2w_4PfXhP5qcNbK5EOj16MwtdWY9uMWTCPcC0A8ngw7ERAv40QsBe6OtWGVE%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg5Uc5WCXOMJa3ef2KkRoIw6YNsUx4_XZuP6VLL73CKN6eDYl8ZOK7-_lMNavxLN95LasJPPH9QpgTq8GL7ywUQsUd9b2-I4iGIPOGq9tabIZQRSIAsdX5njsI_nCHvx13LcNXTGiNhkPY7fVRD8QnIMBnVSON4-aKkoM5pw5C9xvrnfLzTsQM2whtNQJSgjTHrc286Sa_5_rbd6iHMvMAETSNlTiP4CzEwfEhKzVBmsCQxmv1JQDwOTnE%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "恵比寿南二公園(東側外周の路地)",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.709083,
+          35.6436369
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:2a972829270ce116440a:d9bd2cc440",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:2a972829270ce116440a:d9bd2cc440",
+        "name": "viaton",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "viaton",
+        "sceneNote": "2025.01.29発売「週刊少年マガジン」2025年no.9小坂菜緒ソログラビア撮影場所。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjcUN6aO0QWeWbZtiAngt4S__dg_xFidLltStXqC2af-FAvY-K0_TL0g1URIUcmtL1tOmchGOpWKnaTGUGv4iKg4jy4qPHI9MhDQLzHNUJjHRAGXbNPzvcz5LFrdMErhI866ehyEcHrvAyNmV2pYJt7MfJUmp1VNPWWWnXNF2r-Ay-guvNEkPzTORGceg_wGdDwdrNZ9JQ5t4-3PdNGr69dnYr2Sld78nD7wdbURbU5rO5J5fWEj44fcqg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg-Iu7QuwsAab8kn_rzinykGHTJGcnGuK97hnRHy6YdsqaI5WXBz2Wx1L_NlsFh3T9EuDOZykBlmvPNlW0FJRtCugRJg2uWgSyhWc-JS4eqIxVoiQ1gM70nIELrr5WLS22wh_5w7HocUtoVYXO4fzbAkRCimOd7CMy3s6VRbM5btyehdukzyuEmhyxdQmycjfDiEiHgRBq-qSWYPVPCH8fBJ8y0iANJVIBCYYiaGt24FQH52h_-2JxVacw%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiIS1-j-0pEiEt7k9Z0l2O677ErXT3vbQ_2J0Fnd38Xij92bTWEEDnm2YJ982-uxA_ZtfIzftVlR1E1GsscAmP2UZq0I6QJuy2cLXLSWCNUnRH1TGzKb4I6S1wpLqSD8q4eH9I8KeCSRPku5ZPM0YOw2YRu3VEDAWdpEOY2jXDRQz6g835xnqZU1vJwZg9XXyVpPF_uO1Qxgev8kEz3U7a_RiaOsnQCTiiUs-yMSUzTE1zyn4IjTrfCqO4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhw-M2CyLvcAHCGcrkJbvOE8NzEd_vj2THlMit6iuBnmjWyIfwo7e5RGuExNNXVOGmjIWgbDfmyn61WuaRJxwBHDQ5TM_a7V2WcAvQqNBYo1UGsCEQTwxqYm0Gc48mx7ieugWi9sUMITZGC_1b9ndZhBhfQ97WtZBX9HmMqnWUB2XlypxRcn3SiXepLPS3Z6hkf0xbtU46TyQ8XGxSWK6qmIhpKAFIP678PDyTh4d0vhKOIEr9K68s7Ek4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhKGM9Tv_FDmbXcpRSKQjZ3hRZ6sK9nZ4gaQF8USvO_Uqw1O9BlubRDIdAiaSwDs0kYiIwWAM1m55OaPQKYoR2iUUDdN-LLJQUIDPsRtD_7pxPLS998LQimB7AxnGnP0MVQKEWL7utufG9y6ecYdVlfCOII6Y9rArbn1seRYGbtUfPratTSDa-sLS-xem99RatUw32nvTnm-dp0bORQWLeSLNpyRnCeyCAEWBLONxgy06T_Zn77lFAm8RI%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjd-rOHqLISoOmXtZNQdyGoZxbYjaMH_uUb7qOstQMkDznmusuRu39O1FzJAnWlktMF02_d9zGJXEGZzWx4lzcLAEq5WjZO9qy_wtZp7aSJJWI807gEVbLxq4_p_NyQdPFYAzMtzXAMXiiFzGZJcXBl-0hAeuhZt0EwxHJb8AqfaSxWaIrB85uCNCooNaoplRczJrQXwH6VscTijBdTC-fRsReBGUxHfaR9E5ZlbZCdpi9_smA210VrKSM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjNoHXBa91C045MyfRgFb9a7gUvuU2W4maWwNVXAi-T10taxZ731q8FLR7ADpuy-isnYbAwYtAnfCkcEiCE5pjfuBxPHjR5Mj86J-NbR1J1jn27d4H7hdftgFHAf7VqdzO_mz4NYDRSX2YkfzGwfTYqCfKYbF-xsIQKfd99_gopgGyPSfuWaDlV9rNB6fLbcix0Cj7Kd-ofcBVEqfzfI6XVh2r0hr24brmYS4ViPIRXaLl08A1OW9WHY-0%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhhM8nuXSxpH_bjyGlN9V19KVVXvLel3Emggp03HbgxSX64gqWv3dcy8vp0y4vyDY5b3-0-saMJAqa07s8V0xp9cYZsBjF0_1vuiKHcklT1LamkhWGwSjl0ocW0Z4CrQpfj1EzIzgqORQsJuPJGPrH_gICwWAHbnpuzjqKU1pe6QOO3h4Aif-xHThTJMb3e2XNXV7VanPRCZ6yOIIgQI9lLxRAR3dPK9CpixLY-zsIyLFxO73ZPyAmeWUQ%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "viaton",
           "group": "日向坂46"
         },
         "classification": {
