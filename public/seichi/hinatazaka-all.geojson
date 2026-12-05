@@ -258985,7 +258985,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "石川寝具ランド",
-        "sceneNote": "",
+        "sceneNote": "2026.03.28 O.A.のキョコロヒーで齊藤京子が訪れた寝具店。",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -258993,7 +258993,12 @@
           "日向坂46",
           "映画・ドラマ・TV番組・雑誌・新聞"
         ],
-        "images": [],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg3uWTqur5YOaAMBOH5y53ev2nesePeXiR7bX28bXiq7k73bNVCHrdZQ12e5EvxO9e9gMa9JMPzRnQvXuPpc5usVWbAFdRnDq6J9fZY7tgZ13WTQf-ei06b0-RsBlFJcSCIXiNXQUCJRDOmDujTvshQeKfA0RKFyl2M_PxuCP_8QV_cMNiuMcgNRWqwkuWU9rWgaRBX1qgGtJtyXKDDZ2eJk8FCqag6naSxyMaU1MaE0hjpoKMEfWKPLWc%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiU6Qs5ueegVqn0uTJvSliqTrCwSx_HTo-ng-oJUV3biUPZG2hiaWP3Vt--00TsjbfuhIc4tX3yKB8r4PaJTbkgxG5PSe6MUJnb5NA7wdFC2dCk_wJfcNtfCfqb_T_8gzDRFzUasstwDxCnl5HrfNVX1p8l97lXHvZUFH3z5wfsUFJB9VC2nk-fg_lZdyjH83Bd1-HTa0RlX3CtIGp91lvjo6lettpo0eVt_4B2h2E2MgV4L6PslPaSiVE%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgTuZJ3dX08n-hScX7nUkaTYTmbQVCDs6pzlQu3LCOr7qeptf6pizq8Hni1lufiBFjdB_k48FVGKB-nho5nKySi4fyfBNF3lGQguyfGtlDxlkn70dYb8J1HpYzxdNgDsfhSwMeyGgBuJfuLu22qTzrX2-TVnxgC37iZIR8q1MsSkqwb3bsqsOsiC7RGBZHw5Z8iih8MtYgBGq1HuNaZNJtJzLZAmBB5GuZP_-Q5Ro5yDlFmEsL8ypjer70%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiXhZFBaD0EzowPvPY6CTSgTZ5asc2K-YOskhWwwrXS8LEnLsgWSEUTenn9izsgZOQodsqs2_NYoXCKe-DgjKs3gBg26ktSUfFck5LUfTPfI_SFJnGBUtRRfdr_LmG9clQrRE3RsXKc4j_h2hLqRuDbyYtqJTMdXwb9RGWTRaxGZIj2TEaotGX3OHYTexTMtfnqucCPu3GnX434Nwdk860rcHfgLgeg2BgT3rivyWJ_Z-rZwB1P4Cmm6Yw%3Ffife%3Ds16383"
+        ],
         "members": [],
         "source": {
           "provider": "清水ひなた 日向坂46聖地マイマップ",
@@ -259005,6 +259010,121 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "石川寝具ランド",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.4877384,
+          35.0211342
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:1b5c648619027bca0948",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:1b5c648619027bca0948",
+        "name": "ボンヌール",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "ボンヌール",
+        "sceneNote": "2026.03.28 O.A.のキョコロヒーで齊藤京子が訪れた焼きそばが美味しそうなパーラー。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZikkfxzt9dNovIEpMgahXovXVswHjc4mwTIXS6zm8T0dyI-TdVf4WPtpPQK_VVP3pUWnrGpTnqK7GJmkwgh6xvujxowMg6Whes_HaSsgwflHaVxJIwqa8kxsDOzDbS4_HqHI2n2buCidzenLDU53XXGNV2jFpTv7JyTFGDNotc1Vwtm8rP0cNQoTTpbgdW-zhL5Pm8Q_eQL4yWkb5JewXdhQzMUvcLE5-B_YllRHUZyHRixocHxuLkrHrI%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgbvId_uFyamjwX-_A8Wb7paPTGSJ_wNfNNpVbA_Y5m3pWbNjNhTfsIdoI03bI7ry3TYXhT1ml2Xs6JXgc4ChCs3NiFnqCPdaPduqXVc4OB-LC-j3MyxXthw-oind1RZCZ16d-ffCN_e5Ooijdfs4cY0x8rmgp2IVaDFZYuftgd5wt46eXJi-qRrvPWPCjuVs3EluSVgL67lcJ-xeZFmvcQPOIbS2Gqu0RnwXDUbSraVGPNrYkkykL3em8%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZi0p9My6fa1IkwFATpB7zyzuvnTFwtQRBXgSFonfR9gM3jjTKMNXFhA35E80qDwEkbYRGQbPO6tGI-FVm_SLhWe6aH-QX3T-rkaFKVohRLObBO67JruMwSC27KesMPt9I3i1KUaBMXCaQRKzv1Fjl6Jgo_ItXS7q3LeuZ6CmbQCB-bdH1aDQ9Aymh1TWDmaWGCCKvZhwVHj0EaXs26vodSgXKV4J5xd-xkDu0sh8CRxRdiThjU8tTKkQVc%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiCT0h9T2HD12CoATLVns_7HtzsDOYhSQXns5TB1EcyQzY_KCrOUz5aEd5vB94wcCCzZbMUC1_F_qMElJwjrrHVcLJrLmCWvF3gUGikdRVmNt-2UY8GG1QbgdpGWfHDGedl7S0YhNrW91LgWq3TfKGNcXMEehYbuf0fwAFukxmN37DujfzgWqBdZfHTdD3uu7JchEVNxS6K5p1h5TruTwmzGh-BADUSvLVx8qd25Arkn0AUOg3KxDTnyig%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "ボンヌール",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.4877455,
+          35.021182
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:cf3cd6f2be1eadf09495",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:cf3cd6f2be1eadf09495",
+        "name": "１００円広場",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "１００円広場",
+        "sceneNote": "2026.03.28 O.A.のキョコロヒーで齊藤京子が訪れた創業年がブレブレなお店。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgXZhF9Fq_5BrmljhUYj7tGtjBLl8HoEa0R3DQGcchQ4I5Jvje4Fs-vozbaLOFlKkKRD-Nub28ZMu4c-77mlYWeMRIvYUEIDn1CusVOUEtlHuqdYvs9Kg2aBzZh_u1Ek0NFciUZ6xIwJOVo3Sh5JYDmReueJrOMrEPhmFpQ7jkjLJYgSly7RvcRt4tYuMv8O6DsGufjtSVcZxV0BPaDFdCYjO0h_K42CC8ZaRnCs8RIYC3XDTqdZRRBsqY%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjUZs4YVjAYQcdlSS2funL_92pyOcNzac04tLsON8GQF46FJr-8490HGOO_n7y83JahNJn0xvklx9lGrhfdMx4UgvfwaUBttBJrIphE4fu247LmlZNXpOtpOJzLg7Ox18kY9piUD-3NRbgLPWorDIgS7QULkvcJIg860O5askNGUMqx5TXX5k3ioLEGX8mXnxTgNmUBb0-zUeuSCyZhmftalgArOQrvrsVwlJC-qokluLjfCG5LD0ql-Bg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZguvmQ90iRz7rjndUOF1gQF5ZDUD8ThSeyeN3bmqWe_4hzOJWfUL_0d31z3RY7pWayukMEvwaW1q6BWQGTvxCuRIvjgZi-GACKnJB2CDz4_6H4SKmxUH56PdFQ4Vqs6dmMlDa7jZLnvnLnyoUslVaCCTPIr_THbAco_OcJhbpZzsP1kwnZMyagtdf1PYIFmQhHu2khXlULdfm-IbwbXwAX-ycy13L2zhDXoPWER0AVwLs9NUBClPOI7zc0%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "１００円広場",
           "group": "日向坂46"
         },
         "classification": {
