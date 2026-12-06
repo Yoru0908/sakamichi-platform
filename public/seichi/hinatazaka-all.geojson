@@ -152489,6 +152489,174 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.5118289,
+          35.6299104
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:58e908c07f317cee3657",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:58e908c07f317cee3657",
+        "name": "GIANTS TOWN STADIUM広場",
+        "category": "メンバーブログ・SNS・その他",
+        "subcategory": "メンバーブログ・SNS・その他",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "GIANTS TOWN STADIUM広場",
+        "sceneNote": "2026年秋、石塚瑶季が読売ジャイアンツ秋季キャンプを訪問。(2026.11.11インスタより）)https://www.instagram.com/p/DfmkU3HmOR3/?img_index=1 題名:",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "メンバーブログ・SNS・その他"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgpJD8TCqe5ZO_CV8TcU9RiMAeslDzoE4pagWjVacMpLr0IILOU8ESFGVUmlxXvm_n7Zieh8NUlvx-UvzpsGOLu6UhZ3IS0s-KF53x9F_2KT9L0NZ0lfGWxV3zZkzoOi1KNFF19ku2sPFXZu-sL8rNdUzZUy7vn0dLCY4MzIOGerAGMPY-PrykfVWKz1NIagQgC6xCQ2d9YuacW2Pf6r_dEZTkXFE0g6bRTNuYxDH0nu1cfTEVw1kEMwCM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZijTAk2eqmClUZaI-8pfoHZg0IJjC3F-uIWSYj1VnNCZHNARkUrS9AxOInFamV-HnXWfTS1mNV_AjAyrxzPAc3lg-OPW4RJoiIhq-ziMfleB4H0Bz_lobYCfqO0kmL99_uNONohiIie-wJoytDLgF0Bd8BEA_H0J82jL3iG3erYbS64o8SQzjFlwHe5NqOBLUYaKtu9uBzgj5CCxi2MEAphsnxlnwYNNV3WmbJXzK1wtFyi0AW5XjJFNpY%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjWKR3oZBud93c9361Cy-LSkckfRtt1KRlSMjxmHC9s6CxkBjF6hpEGgB2TeOzF9NxYdsKKVQppqyUzt9LlZFXW-f-oKKfE6c5slM7C5ozUiFxJgGhXRYKGmr-u329CkMn5fiGxC2641MpL7rXCI13FPTCH5ybiL6dIYqlZ_wZqGs1SXQGXocq2JaL-f6GQS2XUO5j2uBHbcmlKtcVWg7640lmTw0PG2HtCUal1UTUVnKtJskanTduS69k%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgHZZx-wyNEOStymXNxp0SB4SaYoQYktNVrQnmz2STmBPI_AhEyiuiLFuiVieZ3tWBlTiFb-bbRiQ7sEdhLGoQ10T12Bmw86pcs6U2yv6L2pWkZVAX3RDSSPUIctaV9MK-i7aaQX1FVviXVKER75aP1OR6gPu93KYvK5mLexbUMgkPyGYiWegaF-QvK-7i8PDTKnEYkKQXJXH7J6RGQsqlIi1SuImsJUMZqD53qi4l2OT9o_BtinEgFSFA%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "メンバーブログ・SNS・その他",
+          "tags": [
+            "日向坂46",
+            "メンバーブログ・SNS・その他"
+          ],
+          "name": "GIANTS TOWN STADIUM広場",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "メンバーブログ・SNS・その他",
+          "subcategory": "メンバーブログ・SNS・その他",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5120911,
+          35.6292391
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:b2623b1cf128107dcdfc",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:b2623b1cf128107dcdfc",
+        "name": "GIANTS TOWN STADIUM",
+        "category": "メンバーブログ・SNS・その他",
+        "subcategory": "メンバーブログ・SNS・その他",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "GIANTS TOWN STADIUM",
+        "sceneNote": "2026年秋、石塚瑶季が読売ジャイアンツ秋季キャンプを訪問。(2026.11.11インスタより）)https://www.instagram.com/p/DfmkU3HmOR3/?img_index=5 題名:",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "メンバーブログ・SNS・その他"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgi2oQLmBzhBqSTkC40f8ZyjTz4C32X5FBlxQkjcftS6qL4iLg8TBk0VyF31KDKHk6TCVQntGyHbTmvFIi-9mX3Kb6smmc8ujFyy9ywnXEjMR1T0aHBitnCTJGa5DL-aEzHXYK06dmxiTumHkbXVcoepp0jNq8BXso_LH6siV6ZkGjENtsp5uCwsB8oMAZY8Z90uKdRE9gj1oqkwSSzWRpEUAwVc4bk1HWw4-IipXRaP6z5e-p49dUzHgQ%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "メンバーブログ・SNS・その他",
+          "tags": [
+            "日向坂46",
+            "メンバーブログ・SNS・その他"
+          ],
+          "name": "GIANTS TOWN STADIUM",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "メンバーブログ・SNS・その他",
+          "subcategory": "メンバーブログ・SNS・その他",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7166767,
+          36.8232715
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:4c440c6a2d510bf20aff",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:4c440c6a2d510bf20aff",
+        "name": "東武鉄道 鬼怒川温泉駅",
+        "category": "メンバーブログ・SNS・その他",
+        "subcategory": "メンバーブログ・SNS・その他",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "東武鉄道 鬼怒川温泉駅",
+        "sceneNote": "2026年秋、石塚瑶季が訪れた駅。（2026.09.18インスタより）https://www.instagram.com/p/DdbSPnhGBIx/?img_index=4 題名:",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "メンバーブログ・SNS・その他"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhaUoof99EFpIQN4ehvFbOf7-cs4Q4Pl2yYmQWP7GTOh4fZWzEqt-eq91GG_m0fBkfiXSFA3LuTQR8sndjMVe6SnGH03jUlQg3iAWD82_8MHzN2AR5BtnUBNQD2mPGjoZ99mCrTlPkZTQgPGgJi2FAbuYXMk7LnaXXqnobea3K3OPPmO8nh6SgPr_Pv25fXPbXoAUUcKhFS-pYeVKo6etOgZwhlASyH27Bq0T7hY2ZnICvNQ5mOFt3GGFg%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "メンバーブログ・SNS・その他",
+          "tags": [
+            "日向坂46",
+            "メンバーブログ・SNS・その他"
+          ],
+          "name": "東武鉄道 鬼怒川温泉駅",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "メンバーブログ・SNS・その他",
+          "subcategory": "メンバーブログ・SNS・その他",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.7387671,
           35.652231
         ]
@@ -259801,7 +259969,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "うおかん",
-        "sceneNote": "2026.03.28 O.A.のキョコロヒーで齊藤京子が訪れたお店。",
+        "sceneNote": "2026.03.28 O.A.「キョコロヒー」で齊藤京子が訪れたお店。",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -260050,6 +260218,119 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "はとば公園",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7871383,
+          35.6777914
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:9269580703eed51220aa",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:9269580703eed51220aa",
+        "name": "隅田川テラス(永代橋寄り)",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "隅田川テラス(永代橋寄り)",
+        "sceneNote": "2018.11.14発売「週刊少年マガジン」2018年no.50齊藤京子＆小坂菜緒ペアグラビアオフショット撮影場所。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZh5Sgh1kuEURMD2kSjrHZ7Mt-Sje8uaVw6-OlDd0aOkfnAWLNjJuy8-jeE4-wfm3Ae65rDSR5JsNmGpyNhqudiH3blxsu7zYFBdp8uKDwTYbOBtZoWLia131VKZ-3SijybZ-RpHZR6Ho6_KEAZ8N4DCgVVlqrDc7DqeIEbu7Ha9X5hKOqZQJiB3fXbuwVmOBPBPTFW3E4BlDWIAGOYWPTbPF0UAYsJfyTSHdDYVd82zdmO3sWbRjAfjMHQ%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "隅田川テラス(永代橋寄り)",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.4906354,
+          35.0204054
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0d9f3259f83af7c0d2c6",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0d9f3259f83af7c0d2c6",
+        "name": "やす兵衛 - 河岸の市いちば館1F",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "やす兵衛 - 河岸の市いちば館1F",
+        "sceneNote": "2026.03.28 O.A.「キョコロヒー」で齊藤京子が再びドボンしたお店。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiAx-eUFC_36SPWnXxoyHUFqrADtHR_loCNRAgL_VPXXASLpF-0v_TYvgfl2hHBMCFPFZV855ZymOaeEWEhhIQr1wgLfvPUwjJG2NKrtwbwmI9Uf0XqVdRWem_kxMenWFivy5hX688LmkUo_3qy6uTEWh4opO9wO9RdtQVsHqfPN5rqZX_EHaRbz3mZOa_RC_Zm2kq7vwtP5gumvp6dZ82__qcd-qcJi6xZrQPtzbC5l2rAz1kgYOZwmTo%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZh-vo79RNJmsxT94WBUMs6YrjFCaXvx4Wnzw6w_kgDipuqmbTp5UYWLV3Gra3yAsTZ3enF3N7gKSd1DTNMhqNrRVn27l3z6F1-PYOgR7g3x27APyZwyvBSFuQ0q09y4xJxEpAF908E1TLPoHjuv9GEKxn3gzv__IdWZQaRGq1uOOV-QnQ6exNALDFMlNp-5eaio0HA-AjwavbwiwYVXvVSzBJ_aGLS2GcTYGmMkTashwiWshfTK9rEJSqQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjrlt3Q9ZiM_GGOfsuCv9y7PQ8Mk6JU3VsuBVOoCdzxklw4IUPgg4hvicdCYipWmN6VxiOehua6ByNslpLoAZMByRf0hEzy8AKquGaPNaFlQCBZzBhGdAzhDYC_5b_Dk_mEM3Q-UjgzXGNO2Y3Si6HSWiFtUTkia58WW87DRRkxxnWq9RLnHpHJIUMxQcPgWcy2h55C2ckQoU1l8UzJzB6Tr7FQutJIWG6glLj2ZfhgMGlOyAfeBgNBJnU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgPocOqmZGW8Bhit9mA9-JXYtito0cxEaAqeex19T48gTAOQ6L0QBU8uhwazwtju0K9TgNkCxJPV_R0c6qhQ77vtb9-Z-Z5Zh4DckJEZG_WnaFAopyjNRke9HXQ1ZQOnl7kXEXlcv-Q6O_2PaiAWod2Lu-JFZsc7QHOPuNOYruWP7_vbisOtK_5ra_mfJkHu94OzmCybf8P05D5PTlGxTIQC-nSAAtVmvYD-WcYvhqXB0ddpyww65Lx4x0%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "やす兵衛 - 河岸の市いちば館1F",
           "group": "日向坂46"
         },
         "classification": {
