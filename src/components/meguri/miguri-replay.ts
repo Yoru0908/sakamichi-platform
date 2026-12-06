@@ -1,0 +1,208 @@
+// ミーグリ Replay (2026-12-06): the year as a deck of pages, one finding each. Pure data, no DOM.
+// Same rules as the 振り返り card: talk time and "会った" count only held tickets (won − 失効) up to today;
+// 当選 / 応募 cover the whole year. A page whose data is empty is left out, never shown as 0.
+import type { MiguriGroupId } from '@/utils/auth-api';
+import { entryLotteryCounts, isMiguriLotteryResult, lotteryResultCounts, type DashboardEntryLike } from './meguri-helpers.ts';
+import { attendedLives, SIGN_MINUTES, talkSecondsPerTicket, type LiveRecord } from './miguri-recap.ts';
+import { yearOf } from './miguri-share.ts';
+
+export type ReplayEntry = DashboardEntryLike & {
+  eventSlug?: string | null;
+  eventTitle?: string | null;
+  venue?: string | null;
+  group?: MiguriGroupId | null;
+};
+export type Ranked = { name: string; value: number };
+export type ReplayTime = 'morning' | 'day' | 'night';
+export type ReplayStyle = 'one' | 'box' | 'balance';
+
+export type MiguriReplay = {
+  year: number;
+  group: MiguriGroupId;
+  days: number;
+  won: number;
+  applied: number;
+  rate: number | null;
+  lives: number | null;
+  signEvents: number;
+  topEvent: { title: string; days: number; tickets: number } | null;
+  secondEvent: { title: string; days: number } | null;
+  topLive: { title: string; count: number } | null;
+  online: Ranked[];
+  real: Ranked[];
+  /** Minutes per member, rounded; the total is rounded once from the exact sum. */
+  talk: Ranked[];
+  totalMinutes: number;
+  venues: Array<{ name: string; days: number; tickets: number }>;
+  signed: string[];
+  /** Members met this year who had no 当選 in any earlier year. Empty when there is no earlier year to compare with. */
+  firsts: string[];
+  months: Array<{ won: number; top: string | null }>;
+  /** Held tickets per 部 number, ascending by 部. */
+  slots: Ranked[];
+  crush: { name: string; applied: number; won: number; rescued: number | null } | null;
+  type: { time: ReplayTime; style: ReplayStyle; share: number; topSlot: number } | null;
+  topMember: string | null;
+};
+
+export const REPLAY_PAGES = ['intro', 'numbers', 'events', 'online', 'talk', 'real', 'sign', 'first', 'months', 'slots', 'crush', 'venues', 'type', 'outro'] as const;
+export type ReplayPage = (typeof REPLAY_PAGES)[number];
+
+const kindOf = (entry: ReplayEntry) => (entry.category === 'サイン会' ? 'sign' : entry.category === 'リアミ' ? 'real' : 'online');
+const add = (map: Map<string, number>, key: string, value: number) => map.set(key, (map.get(key) ?? 0) + value);
+const ranked = (map: Map<string, number>): Ranked[] =>
+  [...map].map(([name, value]) => ({ name, value })).filter((row) => row.value > 0)
+    .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name, 'ja'));
+/** Tickets you could attend: the lottery result minus 失効 (never paid). */
+const heldOf = (entry: ReplayEntry) => Math.max(0, lotteryResultCounts(entry).won - (entry.lapsedTickets || 0));
+
+function typeOf(heldBySlot: Map<string, number>, members: Ranked[], held: number): MiguriReplay['type'] {
+  if (held < 5 || heldBySlot.size < 2 || !members.length) return null;
+  // Morning / day / night from the 部 you went to most, so 「第5部」 and 「夜」 never disagree on one page.
+  const slots = [...heldBySlot].map(([slot, value]) => [Number(slot), value] as const);
+  const maxSlot = Math.max(...slots.map(([slot]) => slot));
+  const topSlot = [...slots].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
+  const pos = (topSlot - 1) / Math.max(1, maxSlot - 1);
+  const share = members[0].value / held;
+  return {
+    time: pos < 0.34 ? 'morning' : pos > 0.66 ? 'night' : 'day',
+    style: share >= 0.5 ? 'one' : members.length >= 8 ? 'box' : 'balance',
+    share,
+    topSlot,
+  };
+}
+
+export function buildMiguriReplay({ entries, year, lives, today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tokyo' }) }: {
+  /** Every year's entries: 「はじめて」 compares with earlier years. */
+  entries: ReplayEntry[];
+  year: number;
+  lives: LiveRecord[] | null;
+  today?: string;
+}): MiguriReplay {
+  const own = entries.filter((entry) => yearOf(entry.date) === year);
+  const results = own.filter(isMiguriLotteryResult);
+  let applied = 0, won = 0, seconds = 0;
+  const memberApplied = new Map<string, number>(), memberWon = new Map<string, number>(), rescued = new Map<string, number>();
+  const online = new Map<string, number>(), real = new Map<string, number>(), talk = new Map<string, number>(), all = new Map<string, number>();
+  const groupHeld = new Map<string, number>(), slotHeld = new Map<string, number>();
+  const days = new Set<string>();
+  const events = new Map<string, { days: Set<string>; tickets: number }>();
+  const venues = new Map<string, { days: Set<string>; tickets: number }>();
+  const monthMember = Array.from({ length: 12 }, () => new Map<string, number>());
+  for (const entry of results) {
+    const counts = lotteryResultCounts(entry);
+    applied += counts.applied;
+    won += counts.won;
+    add(memberApplied, entry.member, counts.applied);
+    add(memberWon, entry.member, counts.won);
+    if (entry.rescueWonTickets != null) add(rescued, entry.member, entry.rescueWonTickets);
+    const held = heldOf(entry);
+    if (held === 0 || entry.date > today) continue;
+    const kind = kindOf(entry);
+    days.add(entry.date);
+    add(kind === 'real' ? real : online, entry.member, held);
+    add(all, entry.member, held);
+    add(talk, entry.member, (held * talkSecondsPerTicket(entry)) / 60);
+    seconds += held * talkSecondsPerTicket(entry);
+    if (entry.group) add(groupHeld, entry.group, held);
+    if (entry.slot > 0) add(slotHeld, String(entry.slot), held);
+    add(monthMember[Number(entry.date.slice(5, 7)) - 1], entry.member, held);
+    const title = entry.eventTitle || entry.eventSlug || '';
+    if (title) {
+      const event = events.get(title) ?? { days: new Set(), tickets: 0 };
+      event.days.add(entry.date);
+      event.tickets += held;
+      events.set(title, event);
+    }
+    if (kind === 'real' && entry.venue) {
+      const venue = venues.get(entry.venue) ?? { days: new Set(), tickets: 0 };
+      venue.days.add(entry.date);
+      venue.tickets += held;
+      venues.set(entry.venue, venue);
+    }
+  }
+
+  const signedRows = own.filter((entry) => kindOf(entry) === 'sign' && entry.date <= today && entryLotteryCounts(entry).won > 0 && !(entry.lapsedTickets && entry.lapsedTickets >= entryLotteryCounts(entry).won));
+  const signed = [...new Set(signedRows.map((entry) => entry.member))];
+  const signings = new Set(signedRows.map((entry) => `${entry.eventSlug ?? entry.eventTitle ?? ''}|${entry.date}|${entry.member}`)).size;
+  const signEvents = new Set(signedRows.map((entry) => `${entry.eventSlug ?? entry.eventTitle ?? ''}|${entry.date}`)).size;
+  for (const entry of signedRows) add(talk, entry.member, SIGN_MINUTES);
+
+  const earlier = entries.filter((entry) => (yearOf(entry.date) ?? year) < year);
+  const metBefore = new Set(earlier.filter((entry) => (isMiguriLotteryResult(entry) ? lotteryResultCounts(entry).won : entryLotteryCounts(entry).won) > 0).map((entry) => entry.member));
+  const met = [...new Set([...ranked(all).map((row) => row.name), ...signed])];
+  const firsts = earlier.length ? met.filter((name) => !metBefore.has(name)) : [];
+
+  const eventRows = [...events].map(([title, e]) => ({ title, days: e.days.size, tickets: e.tickets }))
+    .sort((a, b) => b.days - a.days || b.tickets - a.tickets || a.title.localeCompare(b.title, 'ja'));
+  const attended = lives ? attendedLives(lives, year, today) : null;
+  const liveTitles = new Map<string, number>();
+  for (const live of attended ?? []) add(liveTitles, live.title, 1);
+  const topLive = ranked(liveTitles)[0];
+
+  const crush = [...memberApplied].filter(([, value]) => value >= 10)
+    .map(([name, value]) => ({ name, applied: value, won: memberWon.get(name) ?? 0, rescued: rescued.has(name) ? rescued.get(name)! : null }))
+    .sort((a, b) => a.won / a.applied - b.won / b.applied || b.applied - a.applied)[0] ?? null;
+  const members = ranked(all);
+  const heldTotal = members.reduce((sum, row) => sum + row.value, 0);
+
+  return {
+    year,
+    group: (ranked(groupHeld)[0]?.name as MiguriGroupId | undefined) ?? 'sakurazaka',
+    days: days.size,
+    won,
+    applied,
+    rate: applied > 0 ? won / applied : null,
+    lives: attended ? attended.length : null,
+    signEvents,
+    topEvent: eventRows[0] ?? null,
+    secondEvent: eventRows[1] ? { title: eventRows[1].title, days: eventRows[1].days } : null,
+    topLive: topLive ? { title: topLive.name, count: topLive.value } : null,
+    online: ranked(online),
+    real: ranked(real),
+    talk: ranked(talk).map((row) => ({ ...row, value: Math.round(row.value) })),
+    totalMinutes: Math.round(seconds / 60 + signings * SIGN_MINUTES),
+    venues: [...venues].map(([name, v]) => ({ name, days: v.days.size, tickets: v.tickets }))
+      .sort((a, b) => b.days - a.days || b.tickets - a.tickets || a.name.localeCompare(b.name, 'ja')),
+    signed,
+    firsts,
+    months: monthMember.map((map) => ({ won: [...map.values()].reduce((a, b) => a + b, 0), top: ranked(map)[0]?.name ?? null })),
+    slots: [...slotHeld].map(([slot, value]) => ({ name: slot, value })).sort((a, b) => Number(a.name) - Number(b.name)),
+    crush,
+    type: typeOf(slotHeld, members, heldTotal),
+    topMember: members[0]?.name ?? null,
+  };
+}
+
+/** Pages that have something to show, in deck order. */
+export function replayPages(r: MiguriReplay): ReplayPage[] {
+  const has: Record<ReplayPage, boolean> = {
+    intro: true,
+    numbers: r.applied > 0 || (r.lives ?? 0) > 0,
+    events: Boolean(r.topEvent || r.topLive),
+    online: r.online.length > 0,
+    talk: r.talk.length > 0,
+    real: r.real.length > 0,
+    sign: r.signed.length > 0,
+    first: r.firsts.length > 0,
+    months: r.months.some((month) => month.won > 0),
+    slots: r.slots.length >= 2,
+    crush: r.crush !== null,
+    venues: r.venues.length > 0,
+    type: r.type !== null,
+    outro: true,
+  };
+  return REPLAY_PAGES.filter((page) => has[page]);
+}
+
+/**
+ * 「N月からずっと」 when the top member led every active month from N to the last one, for 3 months or more;
+ * otherwise only how many months they led.
+ */
+export function topMemberStreak(r: MiguriReplay): { from: number | null; months: number } {
+  const active = r.months.map((month, index) => ({ ...month, index })).filter((month) => month.won > 0);
+  let run = 0;
+  while (run < active.length && active[active.length - 1 - run].top === r.topMember) run += 1;
+  if (run >= 3) return { from: active[active.length - run].index + 1, months: run };
+  return { from: null, months: active.filter((month) => month.top === r.topMember).length };
+}

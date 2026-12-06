@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   BarChart3,
@@ -27,6 +27,9 @@ import {
 } from "./meguri-helpers";
 import WinRateTrend from "./WinRateTrend";
 import MiguriShareDialog from "./MiguriShareDialog";
+import { replayTranslator } from "@/i18n/miguri-replay";
+
+const MiguriReplay = lazy(() => import("./MiguriReplay"));
 import {
   buildMiguriShareCard,
   inMiguriPeriod,
@@ -549,11 +552,15 @@ export default function MiguriDashboard({
   entries,
   importState,
 }: Props) {
-  const tr = miguriTranslator(useLanguage());
+  const language = useLanguage();
+  const tr = miguriTranslator(language);
   const years = useMemo(() => miguriYears(entries), [entries]);
   const [pickedPeriod, setPeriod] = useState<MiguriPeriod>("all");
   const period: MiguriPeriod = pickedPeriod !== "all" && !years.includes(pickedPeriod) ? "all" : pickedPeriod;
   const [sharing, setSharing] = useState(false);
+  // Replay plays one year: the picked one, or the newest year with records when 全期間 is selected.
+  const replayYear = typeof period === "number" ? period : years[0] ?? null;
+  const [replaying, setReplaying] = useState(false);
   // 期间 applies before 组合 / 类型: the totals, ranking, trend and share card all count the same year.
   const periodEntries = useMemo(() => inMiguriPeriod(entries, period), [entries, period]);
   const groups = useMemo(
@@ -833,6 +840,16 @@ export default function MiguriDashboard({
           >
             <Share2 size={14} /> {tr("shareOpen")}
           </button>
+          {replayYear !== null ? (
+            <button
+              type="button"
+              onClick={() => setReplaying(true)}
+              disabled={dashboard.totalApplied === 0}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-indigo-500/40 px-4 text-xs font-bold text-[var(--text-primary)] transition-colors hover:bg-indigo-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ▶ {replayTranslator(language)("open", { year: replayYear })}
+            </button>
+          ) : null}
         </div>
         {groups.length > 1 ? (
           <div className="flex flex-wrap gap-2">
@@ -1354,6 +1371,11 @@ export default function MiguriDashboard({
           tr={tr}
           onClose={() => setSharing(false)}
         />
+      ) : null}
+      {replaying && replayYear !== null ? (
+        <Suspense fallback={null}>
+          <MiguriReplay entries={entries} year={replayYear} onClose={() => setReplaying(false)} />
+        </Suspense>
       ) : null}
     </div>
   );

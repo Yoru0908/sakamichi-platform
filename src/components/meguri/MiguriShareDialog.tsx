@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Copy, Download, ImageIcon, Share2, Shuffle, X } from "lucide-react";
 import type { MiguriTranslate } from "@/i18n/miguri";
-import { getSakamichiHistory, type MiguriEntry } from "@/utils/auth-api";
+import type { MiguriEntry } from "@/utils/auth-api";
+import { loadLiveRecords } from "./miguri-lives";
 import { copyText, shareOrDownloadImage } from "../seichi/route-share";
 import { buildMiguriRecapCard, miguriRecapText, renderMiguriRecapImage } from "./miguri-recap";
 import {
@@ -83,16 +84,7 @@ export default function MiguriShareDialog({ card, recapEntries, empty, years, pe
   useEffect(() => {
     if (!recap || lives) return;
     let alive = true;
-    (async () => {
-      const records: Array<{ id: string; date: string; title: string }> = [];
-      for (let offset: number | null = 0, page = 0; offset !== null && page < 40; page += 1) {
-        const response = await getSakamichiHistory(offset);
-        if (!response.success || !response.data) return alive && setLives({ records: null });
-        records.push(...response.data.records);
-        offset = response.data.nextOffset;
-      }
-      if (alive) setLives({ records });
-    })().catch(() => alive && setLives({ records: null }));
+    loadLiveRecords().then((records) => alive && setLives({ records }));
     return () => {
       alive = false;
     };

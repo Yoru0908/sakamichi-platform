@@ -1,0 +1,234 @@
+// ミーグリ Replay share images: one canvas template for every page (1080×1350 for X, 1080×1920 for stories).
+// A page hands over a spec; blocks are stacked and centred. Official photos come in already loaded (same-origin proxy),
+// so the canvas is never tainted; a photo that failed is drawn as the member's initial.
+import type { MiguriGroupId } from '@/utils/auth-api';
+
+/** Each group: a soft ramp (low saturation, user request 2026-12-06) plus an ink for text. Only `deep` carries white text. */
+export const REPLAY_GROUPS: Record<MiguriGroupId, { name: string; deep: string; mid: string; light: string; paper: string; ink: string; pop: string; petal: string }> = {
+  sakurazaka: { name: '櫻坂46', deep: '#8e5b72', mid: '#eaa5be', light: '#f7d6e1', paper: '#fdf4f7', ink: '#3d2431', pop: '#ffffff', petal: '100% 0 100% 0' },
+  nogizaka: { name: '乃木坂46', deep: '#76679a', mid: '#c3b2e0', light: '#e6ddf3', paper: '#f9f6fc', ink: '#2f2640', pop: '#ffffff', petal: '2px' },
+  hinatazaka: { name: '日向坂46', deep: '#4f7596', mid: '#a6cfea', light: '#d9edf8', paper: '#f4f9fd', ink: '#1f3447', pop: '#ffe08a', petal: '50%' },
+};
+export type ReplayRamp = (typeof REPLAY_GROUPS)[MiguriGroupId];
+export type SceneName = 'deep' | 'mid' | 'light' | 'paper';
+export type Scene = { bg: string; fg: string; acc: string; soft: string; a: string; b: string; tbg: string; stc: string };
+
+const mix = (a: string, b: string, t: number) => {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b);
+  return `#${A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('')}`;
+};
+/** A scene = one step of the ramp as the ground; the two background blobs are mixed close to it so text keeps its contrast. */
+export function sceneOf(name: SceneName, g: ReplayRamp): Scene {
+  if (name === 'deep') return { bg: g.deep, fg: '#ffffff', acc: g.light, soft: 'rgba(255,255,255,.16)', a: mix(g.deep, g.mid, 0.3), b: mix(g.deep, g.light, 0.14), tbg: g.paper, stc: g.deep };
+  if (name === 'mid') return { bg: g.mid, fg: g.ink, acc: g.deep, soft: 'rgba(255,255,255,.38)', a: mix(g.mid, g.light, 0.45), b: mix(g.mid, g.deep, 0.12), tbg: '#ffffff', stc: g.deep };
+  if (name === 'light') return { bg: g.light, fg: g.ink, acc: g.deep, soft: 'rgba(255,255,255,.55)', a: mix(g.light, g.paper, 0.6), b: mix(g.light, g.mid, 0.3), tbg: '#ffffff', stc: g.deep };
+  return { bg: g.paper, fg: g.ink, acc: g.deep, soft: mix(g.paper, g.light, 0.55), a: mix(g.paper, g.light, 0.6), b: mix(g.paper, g.mid, 0.18), tbg: mix(g.paper, g.light, 0.6), stc: g.deep };
+}
+
+export const replayFont = (lang: string) =>
+  lang === 'zh'
+    ? '"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif'
+    : '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif';
+const HAND = '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';
+const NUM = '"Avenir Next","Helvetica Neue",Arial,sans-serif';
+
+export type ShareSpec = {
+  eyebrow?: string;
+  title?: string;
+  xl?: boolean;
+  /** Member whose round photo heads the image. */
+  avatar?: string;
+  big?: { value: number; unit: string; pre?: string };
+  sub?: string;
+  rows?: Array<{ label: string; value: number }>;
+  rank?: boolean;
+  /** 枚数を隠す: bars keep their true proportions, the numbers are left out. */
+  hideValues?: boolean;
+  list?: Array<[string, string]>;
+  chips?: string[];
+  hand?: boolean;
+  tiles?: Array<{ label: string; value: number; unit: string }>;
+  months?: { bars: Array<{ won: number; color: string }>; legend: Array<{ name: string; color: string }> };
+  note?: string;
+};
+export type ShareContext = { scene: Scene; ramp: ReplayRamp; lang: string; year: number; hashtag: string; photos: Map<string, HTMLImageElement | null>; locale: string };
+
+/** Loads each photo once through the given URL mapper; gives up after `ms` so one slow photo can't hold the image. */
+export function loadPhoto(url: string, ms = 5000): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    const timer = setTimeout(() => resolve(null), ms);
+    img.onload = () => { clearTimeout(timer); resolve(img); };
+    img.onerror = () => { clearTimeout(timer); resolve(null); };
+    img.src = url;
+  });
+}
+
+export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: ShareContext): Promise<Blob> {
+  if (document.fonts?.ready) await document.fonts.ready;
+  const { scene: s, ramp } = c;
+  const BODY = replayFont(c.lang);
+  const fmt = (n: number) => n.toLocaleString(c.locale);
+  const W = 1080, H = tall ? 1920 : 1350, PAD = 88, IN = W - PAD * 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  canvas.lang = c.lang === 'zh' ? 'zh-CN' : 'ja';
+  const x = canvas.getContext('2d');
+  if (!x) throw new Error('canvas unavailable');
+  if ('lang' in x) (x as CanvasRenderingContext2D & { lang: string }).lang = canvas.lang;
+  const font = (w: number, px: number, f = BODY) => { x.font = `${w} ${px}px ${f}`; };
+  const T = (t: string, X: number, Y: number, o: { w?: number; px?: number; f?: string; c?: string; al?: number; a?: CanvasTextAlign; max?: number } = {}) => {
+    font(o.w ?? 700, o.px ?? 36, o.f);
+    x.fillStyle = o.c ?? s.fg;
+    x.globalAlpha = o.al ?? 1;
+    x.textAlign = o.a ?? 'left';
+    x.fillText(t, X, Y, o.max);
+    x.globalAlpha = 1;
+  };
+  const R = (X: number, Y: number, w: number, h: number, r: number, fill: string) => { x.beginPath(); x.roundRect(X, Y, w, h, r); x.fillStyle = fill; x.fill(); };
+  const face = (name: string, cx: number, cy: number, r: number) => {
+    x.save();
+    x.beginPath();
+    x.arc(cx, cy, r, 0, Math.PI * 2);
+    x.fillStyle = s.soft;
+    x.fill();
+    x.clip();
+    const img = c.photos.get(name);
+    if (img) {
+      const scale = (r * 2) / img.width, h = img.height * scale;
+      x.drawImage(img, cx - r, cy - r - (h - r * 2) * 0.14, r * 2, h);
+    } else {
+      T(name.slice(0, 1), cx, cy + r * 0.36, { px: r, w: 900, a: 'center', al: 0.7 });
+    }
+    x.restore();
+  };
+  const wrap = (t: string, px: number, w: number, maxW: number) => {
+    font(w, px);
+    const out: string[] = [];
+    for (const part of t.split('\n')) {
+      let line = '';
+      for (const ch of part) {
+        if (line && x.measureText(line + ch).width > maxW) { out.push(line); line = ch; } else line += ch;
+      }
+      out.push(line);
+    }
+    return out;
+  };
+  const blocks: Array<{ h: number; d: (y: number) => void }> = [];
+  const block = (h: number, d: (y: number) => void) => blocks.push({ h, d });
+  const para = (t: string, px: number, w: number, al: number) => {
+    const lines = wrap(t, px, w, IN), lh = px * 1.45;
+    block(lines.length * lh, (y) => lines.forEach((l, i) => T(l, PAD, y + px + i * lh, { px, w, al })));
+  };
+
+  x.fillStyle = s.bg;
+  x.fillRect(0, 0, W, H);
+  x.fillStyle = s.a; x.beginPath(); x.arc(W * 0.95, H * 0.1, W * 0.42, 0, 7); x.fill();
+  x.fillStyle = s.b; x.beginPath(); x.arc(W * 0.02, H * 0.96, W * 0.38, 0, 7); x.fill();
+  T('46log Replay', PAD, 112, { w: 800, px: 32, f: NUM });
+  T(String(c.year), W - PAD, 112, { w: 800, px: 32, f: NUM, a: 'right' });
+
+  if (spec.avatar) { const name = spec.avatar; block(170, (y) => face(name, PAD + 80, y + 80, 80)); }
+  if (spec.eyebrow) para(spec.eyebrow, 38, 700, 0.85);
+  if (spec.title) {
+    const px = spec.xl ? 132 : 88, lh = px * 1.14, lines = wrap(spec.title, px, 900, IN);
+    block(lines.length * lh, (y) => lines.forEach((l, i) => T(l, PAD, y + px * 0.95 + i * lh, { px, w: 900 })));
+  }
+  if (spec.big) {
+    const { value, unit, pre = '' } = spec.big;
+    block(236, (y) => {
+      let X = PAD;
+      const base = y + 210;
+      if (pre) { T(pre, X, base, { px: 72, w: 900 }); font(900, 72); X += x.measureText(pre).width + 10; }
+      T(fmt(value), X, base, { px: 240, w: 800, f: NUM });
+      font(800, 240, NUM);
+      X += x.measureText(fmt(value)).width + 16;
+      T(unit, X, base, { px: 72, w: 900 });
+    });
+  }
+  if (spec.sub) para(spec.sub, 34, 500, 0.88);
+  if (spec.rows) {
+    const rows = spec.rows, rank = spec.rank !== false;
+    const values = rows.map((r) => r.value), mx = Math.max(1, ...values), lead = values.indexOf(Math.max(...values));
+    const nx = PAD + (rank ? 56 : 0), photo = rank, lx = nx + (photo ? 58 : 0), bx = PAD + (rank ? 380 : 240);
+    const bw = W - PAD - (spec.hideValues ? 0 : 150) - bx;
+    rows.forEach((r, i) => block(64, (y) => {
+      if (rank) { T(String(i + 1), PAD, y + 46, { px: 38, w: 800, f: NUM }); face(r.label, nx + 24, y + 33, 24); }
+      T(r.label, lx, y + 46, { px: 36, max: bx - lx - 16 });
+      R(bx, y + 18, bw, 32, 16, s.soft);
+      x.globalAlpha = i === lead ? 1 : 0.5;
+      R(bx, y + 18, Math.max(32, (bw * r.value) / mx), 32, 16, i === lead ? s.acc : s.fg);
+      x.globalAlpha = 1;
+      if (!spec.hideValues) T(fmt(r.value), W - PAD, y + 48, { px: 40, w: 800, f: NUM, a: 'right' });
+    }));
+  }
+  (spec.list ?? []).forEach(([l, v]) => block(132, (y) => {
+    R(PAD, y, IN, 132, 28, s.soft);
+    T(l, PAD + 36, y + 50, { px: 30, al: 0.75 });
+    T(v, PAD + 36, y + 104, { px: 44, w: 900, max: IN - 72 });
+  }));
+  if (spec.chips) {
+    const cw = (IN - 20) / 2, chips = spec.chips;
+    for (let i = 0; i < chips.length; i += 2) {
+      const pair = chips.slice(i, i + 2);
+      block(96, (y) => pair.forEach((n, k) => {
+        const X = PAD + k * (cw + 20);
+        R(X, y, cw, 96, 48, spec.hand ? '#ffffff' : s.fg);
+        face(n, X + 48, y + 48, 36);
+        T(n, X + 100, y + 63, { px: 42, w: spec.hand ? 500 : 900, f: spec.hand ? HAND : BODY, c: spec.hand ? ramp.ink : s.bg, max: cw - 130 });
+      }));
+    }
+  }
+  if (spec.tiles) {
+    const tw = (IN - 24) / 2, tiles = spec.tiles;
+    for (let i = 0; i < tiles.length; i += 2) {
+      const pair = tiles.slice(i, i + 2);
+      block(200, (y) => pair.forEach(({ label, value, unit }, k) => {
+        const X = PAD + k * (tw + 24), val = fmt(value);
+        R(X, y, tw, 200, 36, s.soft);
+        T(label, X + 36, y + 62, { px: 32, al: 0.85 });
+        T(val, X + 36, y + 160, { px: 100, w: 800, f: NUM, max: tw - 150 });
+        font(800, 100, NUM);
+        T(unit, X + 36 + Math.min(x.measureText(val).width, tw - 150) + 10, y + 160, { px: 40, w: 900 });
+      }));
+    }
+  }
+  if (spec.months) {
+    const { bars, legend } = spec.months;
+    block(470, (y) => {
+      const gw = 14, bw = (IN - gw * 11) / 12, mx = Math.max(1, ...bars.map((b) => b.won)), base = y + 360;
+      x.strokeStyle = s.fg;
+      x.lineWidth = 4;
+      bars.forEach((b, i) => {
+        const h = Math.max(8, (b.won / mx) * 340), X = PAD + i * (bw + gw);
+        R(X, base - h, bw, h, 12, b.color);
+        x.stroke();
+        T(String(i + 1), X + bw / 2, base + 44, { px: 28, w: 800, f: NUM, a: 'center', al: 0.8 });
+      });
+      let X = PAD;
+      legend.forEach(({ name, color }) => {
+        R(X, y + 432, 30, 30, 8, color);
+        x.stroke();
+        T(name, X + 42, y + 458, { px: 30 });
+        font(700, 30);
+        X += 42 + x.measureText(name).width + 36;
+      });
+    });
+  }
+  if (spec.note) para(spec.note, 34, 500, 0.85);
+
+  const top = 190, bottom = H - 170, gap = 26;
+  const used = blocks.reduce((sum, b) => sum + b.h, 0) + gap * (blocks.length - 1);
+  let y = top + Math.max(0, (bottom - top - used) * (tall ? 0.5 : 0.35));
+  for (const b of blocks) { b.d(y); y += b.h + gap; }
+  x.globalAlpha = 0.3;
+  x.fillStyle = s.fg;
+  x.fillRect(PAD, H - 128, IN, 2);
+  x.globalAlpha = 1;
+  T('46log.com/miguri', PAD, H - 72, { px: 32, w: 800, f: NUM });
+  T(c.hashtag, W - PAD, H - 72, { px: 30, w: 700, a: 'right', al: 0.85 });
+  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))), 'image/png'));
+}
