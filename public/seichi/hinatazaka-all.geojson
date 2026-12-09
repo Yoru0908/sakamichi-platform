@@ -83352,7 +83352,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "新宿 北村写真機店",
-        "sceneNote": "日向坂ちゃんねる「」で金村美玖がレンズを買ったお店 https://www.youtube.com/watch?v=-bOyl1s6KGk",
+        "sceneNote": "【LEICA】カメラレンズ徹底比較してみた！【金村美玖愛用レンズ紹介】 https://youtu.be/-bOyl1s6KGk 【ガチ購入】金村美玖、新相棒のカメラ探し！ https://youtu.be/Zn2dslUlrSQ 金村美玖がレンズ・カメラを買ったお店",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -95420,7 +95420,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "株式会社NEOLAB",
-        "sceneNote": "山口陽世がピッチングを練習した場所 https://www.youtube.com/watch?v=DYGs5DDPu3M",
+        "sceneNote": "山口陽世がピッチングを練習した場所 https://www.youtube.com/watch?v=DYGs5DDPu3M ※詳細住所非公開のため、ピンは正確ではありません",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -102514,6 +102514,61 @@
             "日向ちゃんねる関連"
           ],
           "name": "Brave Point台場店",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "日向ちゃんねる関連",
+          "subcategory": "日向ちゃんねる関連",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7753774,
+          35.6287058
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:2931683f03f8e3ab03a6",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:2931683f03f8e3ab03a6",
+        "name": "東京ジョイポリス",
+        "category": "日向ちゃんねる関連",
+        "subcategory": "日向ちゃんねる関連",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "東京ジョイポリス",
+        "sceneNote": "【サラバ軍団長】走って、笑って、叫びまくる！森本連れ出し隊、テーマパークへレッツフライト！ https://youtu.be/6nQTwQLoYj0",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "日向ちゃんねる関連"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjD14ey91piqxMJ8f-cgiYspuXMckdO2wm5fEq9M4yvbraX-8WzTF5fYQV9Gr_ucQG68bOj6uV-m5ore45NW9CCVn6wyU9MmmqU35z66Bq8zZOqzVTXA3bx-_8B_gi6pO5bo7NS8fS9Ghc7X1TI6W6Oiu15lEMFe9Pu2lle45pckADXO0qR5MMjiRli9qXMh72HoE0WrS5idH6rk5WkAzpJg5UlWCoYJNFCTeJPabrRBj-iU1jAn_DNmig%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "日向ちゃんねる関連",
+          "tags": [
+            "日向坂46",
+            "日向ちゃんねる関連"
+          ],
+          "name": "東京ジョイポリス",
           "group": "日向坂46"
         },
         "classification": {
