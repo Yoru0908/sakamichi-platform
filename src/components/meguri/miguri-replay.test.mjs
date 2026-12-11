@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildMiguriReplay, replayPages, topMemberStreak } from './miguri-replay.ts';
+import { ease, stagger, videoTimeline } from './miguri-replay-share.ts';
 
 const TODAY = '2026-11-30';
 const row = (id, member, date, applied, won, extra = {}) => ({
@@ -79,4 +80,25 @@ test('copy: zh and ja have the same keys, ja keeps Japanese forms, en shows the 
     const params = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
     assert.deepEqual(params(zh[key]), params(ja[key]), key);
   }
+});
+
+test('video animation: every block is fully in at k = 1, so the last frame equals the share image', () => {
+  for (let i = 0; i < 40; i++) assert.equal(stagger(1, i), 1);
+  assert.equal(stagger(0, 0), 0);
+  assert.ok(stagger(0.2, 0) > stagger(0.2, 3), 'later blocks enter later');
+  assert.equal(ease(-1), 0);
+  assert.equal(ease(2), 1);
+});
+
+test('video timeline: pages in order, a still hold at the end of each, crossfade from the previous page', () => {
+  const durs = [2, 3, 4];
+  assert.deepEqual(videoTimeline(durs, 0), { index: 0, k: 0, prev: 0 });
+  const a = videoTimeline(durs, 2.1);
+  assert.equal(a.index, 1);
+  assert.ok(a.prev > 0 && a.prev < 1);
+  assert.equal(videoTimeline(durs, 2 + 3 * 0.85).k, 1, 'last 20% of a page holds still');
+  assert.equal(videoTimeline(durs, 3).prev, 0);
+  const end = videoTimeline(durs, 99);
+  assert.equal(end.index, 2);
+  assert.equal(end.k, 1);
 });

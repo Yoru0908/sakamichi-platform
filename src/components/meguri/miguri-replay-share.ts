@@ -66,27 +66,57 @@ export function loadPhoto(url: string, ms = 5000): Promise<HTMLImageElement | nu
   });
 }
 
+/** Members whose photos a spec draws (avatar, ranked rows, chips). */
+export const photosOf = (spec: ShareSpec) => [...new Set([spec.avatar, ...(spec.rows && spec.rank !== false ? spec.rows.map((r) => r.label) : []), ...(spec.chips ?? [])].filter((n): n is string => Boolean(n)))];
+
+// Entrance animation for the video export. k (0..1) = how far a page has run; every block is fully in by k = 0.75,
+// so k = 1 is exactly the still share image.
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+export const ease = (v: number) => 1 - (1 - clamp01(v)) ** 3;
+export const stagger = (k: number, i: number) => ease((k - Math.min(i * 0.06, 0.4)) / 0.35);
+
+/** Where a video moment `t` (s) falls: page index, its progress k (still for the last 20%), and the opacity of the
+ *  previous page still crossfading on top. */
+export function videoTimeline(durs: number[], t: number, fade = 0.4) {
+  let start = 0;
+  for (let i = 0; i < durs.length; i++) {
+    const local = Math.max(0, t - start);
+    if (local < durs[i] || i === durs.length - 1) {
+      return { index: i, k: Math.min(1, local / (durs[i] * 0.8)), prev: i > 0 ? clamp01(1 - local / fade) : 0 };
+    }
+    start += durs[i];
+  }
+  return { index: 0, k: 1, prev: 0 };
+}
+
 export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: ShareContext): Promise<Blob> {
   if (document.fonts?.ready) await document.fonts.ready;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = tall ? 1920 : 1350;
+  canvas.lang = c.lang === 'zh' ? 'zh-CN' : 'ja';
+  const x = canvas.getContext('2d');
+  if (!x) throw new Error('canvas unavailable');
+  drawReplayFrame(x, spec, tall, c);
+  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))), 'image/png'));
+}
+
+/** Draws one page onto a 1080-wide context (1350 or 1920 tall); k < 1 = a frame of its entrance animation. */
+export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, tall: boolean, c: ShareContext, k = 1) {
   const { scene: s, ramp } = c;
   const BODY = replayFont(c.lang);
   const fmt = (n: number) => n.toLocaleString(c.locale);
   const W = 1080, H = tall ? 1920 : 1350, PAD = 88, IN = W - PAD * 2;
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  canvas.lang = c.lang === 'zh' ? 'zh-CN' : 'ja';
-  const x = canvas.getContext('2d');
-  if (!x) throw new Error('canvas unavailable');
-  if ('lang' in x) (x as CanvasRenderingContext2D & { lang: string }).lang = canvas.lang;
+  if ('lang' in x) (x as CanvasRenderingContext2D & { lang: string }).lang = c.lang === 'zh' ? 'zh-CN' : 'ja';
+  let fade = 1;
   const font = (w: number, px: number, f = BODY) => { x.font = `${w} ${px}px ${f}`; };
   const T = (t: string, X: number, Y: number, o: { w?: number; px?: number; f?: string; c?: string; al?: number; a?: CanvasTextAlign; max?: number } = {}) => {
     font(o.w ?? 700, o.px ?? 36, o.f);
     x.fillStyle = o.c ?? s.fg;
-    x.globalAlpha = o.al ?? 1;
+    x.globalAlpha = (o.al ?? 1) * fade;
     x.textAlign = o.a ?? 'left';
     x.fillText(t, X, Y, o.max);
-    x.globalAlpha = 1;
+    x.globalAlpha = fade;
   };
   const R = (X: number, Y: number, w: number, h: number, r: number, fill: string) => { x.beginPath(); x.roundRect(X, Y, w, h, r); x.fillStyle = fill; x.fill(); };
   const face = (name: string, cx: number, cy: number, r: number) => {
@@ -117,8 +147,9 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
     }
     return out;
   };
-  const blocks: Array<{ h: number; d: (y: number) => void }> = [];
-  const block = (h: number, d: (y: number) => void) => blocks.push({ h, d });
+  // A block draws at its y; p (0..1) is its own entrance progress, used to count numbers up and grow bars.
+  const blocks: Array<{ h: number; d: (y: number, p: number) => void }> = [];
+  const block = (h: number, d: (y: number, p: number) => void) => blocks.push({ h, d });
   const para = (t: string, px: number, w: number, al: number) => {
     const lines = wrap(t, px, w, IN), lh = px * 1.45;
     block(lines.length * lh, (y) => lines.forEach((l, i) => T(l, PAD, y + px + i * lh, { px, w, al })));
@@ -126,8 +157,9 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
 
   x.fillStyle = s.bg;
   x.fillRect(0, 0, W, H);
-  x.fillStyle = s.a; x.beginPath(); x.arc(W * 0.95, H * 0.1, W * 0.42, 0, 7); x.fill();
-  x.fillStyle = s.b; x.beginPath(); x.arc(W * 0.02, H * 0.96, W * 0.38, 0, 7); x.fill();
+  const drift = (1 - ease(k)) * 60;
+  x.fillStyle = s.a; x.beginPath(); x.arc(W * 0.95 + drift, H * 0.1, W * 0.42, 0, 7); x.fill();
+  x.fillStyle = s.b; x.beginPath(); x.arc(W * 0.02 - drift, H * 0.96, W * 0.38, 0, 7); x.fill();
   T('46log Replay', PAD, 112, { w: 800, px: 32, f: NUM });
   T(String(c.year), W - PAD, 112, { w: 800, px: 32, f: NUM, a: 'right' });
 
@@ -139,13 +171,13 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
   }
   if (spec.big) {
     const { value, unit, pre = '' } = spec.big;
-    block(236, (y) => {
+    block(236, (y, p) => {
       let X = PAD;
-      const base = y + 210;
+      const base = y + 210, shown = fmt(Math.round(value * p));
       if (pre) { T(pre, X, base, { px: 72, w: 900 }); font(900, 72); X += x.measureText(pre).width + 10; }
-      T(fmt(value), X, base, { px: 240, w: 800, f: NUM });
+      T(shown, X, base, { px: 240, w: 800, f: NUM });
       font(800, 240, NUM);
-      X += x.measureText(fmt(value)).width + 16;
+      X += x.measureText(shown).width + 16;
       T(unit, X, base, { px: 72, w: 900 });
     });
   }
@@ -155,14 +187,14 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
     const values = rows.map((r) => r.value), mx = Math.max(1, ...values), lead = values.indexOf(Math.max(...values));
     const nx = PAD + (rank ? 56 : 0), photo = rank, lx = nx + (photo ? 58 : 0), bx = PAD + (rank ? 380 : 240);
     const bw = W - PAD - (spec.hideValues ? 0 : 150) - bx;
-    rows.forEach((r, i) => block(64, (y) => {
+    rows.forEach((r, i) => block(64, (y, p) => {
       if (rank) { T(String(i + 1), PAD, y + 46, { px: 38, w: 800, f: NUM }); face(r.label, nx + 24, y + 33, 24); }
       T(r.label, lx, y + 46, { px: 36, max: bx - lx - 16 });
       R(bx, y + 18, bw, 32, 16, s.soft);
-      x.globalAlpha = i === lead ? 1 : 0.5;
-      R(bx, y + 18, Math.max(32, (bw * r.value) / mx), 32, 16, i === lead ? s.acc : s.fg);
-      x.globalAlpha = 1;
-      if (!spec.hideValues) T(fmt(r.value), W - PAD, y + 48, { px: 40, w: 800, f: NUM, a: 'right' });
+      x.globalAlpha = (i === lead ? 1 : 0.5) * fade;
+      R(bx, y + 18, Math.max(32, (bw * r.value * p) / mx), 32, 16, i === lead ? s.acc : s.fg);
+      x.globalAlpha = fade;
+      if (!spec.hideValues) T(fmt(Math.round(r.value * p)), W - PAD, y + 48, { px: 40, w: 800, f: NUM, a: 'right' });
     }));
   }
   (spec.list ?? []).forEach(([l, v]) => block(132, (y) => {
@@ -186,8 +218,8 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
     const tw = (IN - 24) / 2, tiles = spec.tiles;
     for (let i = 0; i < tiles.length; i += 2) {
       const pair = tiles.slice(i, i + 2);
-      block(200, (y) => pair.forEach(({ label, value, unit }, k) => {
-        const X = PAD + k * (tw + 24), val = fmt(value);
+      block(200, (y, p) => pair.forEach(({ label, value, unit }, k) => {
+        const X = PAD + k * (tw + 24), val = fmt(Math.round(value * p));
         R(X, y, tw, 200, 36, s.soft);
         T(label, X + 36, y + 62, { px: 32, al: 0.85 });
         T(val, X + 36, y + 160, { px: 100, w: 800, f: NUM, max: tw - 150 });
@@ -198,12 +230,12 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
   }
   if (spec.months) {
     const { bars, legend } = spec.months;
-    block(470, (y) => {
+    block(470, (y, p) => {
       const gw = 14, bw = (IN - gw * 11) / 12, mx = Math.max(1, ...bars.map((b) => b.won)), base = y + 360;
       x.strokeStyle = s.fg;
       x.lineWidth = 4;
       bars.forEach((b, i) => {
-        const h = Math.max(8, (b.won / mx) * 340), X = PAD + i * (bw + gw);
+        const h = Math.max(8, (b.won / mx) * 340 * p), X = PAD + i * (bw + gw);
         R(X, base - h, bw, h, 12, b.color);
         x.stroke();
         T(String(i + 1), X + bw / 2, base + 44, { px: 28, w: 800, f: NUM, a: 'center', al: 0.8 });
@@ -223,12 +255,17 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
   const top = 190, bottom = H - 170, gap = 26;
   const used = blocks.reduce((sum, b) => sum + b.h, 0) + gap * (blocks.length - 1);
   let y = top + Math.max(0, (bottom - top - used) * (tall ? 0.5 : 0.35));
-  for (const b of blocks) { b.d(y); y += b.h + gap; }
+  blocks.forEach((b, i) => {
+    fade = stagger(k, i);
+    x.globalAlpha = fade;
+    b.d(y + (1 - fade) * 48, fade);
+    y += b.h + gap;
+  });
+  fade = 1;
   x.globalAlpha = 0.3;
   x.fillStyle = s.fg;
   x.fillRect(PAD, H - 128, IN, 2);
   x.globalAlpha = 1;
   T('46log.com/miguri', PAD, H - 72, { px: 32, w: 800, f: NUM });
   T(c.hashtag, W - PAD, H - 72, { px: 30, w: 700, a: 'right', al: 0.85 });
-  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))), 'image/png'));
 }

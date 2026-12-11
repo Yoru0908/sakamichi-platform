@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Share2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Film, Pause, Play, Share2, X } from "lucide-react";
 import type { MiguriEntry } from "@/utils/auth-api";
 import { replayTranslator } from "@/i18n/miguri-replay";
 import { useLanguage } from "@/i18n/use-language";
@@ -11,10 +11,12 @@ import type { LiveRecord } from "./miguri-recap";
 import { REPLAY_GROUPS, replayFont, sceneOf } from "./miguri-replay-share";
 import { buildDeck } from "./MiguriReplayPages";
 import MiguriReplayShare from "./MiguriReplayShare";
+import MiguriReplayVideo, { canExportReplayVideo } from "./MiguriReplayVideo";
 import "./miguri-replay.css";
 
 // ミーグリ Replay (2026-12-06): full-screen stories over the dashboard. Tap right = next, left 30% = back,
-// hold = pause, arrows / Esc on a keyboard. Every page except the opening one can be shared as an image.
+// hold = pause, arrows / Esc on a keyboard. Every page except the opening one can be shared as an image, and the
+// whole deck can be exported as one MP4 where the browser can encode it.
 type Props = { entries: MiguriEntry[]; year: number; onClose: () => void };
 type Shown = { index: number; origin: { x: string; y: string } | null; n: number };
 
@@ -36,6 +38,8 @@ export default function MiguriReplay({ entries, year, onClose }: Props) {
   const [leaving, setLeaving] = useState<Shown | null>(null);
   const [paused, setPaused] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [sharing, setSharing] = useState<number | null>(null);
+  const [exporting, setExporting] = useState(false);
+  const [videoOk, setVideoOk] = useState(false);
   const held = useRef(false);
   const elapsed = useRef(0);
   const bars = useRef<HTMLDivElement>(null);
@@ -45,6 +49,7 @@ export default function MiguriReplay({ entries, year, onClose }: Props) {
     let alive = true;
     loadLiveRecords().then((records) => alive && setLives({ records }));
     loadMemberImages().then((map) => alive && setImages(map));
+    canExportReplayVideo().then((ok) => alive && setVideoOk(ok));
     return () => { alive = false; };
   }, []);
 
@@ -85,7 +90,7 @@ export default function MiguriReplay({ entries, year, onClose }: Props) {
     const tick = (now: number) => {
       const dt = Math.min(100, now - last);
       last = now;
-      const stop = paused || held.current || sharing !== null || document.hidden;
+      const stop = paused || held.current || sharing !== null || exporting || document.hidden;
       if (!stop) elapsed.current += dt;
       const page = deck[shown.index];
       const k = Math.min(1, elapsed.current / (page?.dur ?? 6500));
@@ -97,11 +102,11 @@ export default function MiguriReplay({ entries, year, onClose }: Props) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [count, deck, paused, sharing, shown.index, show]);
+  }, [count, deck, paused, sharing, exporting, shown.index, show]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (sharing !== null) return;
+      if (sharing !== null || exporting) return;
       if (event.key === "Escape") onClose();
       else if (event.key === "ArrowRight") go(1);
       else if (event.key === "ArrowLeft") go(-1);
@@ -111,7 +116,7 @@ export default function MiguriReplay({ entries, year, onClose }: Props) {
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = overflow; };
-  }, [go, onClose, sharing]);
+  }, [go, onClose, sharing, exporting]);
   useEffect(() => stage.current?.focus(), [r]);
 
   const press = useRef<{ timer: number; long: boolean } | null>(null);
@@ -175,10 +180,12 @@ export default function MiguriReplay({ entries, year, onClose }: Props) {
         <button type="button" className="mr-btn" onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? <Play size={15} /> : <Pause size={15} />}{paused ? t("play") : t("pause")}</button>
         <button type="button" className="mr-btn" onClick={() => go(1)} disabled={shown.index >= count - 1} aria-label={t("next")}><ChevronRight size={18} /></button>
         {page?.share ? <button type="button" className="mr-btn mr-main" onClick={() => setSharing(shown.index)}><Share2 size={15} />{t("share")}</button> : null}
+        {videoOk && r ? <button type="button" className="mr-btn" onClick={() => setExporting(true)}><Film size={15} />{t("video")}</button> : null}
       </div>
       {sharing !== null && r && deck[sharing]?.share ? (
         <MiguriReplayShare page={deck[sharing]} scene={sceneOf(deck[sharing].scene, ramp)} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setSharing(null)} />
       ) : null}
+      {exporting && r ? <MiguriReplayVideo deck={deck} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setExporting(false)} /> : null}
     </div>
   );
 }

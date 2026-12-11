@@ -216,8 +216,9 @@ export async function renderRouteImage({ title = '巡礼ルート', mode, stops,
 }
 
 /** 共有シート → 失敗/非対応ならダウンロード。戻り値で実際に何が起きたかを返す。 */
-export async function shareOrDownloadImage(blob: Blob, opts: { filename: string; title: string; text: string }): Promise<'shared' | 'downloaded' | 'cancelled'> {
-  const file = new File([blob], opts.filename, { type: 'image/png' });
+/** Share sheet when the browser can share files, otherwise a download. `type` defaults to PNG (also used for the Replay MP4). */
+export async function shareOrDownloadImage(blob: Blob, opts: { filename: string; title: string; text: string; type?: string }): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  const file = new File([blob], opts.filename, { type: opts.type ?? 'image/png' });
   if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: opts.title, text: opts.text });

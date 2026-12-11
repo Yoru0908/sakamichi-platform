@@ -1,0 +1,125 @@
+import { useEffect, useRef, useState } from "react";
+import { Download, Film, Share2, X } from "lucide-react";
+import type { ReplayTranslate } from "@/i18n/miguri-replay";
+import { shareOrDownloadImage } from "../seichi/route-share";
+import { loadPhoto, photosOf, sceneOf, type ReplayRamp, type ShareSpec } from "./miguri-replay-share";
+import type { VideoPage } from "./miguri-replay-video";
+import { plain, type DeckPage } from "./MiguriReplayPages";
+
+// Export the whole Replay as one 9:16 MP4 (opening + every shareable page, crossfaded). Made on the device;
+// 枚数を隠す works the same as for the images.
+type Props = { deck: DeckPage[]; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
+type Phase = { kind: "idle" } | { kind: "making"; done: number } | { kind: "done"; blob: Blob; url: string } | { kind: "failed" };
+
+const PAGE_S = 3.2, INTRO_S = 2.6, OUTRO_S = 4.5;
+
+/** Hide the button where the browser can't encode H.264 at 1080×1920 (no WebCodecs, old iOS). */
+export async function canExportReplayVideo() {
+  if (typeof VideoEncoder === "undefined") return false;
+  try {
+    return (await VideoEncoder.isConfigSupported({ codec: "avc1.640028", width: 1080, height: 1920 })).supported === true;
+  } catch {
+    return false;
+  }
+}
+
+function videoPages(deck: DeckPage[], ramp: ReplayRamp, t: ReplayTranslate, year: number, hide: boolean): VideoPage[] {
+  const intro: ShareSpec = { eyebrow: t("introEyebrow", { year }), title: plain(t("introTitle")), xl: true, note: plain(t("introNote", { group: ramp.name })).split("\n")[0] };
+  const shared = deck.filter((p) => p.share);
+  return [
+    { spec: intro, scene: sceneOf("deep", ramp), dur: INTRO_S },
+    ...shared.map((p, i) => ({ spec: p.share!(hide), scene: sceneOf(p.scene, ramp), dur: i === shared.length - 1 ? OUTRO_S : PAGE_S })),
+  ];
+}
+
+export default function MiguriReplayVideo({ deck, ramp, lang, locale, year, t, photo, onClose }: Props) {
+  const [hide, setHide] = useState(false);
+  const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  const [status, setStatus] = useState("");
+  const abort = useRef<AbortController | null>(null);
+  const url = useRef("");
+  const seconds = Math.round(videoPages(deck, ramp, t, year, false).reduce((sum, p) => sum + p.dur, 0));
+  const filename = `46log-replay-${year}-${lang}.mp4`;
+  const text = [t("post", { year }), `${t("hashtag", { year })} #46log`, "https://46log.com/miguri"].join("\n");
+
+  const close = () => { abort.current?.abort(); onClose(); };
+  useEffect(() => () => { abort.current?.abort(); if (url.current) URL.revokeObjectURL(url.current); }, []);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  });
+
+  const make = async () => {
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    setStatus("");
+    setPhase({ kind: "making", done: 0 });
+    try {
+      const pages = videoPages(deck, ramp, t, year, hide);
+      const names = [...new Set(pages.flatMap((p) => photosOf(p.spec)))];
+      const photos = new Map(await Promise.all(names.map(async (name) => [name, photo(name) ? await loadPhoto(photo(name)) : null] as const)));
+      const { exportReplayVideo } = await import("./miguri-replay-video");
+      const blob = await exportReplayVideo(pages, { ramp, lang, locale, year, hashtag: t("hashtag", { year }), photos }, {
+        signal: ctrl.signal,
+        onProgress: (done) => !ctrl.signal.aborted && setPhase({ kind: "making", done }),
+      });
+      if (url.current) URL.revokeObjectURL(url.current);
+      url.current = URL.createObjectURL(blob);
+      setPhase({ kind: "done", blob, url: url.current });
+    } catch (error) {
+      if (ctrl.signal.aborted) return setPhase({ kind: "idle" });
+      console.error("Replay video export failed", error);
+      setPhase({ kind: "failed" });
+    }
+  };
+  const share = async () => {
+    if (phase.kind !== "done") return;
+    const result = await shareOrDownloadImage(phase.blob, { filename, title: t("post", { year }), text, type: "video/mp4" });
+    if (result === "downloaded") setStatus(t("vdSaved"));
+  };
+  const save = () => {
+    if (phase.kind !== "done") return;
+    const a = document.createElement("a");
+    a.href = phase.url;
+    a.download = filename;
+    a.click();
+    setStatus(t("vdSaved"));
+  };
+  const making = phase.kind === "making";
+
+  return (
+    <div className="mr-sheet" onClick={making ? undefined : close}>
+      <div role="dialog" aria-modal="true" aria-label={t("vdTitle")} onClick={(event) => event.stopPropagation()}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 17, fontWeight: 800 }}>{t("vdTitle")}</h2>
+          <button type="button" className="mr-btn" onClick={close} aria-label={t("close")}><X size={16} /></button>
+        </div>
+        <p style={{ margin: "8px 0 0", fontSize: 13, opacity: 0.8 }}>{t("vdNote", { sec: seconds })}</p>
+        <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 40, marginTop: 8, fontSize: 14, fontWeight: 600 }}>
+          <input type="checkbox" checked={hide} disabled={making} onChange={(event) => { setHide(event.currentTarget.checked); setPhase({ kind: "idle" }); }} style={{ width: 18, height: 18 }} />
+          {t("shHide")}
+        </label>
+        {hide ? <p style={{ margin: 0, fontSize: 12, opacity: 0.7 }}>{t("shHideNote")}</p> : null}
+        <div className="mr-preview">
+          {phase.kind === "done" ? <video src={phase.url} controls playsInline muted loop autoPlay />
+            : phase.kind === "making" ? <div role="status" style={{ width: "100%", textAlign: "center", fontSize: 14 }}>
+                <p style={{ margin: "0 0 10px" }}>{t("vdMaking", { pct: Math.round(phase.done * 100) })}</p>
+                <progress max={1} value={phase.done} style={{ width: "80%" }} />
+              </div>
+            : phase.kind === "failed" ? <p role="alert" style={{ color: "#e11d48", fontSize: 14 }}>{t("vdFailed")}</p>
+            : <Film size={40} aria-hidden="true" style={{ opacity: 0.35 }} />}
+        </div>
+        <div className="mr-ctrl" style={{ marginTop: 12 }}>
+          {phase.kind === "done" ? <>
+            <button type="button" className="mr-btn mr-main" onClick={share}><Share2 size={15} />{t("shShare")}</button>
+            <button type="button" className="mr-btn" onClick={save}><Download size={15} />{t("vdSave")}</button>
+          </> : making ? <button type="button" className="mr-btn" onClick={() => abort.current?.abort()}>{t("vdCancel")}</button>
+            : <button type="button" className="mr-btn mr-main" onClick={make}><Film size={15} />{t("vdMake")}</button>}
+        </div>
+        {status ? <p role="status" style={{ margin: "8px 0 0", fontSize: 12, fontWeight: 700, color: "#059669" }}>{status}</p> : null}
+        <p style={{ margin: "10px 0 0", fontSize: 12, opacity: 0.7 }}>{t("shNote")}</p>
+      </div>
+    </div>
+  );
+}

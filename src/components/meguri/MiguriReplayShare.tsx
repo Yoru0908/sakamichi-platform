@@ -2,13 +2,11 @@ import { useEffect, useState } from "react";
 import { Download, Share2, X } from "lucide-react";
 import type { ReplayTranslate } from "@/i18n/miguri-replay";
 import { shareOrDownloadImage } from "../seichi/route-share";
-import { loadPhoto, renderReplayShare, type ReplayRamp, type Scene, type ShareSpec } from "./miguri-replay-share";
+import { loadPhoto, photosOf, renderReplayShare, type ReplayRamp, type Scene } from "./miguri-replay-share";
 import type { DeckPage } from "./MiguriReplayPages";
 
 // Share one Replay page: 4:5 for the X timeline or 9:16 for stories, optionally without ticket counts.
 type Props = { page: DeckPage; scene: Scene; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
-
-const photosOf = (spec: ShareSpec) => [...new Set([spec.avatar, ...(spec.rows && spec.rank !== false ? spec.rows.map((r) => r.label) : []), ...(spec.chips ?? [])].filter((n): n is string => Boolean(n)))];
 
 /** X web intent can't carry an image: put it on the clipboard so it can be pasted into the composer. */
 async function copyImage(blob: Blob) {

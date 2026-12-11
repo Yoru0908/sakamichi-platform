@@ -116,5 +116,5 @@
 .mr-sheet .mr-btn{color:inherit;border-color:var(--border-primary,#ddd);background:transparent}
 .mr-sheet .mr-btn.mr-main,.mr-sheet .mr-btn[aria-pressed=true]{background:var(--text-primary,#1d0f17);color:var(--bg-primary,#fff);border-color:transparent}
 .mr-preview{display:grid;place-items:center;margin-top:12px;min-height:220px;border-radius:12px;background:var(--bg-secondary,#f4f4f5);padding:10px}
-.mr-preview img{max-height:min(44svh,520px);width:auto;border-radius:8px}
+.mr-preview img,.mr-preview video{max-height:min(44svh,520px);max-width:100%;width:auto;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.mr-page,.mr-page *{animation:none!important}}
