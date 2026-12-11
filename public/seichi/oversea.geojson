@@ -2897,14 +2897,14 @@
         ]
       },
       "properties": {
-        "id": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:3ebea279e05fc1701af3",
-        "sourceKey": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:3ebea279e05fc1701af3",
-        "name": "25°03'15.2\"N 121°31'06.0\"E",
+        "id": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:1f12a76f9e88600d422d",
+        "sourceKey": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:1f12a76f9e88600d422d",
+        "name": "村井優 - 25°03'15.2\"N 121°31'06.0\"E",
         "category": "2025&2026 Taipei",
         "subcategory": "2025&2026 Taipei",
         "categoryColor": "#3b82f6",
         "address": "",
-        "sceneTitle": "25°03'15.2\"N 121°31'06.0\"E",
+        "sceneTitle": "村井優 - 25°03'15.2\"N 121°31'06.0\"E",
         "sceneNote": "Note: 村井優 yublog (nightview) URL: 25.0542207,121.5183341 Tags: Comment:",
         "sourceLabel": "FULL of Sakurazaka46 OVERSEA Map",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
@@ -2914,7 +2914,7 @@
           "2025&2026 Taipei"
         ],
         "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4wPu8O9qFnwOEEn9uap0QODJOUdpUtfJTdLpCID0hitcYUO5c_BLwyLascwW-9nuYHo-UgVMtNIb_zxFQYL0pBbuYvVx4TrUtWI6qv4Y7qnzUPcyDoY8X4PPn2jB7Ya-Rojk_B8HRf_rpfDD_Le76GwemcxzUkqrxVQ3hBT0vshxSPKYeWfm4hhqfis5ftT3dFKNsQ7ROXdB-OEhyqRSEbhMLYwPridB9z4cH3nB5ivyrCIRhYh3Vfe5U%3Ffife%3Ds16383"
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgerQmqIjEs8YSrR2WqrP2HKuiSDee1_cIyWEj2vXE1plIEvvvk8Od4qnQatooDZBeLp9CySIRTm5vXJXLV8aTPEFnBKTKWQivDnCU-7Uma2dybS7vyNQnbI8tClWQ8O4aIn6RQg5yovuFNI7ryeAxuKLmp_5ZteJGcDM-Rx3-wqnnPX2VvBOy67n0GnJuWy9olzYP7ZC6mle2p0LBVlWdaHSB6exuoq3_yUCIRTvH6hk0bo21izlq3WMA%3Ffife%3Ds16383"
         ],
         "members": [],
         "source": {
@@ -2926,7 +2926,7 @@
             "海外",
             "2025&2026 Taipei"
           ],
-          "name": "25°03'15.2\"N 121°31'06.0\"E"
+          "name": "村井優 - 25°03'15.2\"N 121°31'06.0\"E"
         },
         "classification": {
           "category": "2025&2026 Taipei",
@@ -3463,6 +3463,114 @@
             "2025&2026 Taipei"
           ],
           "name": "TAIPEI ARENA【2026Taipei】"
+        },
+        "classification": {
+          "category": "2025&2026 Taipei",
+          "subcategory": "2025&2026 Taipei",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5099331,
+          25.0554939
+        ]
+      },
+      "properties": {
+        "id": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:7cd88febf35b2638373b",
+        "sourceKey": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:7cd88febf35b2638373b",
+        "name": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - 路口",
+        "category": "2025&2026 Taipei",
+        "subcategory": "2025&2026 Taipei",
+        "categoryColor": "#3b82f6",
+        "address": "",
+        "sceneTitle": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - 路口",
+        "sceneNote": "Note: NHK外景采訪 URL: Tags: Comment:",
+        "sourceLabel": "FULL of Sakurazaka46 OVERSEA Map",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+        "tags": [
+          "海外",
+          "2025&2026 Taipei"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg59i5Ahj45Vo_Oc_UttMJ44B5tUnMo_WiYS2Z4AVHDJ12oUi5QFkoBYyVBFUl9Nm_ivhp2dSkJeZ9cKD8JmJhx8aeda1rzGyuzvD14Zv-4Sl9WzF_u9zmFSrgOe3qF6jfQfjA4b6SMT1olaycvLs3cwKpAy_CmKf2Uj9bZcIwKQMTflNd7YtgzmjUN4uQLeka48Ns6PS0j1u95xtBBnBga01WWN4mKD0TDgxTvCWv-KeGzoQjHnh65Dbg%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "FULL of Sakurazaka46 OVERSEA Map",
+          "url": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+          "mapId": "16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+          "layer": "2025&2026 Taipei",
+          "tags": [
+            "海外",
+            "2025&2026 Taipei"
+          ],
+          "name": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - 路口"
+        },
+        "classification": {
+          "category": "2025&2026 Taipei",
+          "subcategory": "2025&2026 Taipei",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.50983,
+          25.056092
+        ]
+      },
+      "properties": {
+        "id": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:43aadaadae8ea78f13ba",
+        "sourceKey": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:43aadaadae8ea78f13ba",
+        "name": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - 聯通漢芳",
+        "category": "2025&2026 Taipei",
+        "subcategory": "2025&2026 Taipei",
+        "categoryColor": "#3b82f6",
+        "address": "",
+        "sceneTitle": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - 聯通漢芳",
+        "sceneNote": "Note: NHK外景節目 親嘗中藥材！ URL: Tags: Comment:",
+        "sourceLabel": "FULL of Sakurazaka46 OVERSEA Map",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+        "tags": [
+          "海外",
+          "2025&2026 Taipei"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjKgd6bWa1PCUYgVqs4vvaSL0nvOiZ9w9vSYoZLQpkI2ZU3FMd9dgDwEbvGfSAEDQQQk-Wc4UQCI6CgRBKEjgv4KydVcxQpCJyzJNExIeFIfJWLSVZscxF_hT1ZxqNVd9Cp-tPPqXtXeiEgP39nMX18R8hOZ9HJqNISZRCJA0tJlOyq0c9tCedK4hg7ASg6AGm_AfhA_iqvVE9iihV3kh0pE3PvfQiHirGXQcT-eDBoCCHUffzOEFHe70s%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "FULL of Sakurazaka46 OVERSEA Map",
+          "url": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+          "mapId": "16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+          "layer": "2025&2026 Taipei",
+          "tags": [
+            "海外",
+            "2025&2026 Taipei"
+          ],
+          "name": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - 聯通漢芳"
         },
         "classification": {
           "category": "2025&2026 Taipei",
