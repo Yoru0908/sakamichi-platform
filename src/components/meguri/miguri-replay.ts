@@ -26,6 +26,7 @@ export type MiguriReplay = {
   secondEvent: { title: string; days: number } | null;
   topLive: { title: string; count: number } | null;
   online: Ranked[];
+  onlineCards: Array<Ranked & { days: number; first: string; last: string; months: number[] }>;
   real: Ranked[];
   /** Minutes per member, rounded; the total is rounded once from the exact sum. */
   talk: Ranked[];
@@ -92,6 +93,7 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
   const online = new Map<string, number>(), real = new Map<string, number>(), talk = new Map<string, number>(), all = new Map<string, number>();
   const groupHeld = new Map<string, number>(), slotHeld = new Map<string, number>();
   const days = new Set<string>();
+  const onlineDates = new Map<string, Set<string>>();
   const events = new Map<string, { days: Set<string>; tickets: number }>();
   const venues = new Map<string, { days: Set<string>; tickets: number }>();
   const monthMember = Array.from({ length: 12 }, () => new Map<string, number>());
@@ -106,6 +108,11 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
     if (held === 0 || entry.date > today) continue;
     const kind = kindOf(entry);
     days.add(entry.date);
+    if (kind === 'online') {
+      const dates = onlineDates.get(entry.member) ?? new Set<string>();
+      dates.add(entry.date);
+      onlineDates.set(entry.member, dates);
+    }
     add(kind === 'real' ? real : online, entry.member, held);
     add(all, entry.member, held);
     add(talk, entry.member, held * talkSecondsPerTicket(entry));
@@ -161,6 +168,13 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
 
   const dates = [...days].sort();
   const talkSeconds = ranked(talk);
+  const onlineRows = ranked(online);
+  // Rank by held tickets exactly like the chapter. Count a date once across slots.
+  const onlineCards = onlineRows.slice(0, 5).map(row => {
+    const dates = [...onlineDates.get(row.name)!].sort();
+    const months = [...new Set(dates.map(date => Number(date.slice(5, 7))))];
+    return { ...row, days: dates.length, first: dates[0], last: dates[dates.length - 1], months };
+  });
   return {
     firstDay: dates[0] ?? null, lastDay: dates.at(-1) ?? null,
     year,
@@ -174,7 +188,7 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
     topEvent: eventRows[0] ?? null,
     secondEvent: eventRows[1] ? { title: eventRows[1].title, days: eventRows[1].days } : null,
     topLive: topLive ? { title: topLive.name, count: topLive.value } : null,
-    online: ranked(online),
+    online: onlineRows, onlineCards,
     real: ranked(real),
     talkSeconds, totalSeconds: seconds,
     talk: talkSeconds.map((row) => ({ ...row, value: Math.round(row.value / 60) })),

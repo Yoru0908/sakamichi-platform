@@ -7,6 +7,16 @@
 .mr-page{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;gap:4cqw;padding:21cqw 8cqw 10cqw;background:var(--pbg);color:var(--pfg);overflow:hidden}
 .mr-page.mr-wipe{animation:mr-wipe .75s cubic-bezier(.7,0,.2,1) both}
 @keyframes mr-wipe{from{clip-path:circle(0% at var(--ox) var(--oy))}to{clip-path:circle(160% at var(--ox) var(--oy))}}
+/* Tie the motion to the chapter even when the cursor never moves. */
+.mr-wipe:is([data-chapter=events],[data-chapter=sign],[data-chapter=venues]){animation-name:mr-ticket-in}
+.mr-wipe:is([data-chapter=online],[data-chapter=real],[data-chapter=first]){animation-name:mr-curtain}
+.mr-wipe:is([data-chapter=talk],[data-chapter=type],[data-chapter=outro]){animation-name:mr-fade}
+.mr-wipe:is([data-chapter=months],[data-chapter=slots]){animation-name:mr-lift}
+.mr-wipe[data-back=true]{--tilt:-1}
+@keyframes mr-ticket-in{from{transform:translateX(calc(112% * var(--tilt,1))) rotate(calc(7deg * var(--tilt,1)));border-radius:8cqw}to{transform:none}}
+@keyframes mr-curtain{from{clip-path:inset(0 50% round 42cqw)}to{clip-path:inset(0 0 round 0)}}
+@keyframes mr-fade{from{opacity:0}to{opacity:1}}
+@keyframes mr-lift{from{clip-path:inset(100% 0 0);transform:translateY(12cqw)}to{clip-path:inset(0);transform:none}}
 .mr-head,.mr-foot{flex:none}
 .mr-hero{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4cqw;min-height:0}
 .mr-live .mr-head{animation:mr-rise .6s cubic-bezier(.2,.8,.2,1) .1s both}
@@ -144,7 +154,7 @@ dialog.mr-sheet{padding:0}
 .mr-sheet .mr-ctrl{gap:6px}
 .mr-sheet .mr-btn{padding-inline:12px}
 .mr-sheet .mr-preview+.mr-ctrl{display:grid;grid-template-columns:repeat(2,1fr)}
-.mr-sheet .mr-btn:last-child:nth-child(odd){grid-column:1/-1}
+.mr-sheet .mr-preview+.mr-ctrl .mr-btn:last-child:nth-child(odd){grid-column:1/-1}
 .mr-cover{background:var(--paper);color:var(--ink);box-shadow:0 3cqw 9cqw #29172326;transform:rotate(-4deg);border-radius:4cqw;padding:6cqw;position:relative}
 .mr-cover-year{font:italic 800 24cqw/.98 Georgia,serif;letter-spacing:-.075em}
 .mr-cover-label{font-size:5cqw;margin-top:5cqw;line-height:1.2;letter-spacing:.16em;font-weight:800}
@@ -173,11 +183,37 @@ dialog.mr-sheet{padding:0}
 .mr-months span{width:100%;text-align:center;line-height:6cqw}
 .mr-page[data-chapter=first] .mr-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .mr-chip{font-size:4cqw;padding-right:1.5cqw}
-@media(max-width:370px){.mr-dock .mr-btn span{display:none}.mr-dock .mr-index-btn{padding:0 7px}.mr-index button{font-size:13px;padding:6px 4px;gap:5px}}
+@media(max-width:370px){.mr-dock .mr-main svg{display:none}.mr-dock .mr-main{font-size:13px;padding-inline:8px}.mr-dock .mr-index-btn{padding:0 7px}.mr-index button{font-size:13px;padding:6px 4px;gap:5px}}
 @media(max-height:510px) and (orientation:landscape){.mr-overlay{flex-direction:row}.mr-player{width:min(60vw,calc((100dvh - 22px)*9/16))}.mr-dock{flex-direction:column}.mr-page{padding-top:64px}.mr-note,.mr-row,.mr-basis,.mr-cta button,.mr-tile p,.mr-ticket p,.mr-key{font-size:4cqw}.mr-brand{font-size:3.6cqw}.mr-chip-btn{padding:0 4px;font-size:11px}.mr-cta button{padding:0 2cqw}}
 @media(max-height:730px){
   .mr-sheet>div{max-height:97dvh;padding:12px 14px max(12px,env(safe-area-inset-bottom))}
   .mr-sheet .mr-preview{min-height:0;padding:6px;margin-top:6px}
   .mr-sheet .mr-preview img,.mr-sheet .mr-preview canvas{max-height:clamp(112px,calc(95dvh - 385px),40svh)}
   .mr-sheet .mr-ctrl,.mr-sheet label{margin-top:5px!important}
+}
+
+.mr-page[aria-hidden=true]{pointer-events:none}
+.mr-card-hint{font-size:max(12px,3.5cqw);font-weight:700;opacity:.8;line-height:1.3;margin:0 0 1.4cqw}
+.mr-cards{gap:0}
+.mr-cards .mr-row{position:relative;min-height:11.6cqw;padding-right:5.3cqw}
+.mr-cards button{position:absolute;inset:0;display:flex;width:100%;justify-content:flex-end;align-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:2cqw}
+.mr-cards button:hover,.mr-cards button:focus-visible{background:color-mix(in srgb,currentColor 9%,transparent)}
+.mr-cards button:focus-visible{outline:2px solid currentColor}
+.mr-page[data-chapter=online]{padding-bottom:6cqw}
+.mr-page[data-chapter=online] .mr-portrait{width:29cqw}
+.mr-album .mr-sheet-title{margin-bottom:6px}
+.mr-album h2 small{opacity:.65;font-size:13px;margin-left:6px;font-variant-numeric:tabular-nums}
+.mr-picker{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px}
+.mr-picker select{font-size:16px;font-weight:700;min-width:0;width:100%;padding:0 8px;height:44px;border:1px solid var(--border-primary,#ddd);border-radius:12px;color:inherit;background:var(--bg-primary,#fff);cursor:pointer}
+.mr-sheet .mr-formats{align-items:center;justify-content:flex-start;margin:8px 0;gap:5px}
+.mr-formats label{display:flex;align-items:center;gap:4px;margin-left:auto;min-height:44px;font-size:13px;font-weight:600;cursor:pointer}
+.mr-formats input{margin:0}
+.mr-sheet .mr-formats .mr-btn{padding-inline:9px;font-size:13px}
+.mr-album .mr-preview{height:clamp(160px,calc(91dvh - 377px),44svh);min-height:0;padding:6px;margin-top:6px}
+.mr-album .mr-preview img,.mr-album .mr-preview canvas{max-height:calc(clamp(160px,91dvh - 377px,44svh) - 12px)}
+@media(max-width:370px){.mr-sheet .mr-formats .mr-btn{padding-inline:6px;font-size:12px}.mr-formats label{font-size:12px}}
+.mr-dock .mr-btn{white-space:nowrap}
+@media(max-width:350px){
+  .mr-dock .mr-index-btn svg{display:none}
+  .mr-dock .mr-btn{padding-inline:6px;font-size:12px}
 }

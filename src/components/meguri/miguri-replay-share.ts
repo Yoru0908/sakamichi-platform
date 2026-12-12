@@ -39,6 +39,10 @@ export type ShareSpec = {
   xl?: boolean;
   /** Member whose round photo heads the image. */
   avatar?: string;
+  card?: {
+    rank: number;
+    details?: { months: number[]; days: string; tickets: string; daysLabel: string; dateLabel: string; range: string };
+  };
   big?: { value: number; unit: string; pre?: string };
   sub?: string;
   rows?: Array<{ label: string; value: number }>;
@@ -131,9 +135,55 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
   T(brand.name + ' Replay', PAD, 112, { w: 800, px: 32, f: NUM });
   T(String(c.year), W - PAD, 112, { w: 800, px: 32, f: NUM, a: 'right' });
 
-  if (spec.avatar) { const name = spec.avatar; block(170, (y) => face(name, PAD + 80, y + 80, 80)); }
-  if (spec.eyebrow) para(spec.eyebrow, 38, 700, 0.85);
-  if (spec.title) {
+  // A single-member print has its own composition. The private variant receives no dates or counts.
+  if (spec.card && spec.avatar) {
+    const name = spec.avatar, { rank, details } = spec.card;
+    const height = H - 360;
+    block(height, y => {
+      const strip = details ? 266 : 0;
+      const edge = y + height - strip;
+      const pw = tall ? 618 : 530, ph = height - strip - 15, left = W - PAD - pw;
+      x.save();
+      x.beginPath();
+      x.roundRect(left, y, pw, ph, [pw / 2, pw / 2, 42, 42]);
+      x.fillStyle = ramp.paper;
+      x.fill();
+      x.clip();
+      const img = c.photos.get(name);
+      if (img) {
+        const scale = Math.max(pw / img.width, ph / img.height);
+        const w = img.width * scale, h = img.height * scale;
+        x.drawImage(img, left + (pw - w) / 2, y + (ph - h) * 0.12, w, h);
+      } else {
+        T(name.slice(0, 1), left + pw / 2, y + ph * 0.55, { px: 225, w: 900, a: 'center', c: ramp.deep });
+      }
+      x.restore();
+      T('ONLINE', PAD, y + 54, { px: 46, f: NUM, w: 900 });
+      T('No.', PAD, y + 180, { px: 58, f: NUM, w: 800, c: ramp.deep });
+      T(String(rank).padStart(2, '0'), PAD - 10, y + 395, { px: 270, w: 900, max: left - PAD - 16, f: NUM });
+      const labelWidth = Math.min(IN, 82 + name.length * 100);
+      R(PAD, edge - 190, labelWidth, 156, 28, ramp.deep);
+      T(name, PAD + 34, edge - 78, { px: 98, w: 900, c: '#fff', max: labelWidth - 68 });
+      if (!details) return;
+      const base = edge + 25;
+      R(PAD, base, IN, 241, 32, ramp.paper);
+      T(details.daysLabel, PAD + 32, base + 54, { px: 30, c: ramp.deep });
+      T(details.days, PAD + 32, base + 123, { px: 60, w: 900, max: 184 });
+      T(details.tickets, PAD + 234, base + 123, { px: 46, max: 180 });
+      T(details.dateLabel, W - PAD - 32, base + 54, { px: 30, c: ramp.deep, a: 'right' });
+      T(details.range, W - PAD - 32, base + 120, { px: 52, w: 800, f: NUM, a: 'right', max: 408 });
+      for (let i = 0; i < 12; i++) {
+        const active = details.months.includes(i + 1), start = PAD + 32 + i * 71;
+        R(start, base + 157, 59, 54, 14, active ? ramp.deep : ramp.light);
+        T(String(i + 1), start + 30, base + 195, { px: 30, f: NUM, a: 'center', c: active ? '#fff' : ramp.ink });
+      }
+    });
+  } else if (spec.avatar) {
+    const name = spec.avatar, radius = tall ? (spec.hideValues ? 225 : 180) : 100;
+    block(radius * 2, y => face(name, PAD + radius, y + radius, radius));
+  }
+  if (!spec.card && spec.eyebrow) para(spec.eyebrow, 38, 700, 0.85);
+  if (!spec.card && spec.title) {
     const px = spec.xl ? 132 : 88, lh = px * 1.14, lines = wrap(spec.title, px, 900, IN);
     block(lines.length * lh, (y) => lines.forEach((l, i) => T(l, PAD, y + px * 0.95 + i * lh, { px, w: 900 })));
   }
@@ -157,7 +207,15 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
     const values = rows.map((r) => r.value), mx = Math.max(1, ...values), lead = values.indexOf(Math.max(...values));
     const nx = PAD + (rank ? 56 : 0), photo = rank, lx = nx + (photo ? 58 : 0), bx = PAD + (rank ? 380 : 240);
     const bw = W - PAD - (spec.hideValues ? 0 : 150) - bx;
-    rows.forEach((r, i) => block(64, (y) => {
+    if (spec.hideValues && rank) {
+      const h = tall ? 126 : 92;
+      rows.forEach((r, i) => block(h, y => {
+        R(PAD, y, IN, h, h / 2, s.soft);
+        T(String(i + 1), PAD + 52, y + h / 2 + 16, { px: 44, w: 900, f: NUM, a: 'center' });
+        face(r.label, PAD + 150, y + h / 2, h * 0.4);
+        T(r.label, PAD + 235, y + h / 2 + 18, { px: 52, max: IN - 270 });
+      }));
+    } else rows.forEach((r, i) => block(64, (y) => {
       if (rank) { T(String(i + 1), PAD, y + 46, { px: 38, w: 800, f: NUM }); face(r.label, nx + 24, y + 33, 24); }
       T(r.label, lx, y + 46, { px: 36, max: bx - lx - 16 });
       if (spec.hideValues) return;
