@@ -1,0 +1,189 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { List, ChevronLeft, ChevronRight, Pause, Play, Share2, X } from "lucide-react";
+import { replayTranslator } from "./replay-copy";
+import { brand, type LiveRecord, type ReplayEntry } from "./replay-source";
+import { buildMiguriReplay } from "./miguri-replay";
+import { ReplayDialog } from "./ReplayDialog";
+import { REPLAY_GROUPS, replayFont, sceneOf } from "./miguri-replay-share";
+import { buildDeck } from "./MiguriReplayPages";
+import MiguriReplayShare from "./MiguriReplayShare";
+import "./miguri-replay.css";
+
+// ミーグリ Replay (2026-12-06): full-screen stories over the dashboard. Tap right = next, left 30% = back,
+// hold = pause, arrows / Esc on a keyboard. Every page except the opening one can be shared as an image.
+type Props = {
+  entries: ReplayEntry[]; year: number; onClose: () => void; language: "zh" | "en" | "ja";
+  photo: (name: string) => string; loadLives: () => Promise<LiveRecord[] | null>;
+};
+type Shown = { index: number; origin: { x: string; y: string } | null; n: number };
+
+export default function ReplayPlayer({ entries, year, onClose, language, photo, loadLives }: Props) {
+  const [lang, setLang] = useState<"zh" | "ja">(language === "zh" ? "zh" : "ja");
+  const t = useMemo(() => replayTranslator(lang), [lang]);
+  const [indexOpen, setIndexOpen] = useState(false);
+  const [hide, setHide] = useState(false);
+  const [tall, setTall] = useState(false);
+  const locale = lang === "zh" ? "zh-CN" : "ja-JP";
+  const [lives, setLives] = useState<{ records: LiveRecord[] | null } | null>(null);
+  const [shown, setShown] = useState<Shown>({ index: 0, origin: null, n: 0 });
+  const [leaving, setLeaving] = useState<Shown | null>(null);
+  const [paused, setPaused] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [sharing, setSharing] = useState<number | null>(null);
+  const held = useRef(false);
+  const elapsed = useRef(0);
+  const bars = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const timer = window.setTimeout(() => { alive = false; setLives({ records: null }); }, 8000);
+    loadLives().catch(() => null).then((records) => {
+      if (alive) { window.clearTimeout(timer); setLives({ records }); }
+    });
+    return () => { alive = false; window.clearTimeout(timer); };
+  }, [loadLives]);
+  const r = useMemo(() => (lives ? buildMiguriReplay({ entries, year, lives: lives.records }) : null), [entries, year, lives]);
+  const ramp = REPLAY_GROUPS[r?.group ?? "sakurazaka"];
+  const current = useRef(0);
+  const show = useCallback((index: number, origin: Shown["origin"] = null) => {
+    elapsed.current = 0;
+    if (current.current === index) return;
+    current.current = index;
+    setLeaving(origin && !matchMedia("(prefers-reduced-motion: reduce)").matches ? shown : null);
+    setShown({ index, origin, n: shown.n + 1 });
+  }, [shown]);
+  const deck = useMemo(
+    () => (r ? buildDeck({ r, t, locale, ramp, photo, onShare: () => setSharing(current.current), onAgain: () => show(0) }) : []),
+    [r, t, locale, ramp, photo, show],
+  );
+  const count = deck.length;
+  const go = useCallback((step: number, origin: Shown["origin"] = null) => {
+    const next = shown.index + step;
+    if (next < 0 || next >= count) return;
+    show(next, origin ?? { x: step > 0 ? "82%" : "18%", y: "55%" });
+  }, [shown.index, count, show]);
+
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = setTimeout(() => setLeaving(null), 800);
+    return () => clearTimeout(timer);
+  }, [leaving]);
+
+  const modalOpen = indexOpen || sharing !== null;
+  // Only touch the active progress indicator. Paused/finished decks don't poll every frame.
+  useEffect(() => {
+    if (!count) return;
+    const bar = bars.current?.querySelectorAll<HTMLElement>("b")[shown.index];
+    const duration = deck[shown.index].dur ?? 6500;
+    const lastPage = shown.index === count - 1;
+    const paint = () => { if (bar) bar.style.transform = "scaleX(" + (lastPage ? 1 : Math.min(1, elapsed.current / duration)) + ")"; };
+    paint();
+    if (paused || modalOpen || lastPage) return;
+    let raf = 0, last = performance.now();
+    const tick = (now: number) => {
+      if (!held.current && !document.hidden) elapsed.current += Math.min(100, now - last);
+      last = now;
+      paint();
+      if (elapsed.current >= duration) show(shown.index + 1);
+      else raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [count, deck, paused, modalOpen, shown.index, show]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (modalOpen || event.defaultPrevented) return;
+      if (event.key === "ArrowRight") go(1);
+      else if (event.key === "ArrowLeft") go(-1);
+      else if (event.key === " " && event.target === stage.current) { event.preventDefault(); setPaused((v) => !v); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [go, modalOpen]);
+  useEffect(() => { stage.current?.focus({ preventScroll: true }); }, [r]);
+
+  const press = useRef<{ id: number; x: number; y: number; start: number } | null>(null);
+  const onDown = (event: ReactPointerEvent) => {
+    if (!event.isPrimary || event.button !== 0 || (event.target as HTMLElement).closest("button,a")) return;
+    held.current = true;
+    press.current = { id: event.pointerId, x: event.clientX, y: event.clientY, start: performance.now() };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onUp = (event: ReactPointerEvent) => {
+    const p = press.current;
+    if (!p || p.id !== event.pointerId) return;
+    press.current = null;
+    held.current = false;
+    if (event.type !== "pointerup") return;
+    const dx = event.clientX - p.x, dy = event.clientY - p.y;
+    const box = event.currentTarget.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top;
+    const swipe = Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.4;
+    if (!swipe && (performance.now() - p.start > 280 || Math.hypot(dx, dy) > 16)) return;
+    go(swipe ? (dx < 0 ? 1 : -1) : (x < box.width * 0.3 ? -1 : 1), { x: x + "px", y: y + "px" });
+  };
+
+  const page = deck[shown.index];
+  const scene = page ? sceneOf(page.scene, ramp) : sceneOf("deep", ramp);
+  const vars = { "--deep": ramp.deep, "--mid": ramp.mid, "--light": ramp.light, "--paper": ramp.paper, "--ink": ramp.ink, "--shape": ramp.petal, "--cfg": scene.fg, "--f": replayFont(lang) } as CSSProperties;
+  const renderPage = (s: Shown, live: boolean) => {
+    const p = deck[s.index];
+    if (!p) return null;
+    const sc = sceneOf(p.scene, ramp);
+    const style = { "--pbg": sc.bg, "--pfg": sc.fg, "--acc": sc.acc, "--soft": sc.soft, "--tbg": sc.tbg, "--stc": sc.stc, "--ox": s.origin?.x ?? "82%", "--oy": s.origin?.y ?? "55%" } as CSSProperties;
+    const blob = (i: number, color: string, delay = "0s") => {
+      const [x, y, size] = [[62, -14, 70], [-24, 72, 64], [58, 70, 58], [-30, -8, 66]][i % 4];
+      return <i className="mr-blob" style={{ left: `${x}%`, top: `${y}%`, width: `${size}cqw`, background: color, animationDelay: delay }} />;
+    };
+    return (
+      <section data-chapter={p.key} key={`${s.n}-${lang}`} className={`mr-page${live ? " mr-live" : ""}${live && s.origin && leaving ? " mr-wipe" : ""}`} style={style} aria-hidden={!live}>
+        {blob(s.index, sc.a)}{blob(s.index + 2, sc.b, "-4s")}
+        {p.body()}
+      </section>
+    );
+  };
+
+  return (
+    <ReplayDialog className="mr-overlay" label={t("open", { year })} onClose={onClose}>
+      <div className="mr-player" lang={locale}>
+        <div ref={stage} className="mr-stage" style={vars} tabIndex={0} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={onUp} onLostPointerCapture={onUp} onContextMenu={(e) => e.preventDefault()}
+          aria-roledescription="slides" aria-label={`${shown.index + 1} / ${count || 1}`}>
+          {r ? <>{leaving ? renderPage(leaving, false) : null}{renderPage(shown, true)}</> : <p className="mr-note" style={{ position: "absolute", inset: "45% 0 auto", textAlign: "center", color: "#fff" }}>{t("loading")}</p>}
+          <div className="mr-chrome">
+            <div ref={bars} className="mr-bars">{deck.map((p, i) => <i key={p.key}><b style={{ transform: i < shown.index ? "scaleX(1)" : i === shown.index ? undefined : "scaleX(0)" }} /></i>)}</div>
+            <div className="mr-brand">
+              <span>{brand.name} Replay</span>
+              <span className="mr-top-actions">
+                {brand.languageSwitch && <button type="button" className="mr-chip-btn" onClick={() => { elapsed.current = 0; setLang(lang === "zh" ? "ja" : "zh"); }}>{lang === "zh" ? "日本語" : "中文"}</button>}
+                <button type="button" className="mr-chip-btn" onClick={onClose} aria-label={t("close")}><X size={18} /></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="mr-ctrl mr-dock">
+        <button type="button" className="mr-btn mr-index-btn" disabled={!count} aria-label={t("chapters")} onClick={() => setIndexOpen(true)}><List size={18} />{shown.index + 1}/{count || 1}</button>
+        <button type="button" className="mr-btn" onClick={() => go(-1)} disabled={shown.index === 0} aria-label={t("prev")}><ChevronLeft size={20} /></button>
+        <button type="button" className="mr-btn" aria-label={paused ? t("play") : t("pause")} onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? <Play size={18} /> : <Pause size={18} />}</button>
+        <button type="button" className="mr-btn" onClick={() => go(1)} disabled={shown.index >= count - 1} aria-label={t("next")}><ChevronRight size={20} /></button>
+        {page?.share && <button type="button" className="mr-btn mr-main" aria-label={t("share")} onClick={() => setSharing(shown.index)}><Share2 size={17} /><span>{t("share")}</span></button>}
+      </div>
+      {indexOpen && <ReplayDialog className="mr-sheet" label={t("chapters")} onClose={() => setIndexOpen(false)}>
+        <div>
+          <div className="mr-sheet-title"><h2>{year} · {t("chapters")}</h2>
+            <button type="button" className="mr-btn" onClick={() => setIndexOpen(false)} aria-label={t("close")}><X size={18} /></button>
+          </div>
+          <div className="mr-index">{deck.map(({ key }, i) => (
+            <button type="button" key={key} aria-current={shown.index === i ? "step" : undefined}
+              onClick={() => { show(i); setIndexOpen(false); }}>
+              <span>{String(i + 1).padStart(2, "0")}</span>{t(`chapter_${key}`)}
+            </button>
+          ))}</div>
+        </div>
+      </ReplayDialog>}
+      {sharing !== null && r && deck[sharing]?.share ? (
+        <MiguriReplayShare hide={hide} setHide={setHide} tall={tall} setTall={setTall} page={deck[sharing]} scene={sceneOf(deck[sharing].scene, ramp)} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setSharing(null)} />
+      ) : null}
+    </ReplayDialog>
+  );
+}

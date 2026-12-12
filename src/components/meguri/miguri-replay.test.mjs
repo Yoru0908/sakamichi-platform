@@ -80,3 +80,33 @@ test('copy: zh and ja have the same keys, ja keeps Japanese forms, en shows the 
     assert.deepEqual(params(zh[key]), params(ja[key]), key);
   }
 });
+
+test('the first meeting excludes entirely lapsed tickets, planned rows and non-meet purchases', () => {
+  const entries = [
+    row('old', 'A', '2025-02-14', 5, 1, { lapsedTickets: 1 }),
+    row('other', 'A', '2025-04-14', 5, 1, { category: 'その他' }),
+    row('new', 'A', '2026-04-14', 2, 1),
+    row('next', 'B', '2026-12-31', 4, 4),
+  ];
+  const r = buildMiguriReplay({ entries, year: 2026, today: TODAY, lives: null });
+  assert.deepEqual(r.firsts, ['A']);
+  assert.equal(r.totalSeconds, 9);
+  assert.equal(r.firstDay, '2026-04-14');
+  assert.equal(r.lastDay, r.firstDay);
+  assert.equal(r.won, 5);
+  assert.equal(r.days, 1);
+});
+
+test('same signing, member and day adds two minutes only once, including per-member totals', () => {
+  const r = buildMiguriReplay({ entries: [sign('a', 'A', TODAY), sign('b', 'A', TODAY), sign('c', 'B', TODAY, { status: 'planned' })], year: 2026, today: TODAY, lives: null });
+  assert.deepEqual(r.talkSeconds, [{ name: 'A', value: 120 }]);
+  assert.equal(r.totalSeconds, 120);
+  assert.equal(r.rate, null);
+  assert.deepEqual(replayPages(r), ['intro', 'numbers', 'talk', 'sign', 'outro']);
+});
+
+test('early slots remain morning even for people who only entered the first two slots', () => {
+  const r = buildMiguriReplay({ entries: [row('a', 'A', TODAY, 3, 1), row('b', 'A', TODAY, 6, 6, { slot: 2 })], year: 2026, today: TODAY, lives: [] });
+  assert.equal(r.type.time, 'morning');
+  assert.equal(r.type.topSlot, 2);
+});

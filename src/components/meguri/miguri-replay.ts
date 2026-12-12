@@ -1,17 +1,12 @@
 // ミーグリ Replay (2026-12-06): the year as a deck of pages, one finding each. Pure data, no DOM.
 // Same rules as the 振り返り card: talk time and "会った" count only held tickets (won − 失効) up to today;
 // 当選 / 応募 cover the whole year. A page whose data is empty is left out, never shown as 0.
-import type { MiguriGroupId } from '@/utils/auth-api';
-import { entryLotteryCounts, isMiguriLotteryResult, lotteryResultCounts, type DashboardEntryLike } from './meguri-helpers.ts';
-import { attendedLives, SIGN_MINUTES, talkSecondsPerTicket, type LiveRecord } from './miguri-recap.ts';
-import { yearOf } from './miguri-share.ts';
+import {
+  entryLotteryCounts, isMiguriLotteryResult, lotteryResultCounts, attendedLives, SIGN_MINUTES,
+  talkSecondsPerTicket, yearOf, type LiveRecord, type MiguriGroupId, type ReplayEntry,
+} from './replay-source.ts';
+export type { ReplayEntry } from './replay-source.ts';
 
-export type ReplayEntry = DashboardEntryLike & {
-  eventSlug?: string | null;
-  eventTitle?: string | null;
-  venue?: string | null;
-  group?: MiguriGroupId | null;
-};
 export type Ranked = { name: string; value: number };
 export type ReplayTime = 'morning' | 'day' | 'night';
 export type ReplayStyle = 'one' | 'box' | 'balance';
@@ -20,6 +15,8 @@ export type MiguriReplay = {
   year: number;
   group: MiguriGroupId;
   days: number;
+  firstDay: string | null;
+  lastDay: string | null;
   won: number;
   applied: number;
   rate: number | null;
@@ -32,10 +29,12 @@ export type MiguriReplay = {
   real: Ranked[];
   /** Minutes per member, rounded; the total is rounded once from the exact sum. */
   talk: Ranked[];
+  talkSeconds: Ranked[];
+  totalSeconds: number;
   totalMinutes: number;
   venues: Array<{ name: string; days: number; tickets: number }>;
   signed: string[];
-  /** Members met this year who had no 当選 in any earlier year. Empty when there is no earlier year to compare with. */
+  /** Members met this year who held no ticket in any earlier year. Empty when there is no earlier year to compare with. */
   firsts: string[];
   months: Array<{ won: number; top: string | null }>;
   /** Held tickets per 部 number, ascending by 部. */
@@ -62,7 +61,8 @@ function typeOf(heldBySlot: Map<string, number>, members: Ranked[], held: number
   const slots = [...heldBySlot].map(([slot, value]) => [Number(slot), value] as const);
   const maxSlot = Math.max(...slots.map(([slot]) => slot));
   const topSlot = [...slots].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
-  const pos = (topSlot - 1) / Math.max(1, maxSlot - 1);
+  // 部1–2 are early even if the viewer never entered the later slots.
+  const pos = (topSlot - 1) / Math.max(4, maxSlot - 1);
   const share = members[0].value / held;
   return {
     time: pos < 0.34 ? 'morning' : pos > 0.66 ? 'night' : 'day',
@@ -72,6 +72,11 @@ function typeOf(heldBySlot: Map<string, number>, members: Ranked[], held: number
   };
 }
 
+function signedTicket(entry: ReplayEntry) {
+  return kindOf(entry) === 'sign' && entry.status !== 'planned'
+    && entryLotteryCounts(entry).won > (entry.lapsedTickets ?? 0);
+}
+
 export function buildMiguriReplay({ entries, year, lives, today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tokyo' }) }: {
   /** Every year's entries: 「はじめて」 compares with earlier years. */
   entries: ReplayEntry[];
@@ -79,7 +84,8 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
   lives: LiveRecord[] | null;
   today?: string;
 }): MiguriReplay {
-  const own = entries.filter((entry) => yearOf(entry.date) === year);
+  const valid = entries.filter(({ date }) => yearOf(date) !== null && /^(0[1-9]|1[012])$/.test(date.slice(5, 7)));
+  const own = valid.filter((entry) => yearOf(entry.date) === year);
   const results = own.filter(isMiguriLotteryResult);
   let applied = 0, won = 0, seconds = 0;
   const memberApplied = new Map<string, number>(), memberWon = new Map<string, number>(), rescued = new Map<string, number>();
@@ -102,7 +108,7 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
     days.add(entry.date);
     add(kind === 'real' ? real : online, entry.member, held);
     add(all, entry.member, held);
-    add(talk, entry.member, (held * talkSecondsPerTicket(entry)) / 60);
+    add(talk, entry.member, held * talkSecondsPerTicket(entry));
     seconds += held * talkSecondsPerTicket(entry);
     if (entry.group) add(groupHeld, entry.group, held);
     if (entry.slot > 0) add(slotHeld, String(entry.slot), held);
@@ -122,14 +128,21 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
     }
   }
 
-  const signedRows = own.filter((entry) => kindOf(entry) === 'sign' && entry.date <= today && entryLotteryCounts(entry).won > 0 && !(entry.lapsedTickets && entry.lapsedTickets >= entryLotteryCounts(entry).won));
+  const signedRows = own.filter((entry) => entry.date <= today && signedTicket(entry));
   const signed = [...new Set(signedRows.map((entry) => entry.member))];
-  const signings = new Set(signedRows.map((entry) => `${entry.eventSlug ?? entry.eventTitle ?? ''}|${entry.date}|${entry.member}`)).size;
-  const signEvents = new Set(signedRows.map((entry) => `${entry.eventSlug ?? entry.eventTitle ?? ''}|${entry.date}`)).size;
-  for (const entry of signedRows) add(talk, entry.member, SIGN_MINUTES);
-
-  const earlier = entries.filter((entry) => (yearOf(entry.date) ?? year) < year);
-  const metBefore = new Set(earlier.filter((entry) => (isMiguriLotteryResult(entry) ? lotteryResultCounts(entry).won : entryLotteryCounts(entry).won) > 0).map((entry) => entry.member));
+  const signingKeys = new Set<string>(), signingDates = new Set<string>();
+  for (const entry of signedRows) {
+    const event = `${entry.eventSlug || entry.eventTitle || ''}|${entry.date}`;
+    const key = `${event}|${entry.member}`;
+    if (signingKeys.has(key)) continue;
+    signingKeys.add(key);
+    signingDates.add(event);
+    add(talk, entry.member, SIGN_MINUTES * 60);
+    seconds += SIGN_MINUTES * 60;
+  }
+  const signEvents = signingDates.size;
+  const earlier = valid.filter((entry) => (yearOf(entry.date) ?? year) < year && (isMiguriLotteryResult(entry) || signedTicket(entry)));
+  const metBefore = new Set(earlier.filter((entry) => signedTicket(entry) || heldOf(entry) > 0).map((entry) => entry.member));
   const met = [...new Set([...ranked(all).map((row) => row.name), ...signed])];
   const firsts = earlier.length ? met.filter((name) => !metBefore.has(name)) : [];
 
@@ -142,11 +155,14 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
 
   const crush = [...memberApplied].filter(([, value]) => value >= 10)
     .map(([name, value]) => ({ name, applied: value, won: memberWon.get(name) ?? 0, rescued: rescued.has(name) ? rescued.get(name)! : null }))
-    .sort((a, b) => a.won / a.applied - b.won / b.applied || b.applied - a.applied)[0] ?? null;
+    .sort((a, b) => a.won / a.applied - b.won / b.applied || b.applied - a.applied || a.name.localeCompare(b.name, 'ja'))[0] ?? null;
   const members = ranked(all);
   const heldTotal = members.reduce((sum, row) => sum + row.value, 0);
 
+  const dates = [...days].sort();
+  const talkSeconds = ranked(talk);
   return {
+    firstDay: dates[0] ?? null, lastDay: dates.at(-1) ?? null,
     year,
     group: (ranked(groupHeld)[0]?.name as MiguriGroupId | undefined) ?? 'sakurazaka',
     days: days.size,
@@ -160,8 +176,9 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
     topLive: topLive ? { title: topLive.name, count: topLive.value } : null,
     online: ranked(online),
     real: ranked(real),
-    talk: ranked(talk).map((row) => ({ ...row, value: Math.round(row.value) })),
-    totalMinutes: Math.round(seconds / 60 + signings * SIGN_MINUTES),
+    talkSeconds, totalSeconds: seconds,
+    talk: talkSeconds.map((row) => ({ ...row, value: Math.round(row.value / 60) })),
+    totalMinutes: Math.round(seconds / 60),
     venues: [...venues].map(([name, v]) => ({ name, days: v.days.size, tickets: v.tickets }))
       .sort((a, b) => b.days - a.days || b.tickets - a.tickets || a.name.localeCompare(b.name, 'ja')),
     signed,
@@ -178,7 +195,7 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
 export function replayPages(r: MiguriReplay): ReplayPage[] {
   const has: Record<ReplayPage, boolean> = {
     intro: true,
-    numbers: r.applied > 0 || (r.lives ?? 0) > 0,
+    numbers: r.signEvents > 0 || r.applied > 0 || (r.lives ?? 0) > 0,
     events: Boolean(r.topEvent || r.topLive),
     online: r.online.length > 0,
     talk: r.talk.length > 0,

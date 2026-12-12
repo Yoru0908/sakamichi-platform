@@ -1,7 +1,7 @@
 // ミーグリ Replay share images: one canvas template for every page (1080×1350 for X, 1080×1920 for stories).
 // A page hands over a spec; blocks are stacked and centred. Official photos come in already loaded (same-origin proxy),
 // so the canvas is never tainted; a photo that failed is drawn as the member's initial.
-import type { MiguriGroupId } from '@/utils/auth-api';
+import { brand, type MiguriGroupId } from './replay-source.ts';
 
 /** Each group: a soft ramp (low saturation, user request 2026-12-06) plus an ink for text. Only `deep` carries white text. */
 export const REPLAY_GROUPS: Record<MiguriGroupId, { name: string; deep: string; mid: string; light: string; paper: string; ink: string; pop: string; petal: string }> = {
@@ -43,7 +43,7 @@ export type ShareSpec = {
   sub?: string;
   rows?: Array<{ label: string; value: number }>;
   rank?: boolean;
-  /** 枚数を隠す: bars keep their true proportions, the numbers are left out. */
+  /** 枚数を隠す: omit both bar lengths and values. */
   hideValues?: boolean;
   list?: Array<[string, string]>;
   chips?: string[];
@@ -128,7 +128,7 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
   x.fillRect(0, 0, W, H);
   x.fillStyle = s.a; x.beginPath(); x.arc(W * 0.95, H * 0.1, W * 0.42, 0, 7); x.fill();
   x.fillStyle = s.b; x.beginPath(); x.arc(W * 0.02, H * 0.96, W * 0.38, 0, 7); x.fill();
-  T('46log Replay', PAD, 112, { w: 800, px: 32, f: NUM });
+  T(brand.name + ' Replay', PAD, 112, { w: 800, px: 32, f: NUM });
   T(String(c.year), W - PAD, 112, { w: 800, px: 32, f: NUM, a: 'right' });
 
   if (spec.avatar) { const name = spec.avatar; block(170, (y) => face(name, PAD + 80, y + 80, 80)); }
@@ -143,9 +143,11 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
       let X = PAD;
       const base = y + 210;
       if (pre) { T(pre, X, base, { px: 72, w: 900 }); font(900, 72); X += x.measureText(pre).width + 10; }
-      T(fmt(value), X, base, { px: 240, w: 800, f: NUM });
+      font(900, 72);
+      const limit = W - PAD - X - x.measureText(unit).width - 16;
+      T(fmt(value), X, base, { px: 240, w: 800, f: NUM, max: limit });
       font(800, 240, NUM);
-      X += x.measureText(fmt(value)).width + 16;
+      X += Math.min(limit, x.measureText(fmt(value)).width) + 16;
       T(unit, X, base, { px: 72, w: 900 });
     });
   }
@@ -158,11 +160,12 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
     rows.forEach((r, i) => block(64, (y) => {
       if (rank) { T(String(i + 1), PAD, y + 46, { px: 38, w: 800, f: NUM }); face(r.label, nx + 24, y + 33, 24); }
       T(r.label, lx, y + 46, { px: 36, max: bx - lx - 16 });
+      if (spec.hideValues) return;
       R(bx, y + 18, bw, 32, 16, s.soft);
       x.globalAlpha = i === lead ? 1 : 0.5;
       R(bx, y + 18, Math.max(32, (bw * r.value) / mx), 32, 16, i === lead ? s.acc : s.fg);
       x.globalAlpha = 1;
-      if (!spec.hideValues) T(fmt(r.value), W - PAD, y + 48, { px: 40, w: 800, f: NUM, a: 'right' });
+      if (!spec.hideValues) T(r.value === 0 ? '<1' : fmt(r.value), W - PAD, y + 48, { px: 40, w: 800, f: NUM, a: 'right' });
     }));
   }
   (spec.list ?? []).forEach(([l, v]) => block(132, (y) => {
@@ -212,9 +215,9 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
       legend.forEach(({ name, color }) => {
         R(X, y + 432, 30, 30, 8, color);
         x.stroke();
-        T(name, X + 42, y + 458, { px: 30 });
+        T(name, X + 42, y + 458, { px: 30, max: IN / legend.length - 62 });
         font(700, 30);
-        X += 42 + x.measureText(name).width + 36;
+        X += IN / legend.length;
       });
     });
   }
@@ -222,13 +225,20 @@ export async function renderReplayShare(spec: ShareSpec, tall: boolean, c: Share
 
   const top = 190, bottom = H - 170, gap = 26;
   const used = blocks.reduce((sum, b) => sum + b.h, 0) + gap * (blocks.length - 1);
+  // Long titles, many signatures and TOP5 can exceed the shorter X canvas.
+  // Fit the full composition inside the reserved footer and keep both watermarks fixed.
+  const scale = Math.min(1, (bottom - top) / used);
+  x.save();
+  x.translate(PAD * (1 - scale), top * (1 - scale));
+  x.scale(scale, scale);
   let y = top + Math.max(0, (bottom - top - used) * (tall ? 0.5 : 0.35));
   for (const b of blocks) { b.d(y); y += b.h + gap; }
+  x.restore();
   x.globalAlpha = 0.3;
   x.fillStyle = s.fg;
   x.fillRect(PAD, H - 128, IN, 2);
   x.globalAlpha = 1;
-  T('46log.com/miguri', PAD, H - 72, { px: 32, w: 800, f: NUM });
+  T(brand.url, PAD, H - 72, { px: 32, w: 800, f: NUM });
   T(c.hashtag, W - PAD, H - 72, { px: 30, w: 700, a: 'right', al: 0.85 });
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))), 'image/png'));
 }

@@ -7,6 +7,7 @@ import {
   CircleDollarSign,
   Download,
   LoaderCircle,
+  Play,
   Puzzle,
   RefreshCw,
   Share2,
@@ -23,6 +24,7 @@ import {
   aggregateMiguriDashboard,
   buildMiguriWinRateTrend,
   entryLotteryCounts,
+  isMiguriLotteryResult,
   resolveMiguriEntrySpend,
 } from "./meguri-helpers";
 import WinRateTrend from "./WinRateTrend";
@@ -559,7 +561,12 @@ export default function MiguriDashboard({
   const period: MiguriPeriod = pickedPeriod !== "all" && !years.includes(pickedPeriod) ? "all" : pickedPeriod;
   const [sharing, setSharing] = useState(false);
   // Replay plays one year: the picked one, or the newest year with records when 全期間 is selected.
-  const replayYear = typeof period === "number" ? period : years[0] ?? null;
+  const replayYears = useMemo(() => miguriYears(entries.filter((entry) =>
+    isMiguriLotteryResult(entry) || (entry.category === "サイン会" && entry.status !== "planned"
+      && entry.date <= new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" })
+      && entryLotteryCounts(entry).won > (entry.lapsedTickets ?? 0))
+  )), [entries]);
+  const replayYear = period === "all" ? replayYears[0] : replayYears.includes(period) ? period : null;
   const [replaying, setReplaying] = useState(false);
   // 期间 applies before 组合 / 类型: the totals, ranking, trend and share card all count the same year.
   const periodEntries = useMemo(() => inMiguriPeriod(entries, period), [entries, period]);
@@ -840,14 +847,13 @@ export default function MiguriDashboard({
           >
             <Share2 size={14} /> {tr("shareOpen")}
           </button>
-          {replayYear !== null ? (
+          {replayYear != null ? (
             <button
               type="button"
               onClick={() => setReplaying(true)}
-              disabled={dashboard.totalApplied === 0}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-indigo-500/40 px-4 text-xs font-bold text-[var(--text-primary)] transition-colors hover:bg-indigo-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rose-300 bg-[#fbe2ea] px-4 text-sm font-bold text-[#46293a] transition-colors hover:bg-[#f7ccdd] focus-visible:outline-offset-2"
             >
-              ▶ {replayTranslator(language)("open", { year: replayYear })}
+              <Play size={15} fill="currentColor" /> {replayTranslator(language)("open", { year: replayYear })}
             </button>
           ) : null}
         </div>
@@ -1372,7 +1378,7 @@ export default function MiguriDashboard({
           onClose={() => setSharing(false)}
         />
       ) : null}
-      {replaying && replayYear !== null ? (
+      {replaying && replayYear != null ? (
         <Suspense fallback={null}>
           <MiguriReplay entries={entries} year={replayYear} onClose={() => setReplaying(false)} />
         </Suspense>
