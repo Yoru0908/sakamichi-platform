@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { List, ChevronLeft, ChevronRight, Pause, Play, Image as ImageIcon, X } from "lucide-react";
+import { Film, List, ChevronLeft, ChevronRight, Pause, Play, Image as ImageIcon, X } from "lucide-react";
 import { replayTranslator } from "./replay-copy";
 import { brand, type LiveRecord, type ReplayEntry } from "./replay-source";
 import { buildMiguriReplay } from "./miguri-replay";
@@ -7,6 +7,7 @@ import { ReplayDialog } from "./ReplayDialog";
 import { REPLAY_GROUPS, replayFont, sceneOf } from "./miguri-replay-share";
 import { buildDeck } from "./MiguriReplayPages";
 import MiguriReplayShare from "./MiguriReplayShare";
+import MiguriReplayVideo, { canExportReplayVideo } from "./MiguriReplayVideo";
 import "./miguri-replay.css";
 
 // ミーグリ Replay (2026-12-06): full-screen stories over the dashboard. Tap right = next, left 30% = back,
@@ -20,6 +21,13 @@ type Shown = { index: number; origin: { x: string; y: string } | null; n: number
 export default function ReplayPlayer({ entries, year, onClose, language, photo, loadLives }: Props) {
   const [lang, setLang] = useState<"zh" | "ja">(language === "zh" ? "zh" : "ja");
   const t = useMemo(() => replayTranslator(lang), [lang]);
+  const [videoOk, setVideoOk] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    canExportReplayVideo().then((ok) => { if (alive) setVideoOk(ok); });
+    return () => { alive = false; };
+  }, []);
   const [indexOpen, setIndexOpen] = useState(false);
   const [hide, setHide] = useState(false);
   const [tall, setTall] = useState(false);
@@ -70,7 +78,7 @@ export default function ReplayPlayer({ entries, year, onClose, language, photo, 
     return () => clearTimeout(timer);
   }, [leaving]);
 
-  const modalOpen = indexOpen || sharing !== null;
+  const modalOpen = exporting || indexOpen || sharing !== null;
   // Only touch the active progress indicator. Paused/finished decks don't poll every frame.
   useEffect(() => {
     if (!count) return;
@@ -168,7 +176,9 @@ export default function ReplayPlayer({ entries, year, onClose, language, photo, 
         <button type="button" className="mr-btn" aria-label={paused ? t("play") : t("pause")} onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? <Play size={18} /> : <Pause size={18} />}</button>
         <button type="button" className="mr-btn" onClick={() => go(1)} disabled={shown.index >= count - 1} aria-label={t("next")}><ChevronRight size={20} /></button>
         {page && <button type="button" className="mr-btn mr-main" onClick={() => setSharing(page.key)}><ImageIcon size={17} /><span>{t("outroShare")}</span></button>}
+        {videoOk && r && <button type="button" className="mr-btn mr-video" aria-label={t("video")} onClick={() => setExporting(true)}><Film size={17} /><span>{t("video")}</span></button>}
       </div>
+      {exporting && r && <MiguriReplayVideo current={shown.index} hide={hide} setHide={setHide} deck={deck} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setExporting(false)} />}
       {indexOpen && <ReplayDialog className="mr-sheet" label={t("chapters")} onClose={() => setIndexOpen(false)}>
         <div>
           <div className="mr-sheet-title"><h2>{year} · {t("chapters")}</h2>

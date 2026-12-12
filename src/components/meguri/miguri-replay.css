@@ -126,7 +126,7 @@
 .mr-sheet .mr-btn{color:inherit;border-color:var(--border-primary,#ddd);background:transparent}
 .mr-sheet .mr-btn.mr-main,.mr-sheet .mr-btn[aria-pressed=true]{background:var(--text-primary,#1d0f17);color:var(--bg-primary,#fff);border-color:transparent}
 .mr-preview{display:grid;place-items:center;margin-top:12px;min-height:220px;border-radius:12px;background:var(--bg-secondary,#f4f4f5);padding:10px}
-.mr-preview img{max-height:min(44svh,520px);width:auto;border-radius:8px}
+.mr-preview img,.mr-preview video{max-height:min(44svh,520px);max-width:100%;width:auto;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.mr-page,.mr-page *{animation:none!important}}
 
 /* Full-screen native modal, including the smaller iPhone safe area and landscape. */
@@ -217,3 +217,16 @@ dialog.mr-sheet{padding:0}
   .mr-dock .mr-index-btn svg{display:none}
   .mr-dock .mr-btn{padding-inline:6px;font-size:12px}
 }
+
+@media(max-width:430px){
+  .mr-dock:has(.mr-video) .mr-btn{padding-inline:6px;font-size:13px}
+  .mr-dock:has(.mr-video) .mr-main svg,.mr-dock .mr-video svg{display:none}
+}
+@media(max-width:385px){
+  .mr-dock:has(.mr-video) .mr-index-btn svg{display:none}
+  .mr-dock:has(.mr-video){gap:2px}
+}
+@media(max-width:350px){
+  .mr-dock:has(.mr-video) .mr-btn{padding-inline:3px;font-size:12px}
+}
+@media(max-height:510px) and (orientation:landscape){.mr-dock:has(.mr-video){display:grid;grid-template-columns:repeat(2,minmax(44px,1fr))}}

@@ -111,6 +111,29 @@ test('early slots remain morning even for people who only entered the first two 
   assert.equal(r.type.topSlot, 2);
 });
 
+import { ease, stagger, videoTimeline } from './miguri-replay-share.ts';
+
+test('video animation: every block is fully in at k = 1, so the last frame equals the share image', () => {
+  for (let i = 0; i < 40; i++) assert.equal(stagger(1, i), 1);
+  assert.equal(stagger(0, 0), 0);
+  assert.ok(stagger(0.2, 0) > stagger(0.2, 3), 'later blocks enter later');
+  assert.equal(ease(-1), 0);
+  assert.equal(ease(2), 1);
+});
+
+test('video timeline: pages in order, a still hold at the end of each, crossfade from the previous page', () => {
+  const durs = [2, 3, 4];
+  assert.deepEqual(videoTimeline(durs, 0), { index: 0, k: 0, prev: 0 });
+  const a = videoTimeline(durs, 2.1);
+  assert.equal(a.index, 1);
+  assert.ok(a.prev > 0 && a.prev < 1);
+  assert.equal(videoTimeline(durs, 2 + 3 * 0.85).k, 1, 'last 20% of a page holds still');
+  assert.equal(videoTimeline(durs, 3).prev, 0);
+  const end = videoTimeline(durs, 99);
+  assert.equal(end.index, 2);
+  assert.equal(end.k, 1);
+});
+
 test('member cards count distinct online dates, respect held dates and slots and follow TOP 5 order', () => {
   const rows = [...entries, row('g', '山川宇衣', '2026-03-02', 2, 1, {slot: 3}),
     row('h', '山川宇衣', '2026-11-11', 1, 1), row('i', '山川宇衣', '2026-03-09', 2, 1),

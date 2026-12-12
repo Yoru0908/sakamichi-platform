@@ -4,14 +4,13 @@ import type { ReplayTranslate } from "./replay-copy";
 import { shareOrDownloadImage } from "./replay-delivery";
 import { brand } from "./replay-source";
 import { ReplayDialog } from "./ReplayDialog";
-import { loadPhoto, renderReplayShare, sceneOf, type ReplayRamp, type ShareSpec } from "./miguri-replay-share";
+import { loadPhoto, photosOf, renderReplayShare, sceneOf, type ReplayRamp, type ShareSpec } from "./miguri-replay-share";
 import type { MiguriReplay } from "./miguri-replay";
 import type { DeckPage } from "./MiguriReplayPages";
 
 // Only the selected image is rendered. Browsing the album never seeks the story behind it.
 type Props = { hide: boolean; setHide: (v: boolean) => void; tall: boolean; setTall: (v: boolean) => void; deck: DeckPage[]; cards: MiguriReplay["onlineCards"]; initial: string; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
 
-const photosOf = (spec: ShareSpec) => [...new Set([spec.avatar, ...(spec.rows && spec.rank !== false ? spec.rows.map((r) => r.label) : []), ...(spec.chips ?? [])].filter((n): n is string => Boolean(n)))];
 
 /** X web intent can't carry an image: put it on the clipboard so it can be pasted into the composer. */
 async function copyImage(blob: Blob) {
