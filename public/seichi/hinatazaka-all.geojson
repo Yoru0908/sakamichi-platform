@@ -42478,61 +42478,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8033951,
-          35.7142056
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0a76e7d3d350191bfe20",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0a76e7d3d350191bfe20",
-        "name": "言問橋",
-        "category": "写真集関連",
-        "subcategory": "写真集関連",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "言問橋",
-        "sceneNote": "加藤史帆写真集 https://twitter.com/katoshi_aloha/status/1665335843937214466",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "写真集関連"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7YX6pJEjU-7ntaHVn8U07A__5Gtk20dyu25llR4Zy4q_AhhhgXaydNYkie0do6kI1DWStOKGj33aO0_W59GS4tcp6gKQaz1dUtRPzHeCWYr3wItR1_EhaY8wtfE6ClOv-uRaUXmWkf--_n8LQXVia28oUXmktBOlDx5u71OQxqYlPnM0UqGfdTFaa5oAdNozt2w4tnVr7XVnGWwNjAp4qwtkPySUqvjU398BUEzWW3KhXy4VILME6dqB0%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "写真集関連",
-          "tags": [
-            "日向坂46",
-            "写真集関連"
-          ],
-          "name": "言問橋",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "写真集関連",
-          "subcategory": "写真集関連",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.7597646,
           35.6952513
         ]
@@ -120560,63 +120505,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8055043,
-          35.7173299
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:927c200c30a0edce6275",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:927c200c30a0edce6275",
-        "name": "隅田川河畔",
-        "category": "メンバーブログ・SNS・その他",
-        "subcategory": "メンバーブログ・SNS・その他",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "隅田川河畔",
-        "sceneNote": "「日向坂46の虹」期間中に森本茉莉がスペシャルライティング鑑賞に訪れた場所。（2024.3.24のインスタより） 題名:",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "メンバーブログ・SNS・その他"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5fvh1bh7RC0tcBd66tE9OgxIitpct87prD0GiugkdhoDwxbvkGaKEZzyDswc-5AeOO-DzRbf0Ucih5jONpqDKJOlBwkuEE9_wa6kQ4BZ6we5tNDQgtqIDY556sndyxz1XDH0ixTCKGs5wpPos-1SpX3HWZrU4-iN2Ap0KMuTWupmZeGLaSCbNLCBLaPsCE3HfJjXLK_q4tWxprVd1QLwpQfbtnSLon_xJ7xkQYUWLwzw8SljFVEzqLIrU%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6Z03XyzcUx1mvJJLFdauN9LT_-tecdtFY8631A3zme3X40iTelwHvweFPkRqKo7q5OMMuMzJ93tsa_3i2t06XnyyccyhFn5iuQOhPqmaFSXgQnxcz7LOvm66jVa2tRk-5IrKbKW1s5QlZNbO-1CCPoZo4_brJtH9JXl-MNq-ZX5tUx3Uji7F-ZO-kWmIzIxxvgalfvd9R5puJ85GDmpmKek-KFcLE1V0sojQj_4tudVWAMu2oqkP6sKYU%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7OL-OqqApDntq76OaDxVJFvypkzf_1webQG4hUw6CFxBj-Vl4HYNHrPCL4wi1HU4g3-094HEAuSg5MjVSCuIPQgpBKvkoRsgERaTHL_NscpTt3tJ4eGA9bN4d1ml5HSG1fptWOR-uoIz5XkjFmkm7v0ciJMlPg6xAMcjfj2uCf0ZGoEWFKpo95XlEvL2dtyt0PrHuZWiZDfSLDsrex0LRbt4zWEb2rKnVymJ8ewhll6hsACvN1pMVUgLY%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "メンバーブログ・SNS・その他",
-          "tags": [
-            "日向坂46",
-            "メンバーブログ・SNS・その他"
-          ],
-          "name": "隅田川河畔",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "メンバーブログ・SNS・その他",
-          "subcategory": "メンバーブログ・SNS・その他",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.7964542,
           35.7118413
         ]
@@ -155440,6 +155328,67 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "台南小路",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6482575,
+          35.4524026
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:bf7315f217bc197c8685",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:bf7315f217bc197c8685",
+        "name": "くじらのせなか",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "くじらのせなか",
+        "sceneNote": "2018.01.04発売「20±SWEET KEYAKIZAKA」JANUARY 2018 加藤史帆ソログラビア撮影場所",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgs1xRFxmr6EM1YgmWm5PX3-_HtyiFhg3aJvnyQeIkA5wD0bc3MNUTc6ixfBWppwFp_9pq44rz3X1n6dOvAY1ZNG8PSCdP9vXwF94fmNP-5DOq8V3V1jrk2Gh_RmSnYcXdVgqMYKxbsr344l2WxO8euoB577LJdU0KYuHKYNkN3LawitvS4BHx6IhrY5yZ3QL2BXbJ8wpXnuLy6xmZhMoPVH0_N7GXXSRt79p00ouSoHh3EWGenl0dIz-A%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhEbtjG8Hm96rFA4_isAalcRAAr5ekuwzsrC3PQuov5WFpt5gY9vzHWxJyeCFUwsKxsPsBgXLQPfKGZA82VG5kSWWDgSYXIji0oMJm9lzxz_xOTdZHt16k5NrFQmcQ8lVxbtmpzr2WIQQQqxxnVwVX6WWgGQQ_HbjCcpZUsZniRRQUTsnyIKegrrTcNCqJRAq3Uah7NPMIytt3KLl4_fPwBsYQIiFhBQ__6wovozJ1OhnZtN8s9kfaS2fQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgGoqQUPFBntIMGNklHt-SELfaTtd7v2eTmWliMxeT0DzEYRUJJsymskJurMxHDmiGDTv8rIKb4TImQRbjhpTnxNxi4ParAEq1f9w3jaUozn9Eq43tf-ZEjlniHiIA4rtxF5q1yekiLuI0lxNoZ57M8TVs8WmglZvAog0ZLeeJ48r7OxQZ38Wg-4Jk9h_6nBLEbn40WMiRt8jAKhPQnsPnqZNflijfVXIFLNbBsmOFqhF0NHfais2E0KA8%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjAUjpUyS6qkIg9wEfAf86_5Z1bAH-vweP4aD5ADGCX5whwe4xnStiU7_uuERmTleRVU-vKeoopAjhmUkQYIOSZNoHEL3cN2XBwDwWJznkBRLDgjwW_uEuobX3udAHt0YzOuQzqSP74J-H-y3nFcvPGy-ByyWJyJGP0CWHs_wEWpQhYf7yJgJHeQbP-gf63npwyYY584ZvplTKZgW6NBXAL4xEDUh2-lOHQesd0MA3HMq7a_mxdPW70Xeo%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZi7-mzQPRRNu5XysWcFZ7gGl2Sx7h68Zz5SsTp0ldv4N08TUKXyhH2aufRLTaaj47lAxIq5PnAK0UDih-J09IeUw5SaQFsjwxAXOE3RZUL4ZfxYbVoE_HodKzqzdSKgFtDcKOIDOajRzm6M5GX96kpWvij7C5PMAeh9S95X8V6G2qb_oK3Xr3hL-2Mmi0QlxNyvvVvqpXKWIWoPQ5HfPXZDpqRFrTua4fLAqun-CrhQk1E71KgFL1U3qTs%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgtPXBiCCakvV6fvPbLWDXEQlPAUdiTtiik7KVNdYQEbODhrjGL6BlhC6tfqcby-RTs-D4HbK2XY6igkzc5YuJJMbINV-eTZwuvZM8YzWGtX1HjFDqP7vSaqqn8idptrws6DW6xQoQOCWg1ixwN9DubLLX-enO9JrQl-b8VtDYTO10Irs4_l-5ydArGfWXtNpvU5jOFQZba-EjGfHCcJPTdXVDR_V2wQcVK6BFL1B2rO9FZfsKQmHqx3ws%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhrtB2BbvF94oHUrN6F8byvDhTy2xsAJUEcCatz0s8IFo4Odzzyr5eUCN6b0CRvPsUTZ8Yw_FXz8XruUTY62ErULD4TENOrPTVT_Qgpr30p6hrOPxSlEhtY0QlHO2wlsIzDlyFURJNTiQh92H-5uBRKB3UpDPSNET1wiV5gaJDH4Q3v9oXKD0xlm3ZeNLROUQBrMw3odmgETg9z8tKZ66gvpeahF72H4YJaVDySMfgut2zYerXMIV9pYrc%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "くじらのせなか",
           "group": "日向坂46"
         },
         "classification": {
@@ -261065,20 +261014,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.6482575,
-          35.4524026
+          139.702743,
+          35.6452901
         ]
       },
       "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:bf7315f217bc197c8685",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:bf7315f217bc197c8685",
-        "name": "くじらのせなか",
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:cff602e31dac5d2c7303",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:cff602e31dac5d2c7303",
+        "name": "目黒家発祥の地北側の斜面上",
         "category": "映画・ドラマ・TV番組・雑誌・新聞",
         "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
         "categoryColor": "#5BC2AE",
         "address": "",
-        "sceneTitle": "くじらのせなか",
-        "sceneNote": "2018.01.04発売「20±SWEET KEYAKIZAKA」JANUARY 2018 加藤史帆ソログラビア撮影場所",
+        "sceneTitle": "目黒家発祥の地北側の斜面上",
+        "sceneNote": "2017.03.09発売「BOMB」2017年4月号の加藤史帆、齊藤京子、佐々木美玲のグラビア撮影場所。（崖下からの撮影のため、背景のデジタルゲートビルの上層階のみが確認できる。）",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -261087,13 +261036,7 @@
           "映画・ドラマ・TV番組・雑誌・新聞"
         ],
         "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgs1xRFxmr6EM1YgmWm5PX3-_HtyiFhg3aJvnyQeIkA5wD0bc3MNUTc6ixfBWppwFp_9pq44rz3X1n6dOvAY1ZNG8PSCdP9vXwF94fmNP-5DOq8V3V1jrk2Gh_RmSnYcXdVgqMYKxbsr344l2WxO8euoB577LJdU0KYuHKYNkN3LawitvS4BHx6IhrY5yZ3QL2BXbJ8wpXnuLy6xmZhMoPVH0_N7GXXSRt79p00ouSoHh3EWGenl0dIz-A%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhEbtjG8Hm96rFA4_isAalcRAAr5ekuwzsrC3PQuov5WFpt5gY9vzHWxJyeCFUwsKxsPsBgXLQPfKGZA82VG5kSWWDgSYXIji0oMJm9lzxz_xOTdZHt16k5NrFQmcQ8lVxbtmpzr2WIQQQqxxnVwVX6WWgGQQ_HbjCcpZUsZniRRQUTsnyIKegrrTcNCqJRAq3Uah7NPMIytt3KLl4_fPwBsYQIiFhBQ__6wovozJ1OhnZtN8s9kfaS2fQ%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgGoqQUPFBntIMGNklHt-SELfaTtd7v2eTmWliMxeT0DzEYRUJJsymskJurMxHDmiGDTv8rIKb4TImQRbjhpTnxNxi4ParAEq1f9w3jaUozn9Eq43tf-ZEjlniHiIA4rtxF5q1yekiLuI0lxNoZ57M8TVs8WmglZvAog0ZLeeJ48r7OxQZ38Wg-4Jk9h_6nBLEbn40WMiRt8jAKhPQnsPnqZNflijfVXIFLNbBsmOFqhF0NHfais2E0KA8%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjAUjpUyS6qkIg9wEfAf86_5Z1bAH-vweP4aD5ADGCX5whwe4xnStiU7_uuERmTleRVU-vKeoopAjhmUkQYIOSZNoHEL3cN2XBwDwWJznkBRLDgjwW_uEuobX3udAHt0YzOuQzqSP74J-H-y3nFcvPGy-ByyWJyJGP0CWHs_wEWpQhYf7yJgJHeQbP-gf63npwyYY584ZvplTKZgW6NBXAL4xEDUh2-lOHQesd0MA3HMq7a_mxdPW70Xeo%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZi7-mzQPRRNu5XysWcFZ7gGl2Sx7h68Zz5SsTp0ldv4N08TUKXyhH2aufRLTaaj47lAxIq5PnAK0UDih-J09IeUw5SaQFsjwxAXOE3RZUL4ZfxYbVoE_HodKzqzdSKgFtDcKOIDOajRzm6M5GX96kpWvij7C5PMAeh9S95X8V6G2qb_oK3Xr3hL-2Mmi0QlxNyvvVvqpXKWIWoPQ5HfPXZDpqRFrTua4fLAqun-CrhQk1E71KgFL1U3qTs%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgtPXBiCCakvV6fvPbLWDXEQlPAUdiTtiik7KVNdYQEbODhrjGL6BlhC6tfqcby-RTs-D4HbK2XY6igkzc5YuJJMbINV-eTZwuvZM8YzWGtX1HjFDqP7vSaqqn8idptrws6DW6xQoQOCWg1ixwN9DubLLX-enO9JrQl-b8VtDYTO10Irs4_l-5ydArGfWXtNpvU5jOFQZba-EjGfHCcJPTdXVDR_V2wQcVK6BFL1B2rO9FZfsKQmHqx3ws%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhrtB2BbvF94oHUrN6F8byvDhTy2xsAJUEcCatz0s8IFo4Odzzyr5eUCN6b0CRvPsUTZ8Yw_FXz8XruUTY62ErULD4TENOrPTVT_Qgpr30p6hrOPxSlEhtY0QlHO2wlsIzDlyFURJNTiQh92H-5uBRKB3UpDPSNET1wiV5gaJDH4Q3v9oXKD0xlm3ZeNLROUQBrMw3odmgETg9z8tKZ66gvpeahF72H4YJaVDySMfgut2zYerXMIV9pYrc%3Ffife%3Ds16383"
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiAfTsBQuqjV2aj2IVPDEV5RAmg9uGHIhKEHOLqn9o9xRDwqo0K6k4NyaZSjiPCasJ1x2IOvi4-popNArfuQ8GASM2phZpyb4nyHzZlarFAZmFpT0GhIGrx9XOl8lcTeFhgmRJGD2esN4RTEeolOlrF5H-MYaWNj2H_uX1KY465vpf1EkdJ_DlN7LY2CKh23O2wgtCv06MedvPMMeP91fUVYs5qeAzUXPayRKl_dRTAkZRSHfdilGcO_9M%3Ffife%3Ds16383"
         ],
         "members": [],
         "source": {
@@ -261105,12 +261048,124 @@
             "日向坂46",
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
-          "name": "くじらのせなか",
+          "name": "目黒家発祥の地北側の斜面上",
           "group": "日向坂46"
         },
         "classification": {
           "category": "映画・ドラマ・TV番組・雑誌・新聞",
           "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8033951,
+          35.7142056
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0a76e7d3d350191bfe20",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0a76e7d3d350191bfe20",
+        "name": "言問橋",
+        "category": "写真集関連",
+        "subcategory": "写真集関連",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "言問橋",
+        "sceneNote": "加藤史帆写真集 https://twitter.com/katoshi_aloha/status/1665335843937214466",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "写真集関連"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7YX6pJEjU-7ntaHVn8U07A__5Gtk20dyu25llR4Zy4q_AhhhgXaydNYkie0do6kI1DWStOKGj33aO0_W59GS4tcp6gKQaz1dUtRPzHeCWYr3wItR1_EhaY8wtfE6ClOv-uRaUXmWkf--_n8LQXVia28oUXmktBOlDx5u71OQxqYlPnM0UqGfdTFaa5oAdNozt2w4tnVr7XVnGWwNjAp4qwtkPySUqvjU398BUEzWW3KhXy4VILME6dqB0%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "写真集関連",
+          "tags": [
+            "日向坂46",
+            "写真集関連"
+          ],
+          "name": "言問橋",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "写真集関連",
+          "subcategory": "写真集関連",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8055043,
+          35.7173299
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:927c200c30a0edce6275",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:927c200c30a0edce6275",
+        "name": "隅田川河畔",
+        "category": "メンバーブログ・SNS・その他",
+        "subcategory": "メンバーブログ・SNS・その他",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "隅田川河畔",
+        "sceneNote": "「日向坂46の虹」期間中に森本茉莉がスペシャルライティング鑑賞に訪れた場所。（2024.3.24のインスタより） 題名:",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "メンバーブログ・SNS・その他"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5fvh1bh7RC0tcBd66tE9OgxIitpct87prD0GiugkdhoDwxbvkGaKEZzyDswc-5AeOO-DzRbf0Ucih5jONpqDKJOlBwkuEE9_wa6kQ4BZ6we5tNDQgtqIDY556sndyxz1XDH0ixTCKGs5wpPos-1SpX3HWZrU4-iN2Ap0KMuTWupmZeGLaSCbNLCBLaPsCE3HfJjXLK_q4tWxprVd1QLwpQfbtnSLon_xJ7xkQYUWLwzw8SljFVEzqLIrU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR6Z03XyzcUx1mvJJLFdauN9LT_-tecdtFY8631A3zme3X40iTelwHvweFPkRqKo7q5OMMuMzJ93tsa_3i2t06XnyyccyhFn5iuQOhPqmaFSXgQnxcz7LOvm66jVa2tRk-5IrKbKW1s5QlZNbO-1CCPoZo4_brJtH9JXl-MNq-ZX5tUx3Uji7F-ZO-kWmIzIxxvgalfvd9R5puJ85GDmpmKek-KFcLE1V0sojQj_4tudVWAMu2oqkP6sKYU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7OL-OqqApDntq76OaDxVJFvypkzf_1webQG4hUw6CFxBj-Vl4HYNHrPCL4wi1HU4g3-094HEAuSg5MjVSCuIPQgpBKvkoRsgERaTHL_NscpTt3tJ4eGA9bN4d1ml5HSG1fptWOR-uoIz5XkjFmkm7v0ciJMlPg6xAMcjfj2uCf0ZGoEWFKpo95XlEvL2dtyt0PrHuZWiZDfSLDsrex0LRbt4zWEb2rKnVymJ8ewhll6hsACvN1pMVUgLY%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "メンバーブログ・SNS・その他",
+          "tags": [
+            "日向坂46",
+            "メンバーブログ・SNS・その他"
+          ],
+          "name": "隅田川河畔",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "メンバーブログ・SNS・その他",
+          "subcategory": "メンバーブログ・SNS・その他",
           "method": "source-layer",
           "status": "source"
         },
