@@ -336,6 +336,7 @@ export default function SeichiMap({
   const [facetsCollapsed, setFacetsCollapsed] = useState(false);
   const [selectedWork, setSelectedWork] = useState('ALL');
   const locationListRef = useRef<HTMLDivElement>(null);
+  const facetsRef = useRef<HTMLDivElement>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('ALL');
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
   const [facetSearch, setFacetSearch] = useState('');
@@ -1176,6 +1177,23 @@ export default function SeichiMap({
             </select>
             <ChevronDown size={12} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
           </div>
+          {tagOptions.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setFacetsCollapsed(false);
+                setMobileView('list');
+                // Scroll only the sidebar (scrollIntoView would also scroll the page and hide the header).
+                setTimeout(() => { const el = facetsRef.current; el?.closest('aside')?.scrollTo({ top: el.offsetTop - 8 }); }, 50);
+              }}
+              className={`flex min-h-10 max-w-[200px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-lg ${
+                selectedTag === 'ALL' ? 'border-[var(--border-primary)]' : 'border-2 border-[var(--color-brand-sakura)]'
+              } bg-[var(--bg-primary)] text-[var(--text-primary)]`}
+            >
+              <Tag size={13} className="shrink-0" />
+              <span className="truncate">{selectedTag === 'ALL' ? 'メンバー・作品で絞り込む' : `絞り込み：${selectedTag}`}</span>
+            </button>
+          )}
         </div>
       )}
 
@@ -1193,7 +1211,7 @@ export default function SeichiMap({
         `}
       >
         {/* 顶部标题与搜索栏 */}
-        <div className="p-3.5 sm:p-4 border-b border-[var(--border-primary)]">
+        <div className="shrink-0 md:shrink p-3.5 sm:p-4 border-b border-[var(--border-primary)]">
           <div className="mb-2 flex items-center justify-between pr-28 md:pr-0">
             <div>
               <h1 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight">
@@ -1289,7 +1307,7 @@ export default function SeichiMap({
         </div>
 
         {/* 大层级 Tab 栏（支持横向滑动） */}
-        <div className="border-b border-[var(--border-primary)] bg-[var(--bg-secondary)] px-3 py-2 overflow-x-auto no-scrollbar">
+        <div className="shrink-0 md:shrink border-b border-[var(--border-primary)] bg-[var(--bg-secondary)] px-3 py-2 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5 px-0.5">
             <Layers size={11} />
             <span>大分類</span>
@@ -1338,7 +1356,7 @@ export default function SeichiMap({
 
         {/* 小层级 (Subcategory) Chips */}
         {subcategories.length > 0 && (
-          <div className="border-b border-[var(--border-primary)] bg-[var(--bg-primary)] px-3 py-2 overflow-x-auto no-scrollbar">
+          <div className="shrink-0 md:shrink border-b border-[var(--border-primary)] bg-[var(--bg-primary)] px-3 py-2 overflow-x-auto no-scrollbar">
             <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5 px-0.5">
               <Sparkles size={11} />
               <span>企画・作品</span>
@@ -1380,7 +1398,7 @@ export default function SeichiMap({
         )}
 
         {tagOptions.length > 0 && (
-          <div className="border-b border-[var(--border-primary)] bg-[var(--bg-secondary)] px-3 py-2">
+          <div ref={facetsRef} className="shrink-0 md:shrink border-b border-[var(--border-primary)] bg-[var(--bg-secondary)] px-3 py-2">
             <div className="flex items-center justify-between gap-2 mb-1.5 px-0.5">
               <button type="button" aria-expanded={!facetsCollapsed} aria-label="メンバー・作品フィルターを開閉" onClick={() => setFacetsCollapsed(value => !value)} className="flex min-h-7 items-center gap-1 text-[10px] font-semibold text-[var(--text-tertiary)]">
                 <Tag size={11} /><span>メンバー・作品</span><ChevronDown size={12} className={facetsCollapsed ? '-rotate-90' : ''} />
@@ -1706,7 +1724,7 @@ export default function SeichiMap({
           </div>
         )}
 
-        <details className="absolute left-3 top-28 z-[999] max-w-[220px] md:top-14 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)]/95 px-3 py-2 text-[10px] text-[var(--text-primary)] shadow-sm">
+        <details className="absolute left-3 top-40 z-[999] max-w-[220px] md:top-14 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)]/95 px-3 py-2 text-[10px] text-[var(--text-primary)] shadow-sm">
           <summary className="cursor-pointer font-semibold">アイコンの見方</summary>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {Object.entries(MARKER_STYLES).map(([kind, style]) => <span key={kind} className="flex items-center gap-1.5"><span style={{ color: style.color }} dangerouslySetInnerHTML={{ __html: style.svg }} />{style.label}</span>)}
