@@ -1,4 +1,5 @@
 import { Fragment, useState, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
 import type { ReplayTranslate } from "./replay-copy";
 import { brand } from "./replay-source";
 import { replayPages, topMemberStreak, type MiguriReplay, type Ranked, type ReplayPage } from "./miguri-replay";
@@ -6,8 +7,8 @@ import type { ReplayRamp, SceneName, ShareSpec } from "./miguri-replay-share";
 
 // One entry per Replay page: what the stage shows and what its share image holds. `hide` = 枚数を隠す (ticket and 口
 // counts reveal what was spent, so they are dropped; speech durations are hidden too).
-export type DeckPage = { key: ReplayPage; scene: SceneName; dur?: number; body: () => ReactNode; share?: (hide: boolean) => ShareSpec };
-type Deck = { r: MiguriReplay; t: ReplayTranslate; locale: string; ramp: ReplayRamp; photo: (name: string) => string; onShare: () => void; onAgain: () => void };
+export type DeckPage = { key: ReplayPage; scene: SceneName; dur?: number; body: () => ReactNode; share: (hide: boolean) => ShareSpec };
+type Deck = { r: MiguriReplay; t: ReplayTranslate; locale: string; ramp: ReplayRamp; photo: (name: string) => string; onShare: () => void; onCard: (index: number) => void; onAgain: () => void };
 
 const css = (vars: Record<string, string | number>) => vars as CSSProperties;
 /** A big title shrinks so its longest line fits the stage (84cqw wide), e.g. 「バランスタイプ」. */
@@ -33,7 +34,7 @@ function CountUp({ value, locale }: { value: number; locale: string }) {
   return <span ref={ref}>{value.toLocaleString(locale)}</span>;
 }
 
-export function buildDeck({ r, t, locale, ramp, photo, onShare, onAgain }: Deck): DeckPage[] {
+export function buildDeck({ r, t, locale, ramp, photo, onShare, onCard, onAgain }: Deck): DeckPage[] {
   const y = { year: r.year };
   const fmt = (n: number) => n.toLocaleString(locale);
   const img = (name: string) => (photo(name) ? <img src={photo(name)} alt="" decoding="async" onError={(e) => e.currentTarget.hidden = true} /> : null);
@@ -45,17 +46,18 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onAgain }: Deck)
     <div className="mr-head">{avatar ? <Av name={avatar} lg /> : null}<p className="mr-eyebrow">{lines(eyebrow)}</p>{title ? <h2 className={`mr-title${xl ? " mr-xl" : ""}`}>{lines(title)}</h2> : null}</div>
   );
   const Note = ({ children }: { children: string }) => <p className="mr-note">{lines(children)}</p>;
-  const Rows = ({ list, rank = true }: { list: Ranked[]; rank?: boolean }) => {
+  const Rows = ({ list, rank = true, cards = false }: { list: Ranked[]; rank?: boolean; cards?: boolean }) => {
     const max = Math.max(1, ...list.map((row) => row.value));
     const lead = list.findIndex((row) => row.value === max);
     return (
-      <div className="mr-rows">
+      <div className={cards ? "mr-rows mr-cards" : "mr-rows"}>
         {list.map((row, i) => (
           <div key={row.name} className={`mr-row${rank ? "" : " mr-norank"}${i === lead ? " mr-lead" : ""}`} style={css({ "--d": `${450 + i * 90}ms` })}>
             {rank ? <span className="mr-rk">{i + 1}</span> : null}
             <span className="mr-who">{rank ? <Av name={row.name} /> : null}<span>{rank ? row.name : t("slotLabel", { n: row.name })}</span></span>
             <span className="mr-bar"><b style={{ width: `${Math.max(4, (row.value / max) * 100).toFixed(1)}%` }} /></span>
             <span className="mr-v">{row.value === 0 ? "<1" : fmt(row.value)}</span>
+            {cards && <button type="button" aria-label={t("collection") + " · " + row.name} onClick={() => onCard(i)}><ChevronRight size={16} /></button>}
           </div>
         ))}
       </div>
@@ -158,7 +160,7 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onAgain }: Deck)
         </div>
       </div>
       <div className="mr-foot"><Note>{t("gesture")}</Note></div>
-    </> },
+    </>, share: () => ({ eyebrow: t("introEyebrow", y), title: plain(t("introTitle")), xl: true, note: [r.days ? ramp.name : brand.name, range].filter(Boolean).join("   /   ") }) },
     numbers: {
       scene: "paper",
       body: () => <><Head eyebrow={t("numbersEyebrow", y)} title={t("numbersTitle")} /><div className="mr-hero"><Tiles list={tiles(false)} /></div><div className="mr-foot">{numbersNote && <Note>{numbersNote}</Note>}<p className="mr-basis">{t("basis")}</p></div></>,
@@ -181,8 +183,8 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onAgain }: Deck)
       }),
     },
     online: {
-      scene: "light",
-      body: () => <><Head eyebrow={t("onlineEyebrow")} title={r.online[0]?.name} /><div className="mr-hero"><Spot name={r.online[0]?.name ?? ""} value={r.online[0]?.value ?? 0} /></div><div className="mr-foot"><Rows list={r.online.slice(0, 5)} /></div></>,
+      scene: "light", dur: 9000,
+      body: () => <><Head eyebrow={t("onlineEyebrow")} title={r.online[0]?.name} /><div className="mr-hero"><Spot name={r.online[0]?.name ?? ""} value={r.online[0]?.value ?? 0} /></div><div className="mr-foot"><p className="mr-card-hint">{t("cardHint")}</p><Rows list={r.onlineCards} cards /></div></>,
       share: (hide) => ({ avatar: r.online[0]?.name, eyebrow: t("onlineEyebrow"), title: r.online[0]?.name, big: hide ? undefined : { value: r.online[0]?.value ?? 0, unit: t("tixU") }, rows: r.online.slice(0, 5).map((x) => ({ label: x.name, value: hide ? 1 : x.value })), hideValues: hide }),
     },
     talk: {
@@ -251,7 +253,7 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onAgain }: Deck)
     outro: {
       scene: "deep",
       body: () => <><Petals n={16} /><Head avatar={top || undefined} eyebrow={t("outroEyebrow", y)} title={top ? t("outroTitle", { name: top }) : undefined} /><div className="mr-hero"><Tiles list={outroTiles(false)} /></div>
-        <div className="mr-foot"><div className="mr-cta"><button type="button" onClick={onShare}>{t("outroShare")}</button><button type="button" className="mr-ghost" onClick={onAgain}>{t("outroAgain")}</button></div></div></>,
+        <div className="mr-foot"><div className="mr-cta"><button type="button" onClick={onShare}>{t("gallery")}</button><button type="button" className="mr-ghost" onClick={onAgain}>{t("outroAgain")}</button></div></div></>,
       share: (hide) => ({ avatar: top || undefined, eyebrow: t("outroEyebrow", y), title: top ? plain(t("outroTitle", { name: top })) : undefined, tiles: outroTiles(hide) }),
     },
   };

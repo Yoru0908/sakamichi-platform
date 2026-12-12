@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Download, Film, Share2, X } from "lucide-react";
 import type { ReplayTranslate } from "@/i18n/miguri-replay";
 import { shareOrDownloadImage } from "../seichi/route-share";
-import { loadPhoto, photosOf, sceneOf, type ReplayRamp, type ShareSpec } from "./miguri-replay-share";
+import { loadPhoto, photosOf, sceneOf, type ReplayRamp } from "./miguri-replay-share";
 import type { VideoPage } from "./miguri-replay-video";
 import { ReplayDialog } from "./ReplayDialog";
-import { plain, type DeckPage } from "./MiguriReplayPages";
+import type { DeckPage } from "./MiguriReplayPages";
 
-// Export the whole Replay as one 9:16 MP4 (opening + every shareable page, crossfaded). Made on the device;
+// Export one chapter or the whole Replay as one 9:16 MP4 (including the opening page). Made on the device;
 // 枚数を隠す works the same as for the images.
-type Props = { hide: boolean; setHide: (v: boolean) => void; deck: DeckPage[]; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
+type Props = { current: number; hide: boolean; setHide: (v: boolean) => void; deck: DeckPage[]; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
 type Phase = { kind: "idle" } | { kind: "making"; done: number } | { kind: "done"; blob: Blob; url: string } | { kind: "failed" };
 
 const PAGE_S = 3.2, INTRO_S = 2.6, OUTRO_S = 4.5;
@@ -24,22 +24,22 @@ export async function canExportReplayVideo() {
   }
 }
 
-function videoPages(deck: DeckPage[], ramp: ReplayRamp, t: ReplayTranslate, year: number, hide: boolean): VideoPage[] {
-  const intro: ShareSpec = { eyebrow: t("introEyebrow", { year }), title: plain(t("introTitle")), xl: true, note: ramp.name + " · " + year };
-  const shared = deck.filter((p) => p.share);
-  return [
-    { spec: intro, scene: sceneOf("deep", ramp), dur: INTRO_S },
-    ...shared.map((p, i) => ({ spec: p.share!(hide), scene: sceneOf(p.scene, ramp), dur: i === shared.length - 1 ? OUTRO_S : PAGE_S })),
-  ];
+function videoPages(deck: DeckPage[], ramp: ReplayRamp, hide: boolean, only: number | null): VideoPage[] {
+  return (only === null ? deck : [deck[only]]).map(page => ({
+    chapter: page.key, spec: page.share(hide), scene: sceneOf(page.scene, ramp),
+    dur: only !== null ? 6 : page.key === "intro" ? INTRO_S : page.key === "outro" ? OUTRO_S : PAGE_S,
+  }));
 }
 
-export default function MiguriReplayVideo({ hide, setHide, deck, ramp, lang, locale, year, t, photo, onClose }: Props) {
+export default function MiguriReplayVideo({ current, hide, setHide, deck, ramp, lang, locale, year, t, photo, onClose }: Props) {
+  const [single, setSingle] = useState(false);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [status, setStatus] = useState("");
   const abort = useRef<AbortController | null>(null);
   const url = useRef("");
-  const seconds = Math.round(videoPages(deck, ramp, t, year, false).reduce((sum, p) => sum + p.dur, 0));
-  const filename = `46log-replay-${year}-${lang}.mp4`;
+  const pages = videoPages(deck, ramp, hide, single ? current : null);
+  const seconds = Math.round(pages.reduce((sum, p) => sum + p.dur, 0));
+  const filename = `46log-replay-${year}-${lang}${single ? "-" + deck[current].key : ""}.mp4`;
   const text = [t("post", { year }), `${t("hashtag", { year })} #46log`, "https://46log.com/miguri"].join("\n");
 
   const close = () => { abort.current?.abort(); onClose(); };
@@ -50,7 +50,6 @@ export default function MiguriReplayVideo({ hide, setHide, deck, ramp, lang, loc
     setStatus("");
     setPhase({ kind: "making", done: 0 });
     try {
-      const pages = videoPages(deck, ramp, t, year, hide);
       const names = [...new Set(pages.flatMap((p) => photosOf(p.spec)))];
       const photos = new Map(await Promise.all(names.map(async (name) => [name, photo(name) ? await loadPhoto(photo(name)) : null] as const)));
       if (ctrl.signal.aborted) return setPhase({ kind: "idle" });
@@ -83,6 +82,12 @@ export default function MiguriReplayVideo({ hide, setHide, deck, ramp, lang, loc
     setStatus(t("vdSaved"));
   };
   const making = phase.kind === "making";
+  const reset = () => {
+    if (url.current) URL.revokeObjectURL(url.current);
+    url.current = "";
+    setStatus("");
+    setPhase({ kind: "idle" });
+  };
 
   return (
     <ReplayDialog className="mr-sheet" label={t("vdTitle")} onClose={close} dismissOutside={!making}>
@@ -91,9 +96,15 @@ export default function MiguriReplayVideo({ hide, setHide, deck, ramp, lang, loc
           <h2 style={{ margin: 0, fontSize: 17, fontWeight: 800 }}>{t("vdTitle")}</h2>
           <button type="button" className="mr-btn" onClick={close} aria-label={t("close")}><X size={16} /></button>
         </div>
-        <p style={{ margin: "8px 0 0", fontSize: 13, opacity: 0.8 }}>{t("vdNote", { sec: seconds })}</p>
+        <div className="mr-ctrl" style={{ justifyContent: "flex-start", marginTop: 8 }}>
+          {[false, true].map(clip => <button type="button" key={String(clip)} className="mr-btn" aria-pressed={single === clip} disabled={making}
+            onClick={() => { if (clip !== single) { reset(); setSingle(clip); } }}>{t(clip ? "vdOne" : "vdAll")}</button>)}
+        </div>
+        <p style={{ margin: "8px 0 0", fontSize: 13, opacity: 0.8 }}>
+          {single ? t("vdClip", { sec: seconds, chapter: t(`chapter_${deck[current].key}`) }) : t("vdNote", { sec: seconds })}
+        </p>
         <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 40, marginTop: 8, fontSize: 14, fontWeight: 600 }}>
-          <input type="checkbox" checked={hide} disabled={making} onChange={(event) => { setStatus(""); setHide(event.currentTarget.checked); setPhase({ kind: "idle" }); }} style={{ width: 18, height: 18 }} />
+          <input type="checkbox" checked={hide} disabled={making} onChange={(event) => { reset(); setHide(event.currentTarget.checked); }} style={{ width: 18, height: 18 }} />
           {t("shHide")}
         </label>
         {hide ? <p style={{ margin: 0, fontSize: 12, opacity: 0.7 }}>{t("shHideNote")}</p> : null}

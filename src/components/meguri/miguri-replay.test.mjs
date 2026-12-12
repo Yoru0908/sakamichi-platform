@@ -133,3 +133,16 @@ test('video timeline: pages in order, a still hold at the end of each, crossfade
   assert.equal(end.index, 2);
   assert.equal(end.k, 1);
 });
+
+test('member cards count distinct online dates, respect held dates and slots and follow TOP 5 order', () => {
+  const rows = [...entries, row('g', '山川宇衣', '2026-03-02', 2, 1, {slot: 3}),
+    row('h', '山川宇衣', '2026-11-11', 1, 1), row('i', '山川宇衣', '2026-03-09', 2, 1),
+    real('k', '山川宇衣', '2026-11-15', '京都', 1, 1),
+    ...['あ', 'い', 'う', 'え', 'お'].map(name => row(name, name, '2026-04-01', 1, 1))];
+  const replay = buildMiguriReplay({entries: rows.reverse(), year: 2026, today: TODAY, lives: null});
+  assert.deepEqual(replay.onlineCards[0], {
+    name: '山川宇衣', value: 7, days: 3, first: '2026-03-02', last: '2026-11-11', months: [3, 11],
+  });
+  assert.deepEqual(replay.onlineCards.map(({ name, value }) => ({ name, value })), replay.online.slice(0, 5));
+  assert.deepEqual(buildMiguriReplay({entries: [entries[3]], year: 2026, today: TODAY, lives: null}).onlineCards, []);
+});
