@@ -1,5 +1,5 @@
 .mg-social { display: flex; justify-content: space-evenly; border-bottom: 1px solid var(--border-primary,#ddd); }
-.mg-social button {
+.mg-social :is(button, a) {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -16,4 +16,8 @@
 .mg-social button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
 .mg-social button:disabled { opacity: .45; cursor: default; }
 .mg-social span { font-size: 12px; opacity: .62; }
-.mg-social + textarea { width: 100%; font-size: 16px; }
+.mg-social a { flex-direction: column; gap: 1px; line-height: 1.3; text-decoration: none; }
+.mg-social a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.mg-social a small { font-size: 11px; font-weight: 500; color: var(--text-secondary, #555); }
+button.mg-rednote-fallback { width: 100%; min-height: 44px; color: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.mg-social + textarea, .mg-rednote-fallback + textarea { width: 100%; font-size: 16px; }

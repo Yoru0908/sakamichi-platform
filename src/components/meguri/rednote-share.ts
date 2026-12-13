@@ -1,3 +1,6 @@
+// Public Capa publishing link. Never append a personal Replay URL, file or draft options.
+export const REDNOTE_POST_URL = "xhsdiscover://post";
+
 // Keep text and URLs out of the native payload so photo-only targets remain eligible.
 // Start both operations in the tap handler. Waiting for clipboard permission first
 // can lose the user activation required to open the share sheet on mobile.

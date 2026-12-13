@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { copyText, shareOrDownloadImage } from "../seichi/route-share";
 import { useLanguage } from "@/i18n/use-language";
-import { shareRednotePhoto } from "./rednote-share";
+import { REDNOTE_POST_URL, shareRednotePhoto } from "./rednote-share";
 import "./miguri-social.css";
 
 const copy = {
   zh: {
     rednote: "发小红书",
+    saveFirst: "请先保存图片",
+    shareInstead: "没打开？用系统分享图片",
+    pasteInApp: "文案和链接已复制，请在小红书选图并粘贴。",
     choose: "请选择小红书。文案和链接会同时复制，发帖时可粘贴。",
     noteCopied: "已复制文案和链接，可在小红书发布页粘贴。",
     noteManual: "自动复制失败，请手动复制下方文案和链接。",
@@ -20,6 +23,9 @@ const copy = {
   },
   ja: {
     rednote: "小紅書に投稿",
+    saveFirst: "先に画像を保存",
+    shareInstead: "開かない場合は画像を共有",
+    pasteInApp: "本文とリンクをコピーしました。小紅書で画像を選び、貼り付けてください。",
     choose: "共有シートで小紅書を選んでください。投稿文とリンクをコピーします。",
     noteCopied: "小紅書の投稿画面でコピーした本文とリンクを貼り付けてください。",
     noteManual: "下の本文とリンクを手動でコピーしてください。",
@@ -33,6 +39,9 @@ const copy = {
   },
   en: {
     rednote: "Post to Rednote",
+    saveFirst: "Save image first",
+    shareInstead: "App didn’t open? Share the image instead",
+    pasteInApp: "Caption and link copied. Choose your photo in Rednote and paste.",
     choose: "Choose Rednote. The caption and link will be copied for pasting.",
     noteCopied: "Paste the copied caption and link in Rednote.",
     noteManual: "Copy the caption and link below manually.",
@@ -60,16 +69,28 @@ type Props = {
   language?: "zh" | "ja"; onStatus: (status: string) => void;
 };
 
-// The system sheet controls app selection. Web composers cannot read a local blob URL.
+// The app link opens the composer. Its separate share-sheet fallback can pass the local photo.
 export default function MiguriSocialActions({ image, link, text, filename, language, onStatus }: Props) {
   const current = useLanguage();
   const labels = copy[language ?? current];
   const [manual, setManual] = useState<string>();
+  const [attempted, setAttempted] = useState<string>();
   const caption = [text, link].filter(Boolean).join("\n");
   const touch = typeof window !== "undefined" && (matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
+  const openRednote = () => {
+    // Leave native link activation in the tap event, even if copying is slow or denied.
+    setAttempted(image?.url);
+    setManual(undefined);
+    onStatus("");
+    void copyText(caption).then(copied => {
+      if (!copied) setManual(caption);
+      onStatus(copied ? labels.pasteInApp : labels.noteManual);
+    });
+  };
   const post = async (site: Site) => {
     if (!image || !link) return;
     setManual(undefined);
+    if (site !== "rednote") setAttempted(undefined);
     const title = text.split("\n")[0];
     const download = () => {
       const a = document.createElement("a");
@@ -115,10 +136,18 @@ export default function MiguriSocialActions({ image, link, text, filename, langu
   };
   return <>
     <div className="mg-social">
-      {sites.map((site, index) => <button type="button" key={site} data-share={site} disabled={!image || !link} onClick={() => post(site)}>
-        {site === "rednote" && touch ? labels.rednote : labels.sites[index]} <span aria-hidden="true">↗</span>
-      </button>)}
+      {sites.map((site, index) => site === "rednote" && touch && image && link
+        ? <a key={site} data-share={site} href={REDNOTE_POST_URL} data-astro-reload rel="external noreferrer" onClick={openRednote}>
+            <strong>{labels.rednote} <span aria-hidden="true">↗</span></strong>
+            <small>{labels.saveFirst}</small>
+          </a>
+        : <button type="button" key={site} data-share={site} disabled={!image || !link} onClick={() => post(site)}>
+            {labels.sites[index]} <span aria-hidden="true">↗</span>
+          </button>)}
     </div>
+    {touch && image && link && attempted === image.url && (
+      <button type="button" className="mg-rednote-fallback" onClick={() => post("rednote")}>{labels.shareInstead}</button>
+    )}
     {manual && manual === caption && <textarea readOnly aria-label={labels.label} value={manual} onFocus={e => e.target.select()} />}
   </>;
 }

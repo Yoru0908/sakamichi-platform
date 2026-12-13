@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shareRednotePhoto } from "./rednote-share.ts";
+import { REDNOTE_POST_URL, shareRednotePhoto } from "./rednote-share.ts";
+
+test("Rednote opens the native publisher without user data or a draft override", () => {
+  assert.equal(REDNOTE_POST_URL, "xhsdiscover://post");
+});
 
 const png = new File(["current preview"], "replay.png", { type: "image/png" });
 const caption = "年度回放\nhttps://46log.com/miguri/replay/#z2." + "test".repeat(300);
