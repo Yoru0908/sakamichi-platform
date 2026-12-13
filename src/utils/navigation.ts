@@ -35,6 +35,7 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { labelKey: 'nav.events', href: '/events', icon: 'Ticket' },
       { labelKey: 'nav.event_history', href: '/events/history', icon: 'BookOpen' },
+      { labelKey: 'nav.ledger', href: '/events/ledger', icon: 'Archive' },
     ],
   },
   {
@@ -76,6 +77,7 @@ export const MOBILE_NAV_GROUPS: NavGroup[] = [
     items: [
       { labelKey: 'nav.events', href: '/events', icon: 'Ticket' },
       { labelKey: 'nav.event_history', href: '/events/history', icon: 'BookOpen' },
+      { labelKey: 'nav.ledger', href: '/events/ledger', icon: 'Archive' },
     ],
   },
   {

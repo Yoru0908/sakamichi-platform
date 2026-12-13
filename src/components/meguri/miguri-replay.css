@@ -337,3 +337,10 @@ dialog.mr-sheet{padding:0}
   .mr-sheet .mr-album .mr-preview { height: clamp(148px, 98dvh - 476px, 43dvh); }
   .mr-sheet .mr-album .mr-preview :is(img,canvas) { max-height: calc(clamp(148px, 98dvh - 476px, 43dvh) - 12px); }
 }
+.mr-ledger-total{font-size:11cqw;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mr-ledger-row{display:flex;justify-content:space-between;position:relative;padding-bottom:2cqw;font-size:4.4cqw;font-variant-numeric:tabular-nums}
+.mr-ledger-row i{position:absolute;bottom:0;height:.9cqw;border-radius:2cqw;background:var(--acc);transform-origin:left}
+.mr-live .mr-ledger-row i{animation:mr-ledger-grow .55s ease-out .3s both}
+@keyframes mr-ledger-grow{from{transform:scaleX(0)}}
+.mr-page[data-chapter=ledger] button{display:inline-flex;align-items:center;gap:2cqw;margin-bottom:3cqw}
+@media(prefers-reduced-motion:reduce){.mr-live .mr-ledger-row i{animation:none}}

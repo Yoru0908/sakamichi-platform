@@ -322,6 +322,11 @@ export type AppPayLedger = {
   owner: string;
   totals: { year: string; game: string; count: number; yen: number }[];
 };
+export type LedgerRow = { year:string; source:string; count:number; yen:number };
+export const ledgerTotals = () => miguriFetch<{shopOwner:string; totals:LedgerRow[]}>('/ledger', {cache:'no-store'});
+export const clearShop = (owner:string) => miguriFetch<{cleared:boolean}>('/shop', {
+  method:'DELETE', body:JSON.stringify({owner}),
+});
 export const appPayTotals = () => miguriFetch<AppPayLedger>('/app-pay');
 export const clearAppPay = (owner: string) => miguriFetch<{cleared: boolean}>('/app-pay', {
   method: 'DELETE', body: JSON.stringify({owner}),

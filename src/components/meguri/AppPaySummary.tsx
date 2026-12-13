@@ -8,7 +8,7 @@ const titles: Record<string, string> = {
 };
 const yen = (amount: number) => "¥" + amount.toLocaleString("ja-JP");
 
-// Keep purchases out of Miguri entries, public shares and Replay projections.
+// Private ledger, separate from attendance and public shares.
 export default function AppPaySummary({ tr, revision }: { tr: MiguriTranslate; revision: number }) {
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<AppPayLedger>();

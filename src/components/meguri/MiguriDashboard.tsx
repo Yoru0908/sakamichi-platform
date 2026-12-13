@@ -332,6 +332,7 @@ function ImportSetup({ state, freshness }: {
           </button>
         </> : extensionVersion && <a className="mg-text-action" href="/downloads/46log-miguri-sync.zip?v=1.1.25" download>{tr("payUpdate")}</a>}
         <AppPaySummary tr={tr} revision={payRevision} />
+        <a className="mg-text-action" href="/events/ledger/">{lang === "zh" ? "推活账本" : lang === "en" ? "Fan spending" : "推し活家計簿"} <ArrowRight size={14}/></a>
       </div>
       {!extensionVersion && <p className="mg-install-note">{tr("storeNotice")}</p>}
       <div id="mg-sync-details" hidden={!expanded} className="mg-details">

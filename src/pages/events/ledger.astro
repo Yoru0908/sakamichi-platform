@@ -1,0 +1,8 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PrivateLedger from '@/components/events/PrivateLedger';
+import { t } from '@/i18n';
+---
+<BaseLayout title={t('nav.ledger')} titleKey="nav.ledger" description={t('nav.ledger')}>
+  <PrivateLedger client:only="react" />
+</BaseLayout>
