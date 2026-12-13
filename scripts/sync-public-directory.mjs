@@ -206,6 +206,11 @@ async function refreshPreview() {
     state.url = deployed[0];
     const xml = await get(state.url + '/sitemap.xml');
     assert.equal(xml,await readFile('dist/sitemap.xml','utf8'));
+    const [recent] = JSON.parse(await readFile(dataFile('blog-index'),'utf8'));
+    const article = load(await get(state.url + '/blog/' + recent.id + '/'));
+    assert.equal(article('link[rel=canonical]').attr('href'), 'https://46log.com/blog/' + recent.id + '/');
+    assert.ok(article('astro-island[component-url*="GeoPassGate"]').length);
+    assert.equal(JSON.parse(article('script[type="application/ld+json"]').first().text())['@type'],'BlogPosting');
     state.hash = hash;
     state.deployed = new Date().toISOString();
   }

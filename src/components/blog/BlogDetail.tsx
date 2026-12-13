@@ -311,7 +311,7 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
         {/* Article */}
         <article style={{ background: 'var(--bg-primary)', padding: 32, borderRadius: 8 }}>
           <header className="mb-8 pb-6" style={{ borderBottom: '1px solid var(--border-primary)' }}>
-            <h1 className="text-3xl font-bold mb-3 text-center md:text-left" lang="ja" style={{ color: 'var(--text-primary)' }}>{blog.title}</h1>
+            <h1 className="text-3xl font-bold mb-3 text-center md:text-left" lang="ja" style={{ color: 'var(--text-primary)' }}>{blogMeta(blog).heading}</h1>
             {/* Meta row */}
             <div className="flex items-center justify-center md:justify-start gap-4 text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
               <span className="font-medium" lang="ja">{blog.member}</span>
@@ -359,7 +359,7 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
                 <SharePanel
                   config={{
                     url: typeof window !== 'undefined' ? window.location.href : '',
-                    title: blog.title,
+                    title: blogMeta(blog).heading,
                   }}
                   className="text-xs"
                 />

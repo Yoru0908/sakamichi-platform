@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 import type { BlogItem } from './blog-api';
-import { getCloudinaryUrl, getGroupColor, mapGroupName, nextImageCandidate } from './blog-config';
+import { blogMeta, getCloudinaryUrl, getGroupColor, mapGroupName, nextImageCandidate } from './blog-config';
 
 interface Props {
   blog: BlogItem;
@@ -78,7 +78,7 @@ function BlogCard({ blog, index, onNavigate }: Props) {
           </span>
         </div>
         <div className="blog-meta mb-2">{formattedDate} {blog.group_name || ''}</div>
-        <h3 className="blog-title" lang="ja">{blog.title || ''}</h3>
+        <h3 className="blog-title" lang="ja">{blogMeta(blog).heading}</h3>
       </div>
     </a>
   );

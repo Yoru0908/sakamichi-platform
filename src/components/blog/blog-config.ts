@@ -153,11 +153,11 @@ export function blogMeta(b: { id: string; member?: string; title?: string; publi
   const group = getGroupDisplayName(b.id.split('-')[0]);
   const date = b.publish_date?.slice(0,10) || '';
   const author = [group, b.member].filter(Boolean).join(' ');
-  const heading = b.title?.trim() || author + ' 的博客';
+  const heading = b.title?.trim() || (b.member || group) + ' 的博客';
   return {
     url: 'https://46log.com' + blogPath(b.id),
     heading, author, date,
-    title: [heading, author, date, '46log'].filter(Boolean).join('｜'),
+    title: [heading, b.title?.trim() ? author : group, date, '46log'].filter(Boolean).join('｜'),
     description: `${author} ${date} 成员博客《${heading}》。进入 46log 查看中文翻译、日文原文及中日对照。`,
   };
 }
