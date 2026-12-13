@@ -22,7 +22,8 @@ export type MiguriExtensionAutoState = {
 };
 
 export type MiguriExtensionEvent =
-  | { type: "PONG"; version: string }
+  | { type: "PONG"; version: string; appPay: boolean }
+  | { type: "APP_PAY_SAVED" }
   | { type: "STARTED"; syncSource: "fortunemusic" | "fortunemeets" }
   | { type: "PROGRESS"; title: string; detail: string }
   | { type: "RESULT"; payload: MiguriImportHandoff }
@@ -46,6 +47,10 @@ export function requestMiguriExtensionResult() {
 
 export function acknowledgeMiguriExtensionResult(completedAt?: string) {
   post("ACK_RESULT", { completedAt: completedAt || "" });
+}
+
+export function startAppPay(lang: string) {
+  post("APP_PAY", { lang });
 }
 
 export function startMiguriExtensionSync(
@@ -77,7 +82,9 @@ export function subscribeMiguriExtension(
       return;
 
     if (message.type === "PONG" && typeof message.version === "string") {
-      listener({ type: "PONG", version: message.version });
+      listener({ type: "PONG", version: message.version, appPay: Array.isArray(message.capabilities) && message.capabilities.includes("app-pay-v1") });
+    } else if (message.type === "APP_PAY_SAVED") {
+      listener({ type: "APP_PAY_SAVED" });
     } else if (
       message.type === "STARTED" &&
       (message.syncSource === "fortunemusic" ||

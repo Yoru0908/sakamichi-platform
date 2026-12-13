@@ -30,6 +30,7 @@ import {
   resolveMiguriEntrySpend,
 } from "./meguri-helpers";
 import "./miguri-dashboard.css";
+import AppPaySummary from "./AppPaySummary";
 import WinRateTrend from "./WinRateTrend";
 import MiguriShareDialog from "./MiguriShareDialog";
 import { replayTranslator } from "@/i18n/miguri-replay";
@@ -52,6 +53,7 @@ import {
   runMiguriExtensionAutoSync,
   setMiguriExtensionAutoSync,
   startMiguriExtensionSync,
+  startAppPay,
   subscribeMiguriExtension,
   type MiguriExtensionAutoState,
 } from "./miguri-extension";
@@ -199,7 +201,11 @@ function ImportSetup({ state, freshness }: {
   freshness: ReturnType<typeof aggregateMiguriDashboard>["sourceFreshness"];
 }) {
   const [expanded, setExpanded] = useState(false);
-  const tr = miguriTranslator(useLanguage());
+  const lang = useLanguage();
+  const tr = miguriTranslator(lang);
+  const [appPay, setAppPay] = useState(false);
+  const [includePay, setIncludePay] = useState(false);
+  const [payRevision, setPayRevision] = useState(0);
   const [extensionVersion, setExtensionVersion] = useState("");
   const [extensionMessage, setExtensionMessage] = useState("");
   const [autoState, setAutoState] =
@@ -208,7 +214,11 @@ function ImportSetup({ state, freshness }: {
   useEffect(
     () =>
       subscribeMiguriExtension((event) => {
-        if (event.type === "PONG") setExtensionVersion(event.version);
+        if (event.type === "PONG") {
+          setExtensionVersion(event.version);
+          setAppPay(event.appPay);
+        }
+        if (event.type === "APP_PAY_SAVED") setPayRevision(n => n + 1);
         if (event.type === "STARTED") {
           setExtensionMessage(
             miguriNow("syncStarted", { source: event.syncSource === "fortunemusic" ? "Music" : "Meets" }),
@@ -245,6 +255,10 @@ function ImportSetup({ state, freshness }: {
     }
     setExtensionMessage(tr("openingOfficial"));
     startMiguriExtensionSync(source);
+    if (appPay && includePay) {
+      setIncludePay(false);
+      startAppPay(lang);
+    }
   };
 
   const latest = freshness[0]?.syncedAt;
@@ -290,16 +304,16 @@ function ImportSetup({ state, freshness }: {
             <div className="mg-sync-actions">
               <button type="button" className="mg-primary" onClick={() => startSync("fortunemusic")}>
                 <RefreshCw size={15} className={syncing ? "motion-safe:animate-spin" : ""} />
-                {needsUpdate ? tr("syncMusicUpdateFirst") : tr("syncAll")}
+                {needsUpdate ? tr("syncMusicUpdateFirst") : tr("syncAll")}{appPay && includePay && " + App Pay"}
               </button>
               <button type="button" className="mg-text-action" onClick={() => startSync("fortunemeets")}>
-                {tr("syncMeetsOnly")}
+                {appPay && includePay ? "Meets + App Pay" : tr("syncMeetsOnly")}
               </button>
             </div>
           </>
         ) : (
           <div className="mg-sync-actions">
-            <a href="/downloads/46log-miguri-sync.zip?v=1.1.24" download className="mg-primary">
+            <a href="/downloads/46log-miguri-sync.zip?v=1.1.25" download className="mg-primary">
               <Download size={16} /> {tr("downloadZip")}
             </a>
             <a href="/miguri-support" className="mg-text-action">{tr("installGuide")}</a>
@@ -309,6 +323,15 @@ function ImportSetup({ state, freshness }: {
             </a>
           </div>
         )}
+      </div>
+      <div className="mg-pay">
+        {appPay ? <>
+          <label><input type="checkbox" checked={includePay} onChange={e => setIncludePay(e.target.checked)} />{tr("payInclude")}</label>
+          <button type="button" className="mg-text-action" onClick={() => { setIncludePay(false); startAppPay(lang); }}>
+            {tr("payOnly")}
+          </button>
+        </> : extensionVersion && <a className="mg-text-action" href="/downloads/46log-miguri-sync.zip?v=1.1.25" download>{tr("payUpdate")}</a>}
+        <AppPaySummary tr={tr} revision={payRevision} />
       </div>
       {!extensionVersion && <p className="mg-install-note">{tr("storeNotice")}</p>}
       <div id="mg-sync-details" hidden={!expanded} className="mg-details">
@@ -354,7 +377,7 @@ function ImportSetup({ state, freshness }: {
               </button>
             ) : null}
             <a
-              href="/downloads/46log-miguri-sync.zip?v=1.1.24"
+              href="/downloads/46log-miguri-sync.zip?v=1.1.25"
               download
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-xs font-bold text-white hover:bg-indigo-700"
             >

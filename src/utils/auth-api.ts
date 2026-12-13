@@ -318,6 +318,15 @@ export function createMiguriEntries(payload: CreateMiguriEntriesRequest): Promis
   });
 }
 
+export type AppPayLedger = {
+  owner: string;
+  totals: { year: string; game: string; count: number; yen: number }[];
+};
+export const appPayTotals = () => miguriFetch<AppPayLedger>('/app-pay');
+export const clearAppPay = (owner: string) => miguriFetch<{cleared: boolean}>('/app-pay', {
+  method: 'DELETE', body: JSON.stringify({owner}),
+});
+
 export function importMiguriEntries(records: MiguriImportRecord[]): Promise<ApiResponse<MiguriImportPayload>> {
   return miguriFetch<MiguriImportPayload>('/entries/import', {
     method: 'POST',

@@ -24,6 +24,7 @@ import {
   handleGetSakamichiEvents,
   handleSetSakamichiEventMark,
 } from './routes/sakamichi-events.ts';
+import { handleAppPay } from './routes/app-pay.ts';
 import { handleImportMiguriEntries } from './routes/entry-import.ts';
 import { handleMiguriSync, handleMiguriSoldOutImport, syncMiguriFromSource } from './routes/manage-miguri.ts';
 import { handleDisconnectGoogleCalendar } from './routes/google-calendar.ts';
@@ -50,6 +51,9 @@ type Handler = (req: Request, env: Env) => Promise<Response>;
 
 /** Exact-path routes: "METHOD /path" */
 const routes: Record<string, Handler> = {
+  'GET /api/miguri/app-pay': handleAppPay,
+  'POST /api/miguri/app-pay': handleAppPay,
+  'DELETE /api/miguri/app-pay': handleAppPay,
   'GET /api/miguri/events': handleGetMiguriEvents,
   'POST /api/miguri/entries': handleCreateMiguriEntries,
   'POST /api/miguri/entries/import': handleImportMiguriEntries,

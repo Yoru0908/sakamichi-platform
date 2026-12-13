@@ -205,3 +205,12 @@
   .mg-controls .mg-replay .mg-play { padding-inline: 9px; }
   .mg-exports { row-gap: 5px; }
 }
+
+.mg-pay { display:flex; gap:0 20px; flex-wrap:wrap; align-items:center; font-size:13px; margin-top:4px; }
+.mg-pay label { display:inline-flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; }
+.mg-pay input { width:17px; height:17px; accent-color:var(--text-primary); }
+#mg-pay-details { flex-basis:100%; max-width:32rem; padding:6px 0; font-variant-numeric:tabular-nums; }
+.mg-pay-line { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0; }
+.mg-pay-line strong { font-size:21px; }
+.mg-pay-line b { white-space:nowrap; }
+#mg-pay-details p { margin-top:6px; color:var(--text-secondary); }
