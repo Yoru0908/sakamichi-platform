@@ -356,7 +356,8 @@ export default function SeichiMap({
   const [baseMapStyle, setBaseMapStyle] = useState<BaseMapStyle>('light');
 
   // 巡礼路线：仅在浏览器本地保存，不上传当前位置或行程。
-  const routeStorageKey = `seichi-route:${geojsonUrl}`;
+  // Preserve routes saved before the Yamakawa map joined the live feed.
+  const routeStorageKey = `seichi-route:${geojsonUrl === '/api/seichi-data/yamakawa-ui' ? '/seichi/yamakawa-ui.geojson' : geojsonUrl}`;
   const [routeOpen, setRouteOpen] = useState(false);
   const [routeStopKeys, setRouteStopKeys] = useState<string[]>([]);
   const [routeTravelMode, setRouteTravelMode] = useState<RouteTravelMode>('transit');

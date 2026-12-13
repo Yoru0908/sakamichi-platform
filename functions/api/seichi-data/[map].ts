@@ -3,8 +3,10 @@ const MIN_FEATURES: Record<string, number> = {
   oversea: 100,
   sakurazaka: 1000,
   hinatazaka: 3500,
+  'yamakawa-ui': 95,
 };
 const SOURCES: Record<string, string> = {
+  'yamakawa-ui': 'https://raw.githubusercontent.com/Yoru0908/sakamichi-platform/sakamichi-platform/public/seichi/yamakawa-ui.geojson',
   oversea: 'https://raw.githubusercontent.com/Yoru0908/sakamichi-platform/sakamichi-platform/public/seichi/oversea.geojson',
   sakurazaka: 'https://raw.githubusercontent.com/Yoru0908/sakamichi-platform/sakamichi-platform/public/seichi/sakurazaka-all.geojson',
   hinatazaka: 'https://raw.githubusercontent.com/Yoru0908/sakamichi-platform/sakamichi-platform/public/seichi/hinatazaka-all.geojson',
