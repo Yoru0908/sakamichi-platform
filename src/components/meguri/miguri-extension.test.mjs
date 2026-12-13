@@ -614,6 +614,10 @@ test("Dashboard presents extension sync and removes legacy compatibility import"
   assert.match(dashboardSource, /当前版本需要更新/);
   assert.match(dashboardSource, /v1\.1\.25 支持多个 Meets 账号/);
   assert.match(dashboardSource, /extensionNeedsUpdate/);
+  assert.match(dashboardSource, /startShop\(shop, lang\)/);
+  assert.match(dashboardSource, /櫻坂46 GOODS · Plus Member/);
+  assert.match(dashboardSource, /グッズ・FCを同期/);
+  assert.match(dashboardSource, /同步周边与 FC/);
   assert.match(dashboardSource, /kdfpdlijajcjianjpffgnmodnmigckdh/);
   assert.match(dashboardSource, /从 Chrome Web Store 安装/);
   assert.match(dashboardSource, /下载 v1\.1\.25 ZIP/);

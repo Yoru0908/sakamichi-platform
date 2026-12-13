@@ -22,7 +22,8 @@ export type MiguriExtensionAutoState = {
 };
 
 export type MiguriExtensionEvent =
-  | { type: "PONG"; version: string; appPay: boolean }
+  | { type: "PONG"; version: string; appPay: boolean; shop: boolean }
+  | { type: "SHOP_ERROR" }
   | { type: "APP_PAY_SAVED" }
   | { type: "STARTED"; syncSource: "fortunemusic" | "fortunemeets" }
   | { type: "PROGRESS"; title: string; detail: string }
@@ -47,6 +48,10 @@ export function requestMiguriExtensionResult() {
 
 export function acknowledgeMiguriExtensionResult(completedAt?: string) {
   post("ACK_RESULT", { completedAt: completedAt || "" });
+}
+
+export function startShop(shop: string, lang: string) {
+  post("SHOP", { shop, lang });
 }
 
 export function startAppPay(lang: string) {
@@ -82,7 +87,10 @@ export function subscribeMiguriExtension(
       return;
 
     if (message.type === "PONG" && typeof message.version === "string") {
-      listener({ type: "PONG", version: message.version, appPay: Array.isArray(message.capabilities) && message.capabilities.includes("app-pay-v1") });
+      const capabilities = Array.isArray(message.capabilities) ? message.capabilities : [];
+      listener({ type: "PONG", version: message.version, appPay: capabilities.includes("app-pay-v1"), shop: capabilities.includes("shop-v1") });
+    } else if (message.type === "SHOP_ERROR") {
+      listener({ type: "SHOP_ERROR" });
     } else if (message.type === "APP_PAY_SAVED") {
       listener({ type: "APP_PAY_SAVED" });
     } else if (

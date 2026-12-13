@@ -54,6 +54,7 @@ import {
   setMiguriExtensionAutoSync,
   startMiguriExtensionSync,
   startAppPay,
+  startShop,
   subscribeMiguriExtension,
   type MiguriExtensionAutoState,
 } from "./miguri-extension";
@@ -204,6 +205,8 @@ function ImportSetup({ state, freshness }: {
   const lang = useLanguage();
   const tr = miguriTranslator(lang);
   const [appPay, setAppPay] = useState(false);
+  const [shopAvailable, setShopAvailable] = useState(false);
+  const [shop, setShop] = useState("saku_goods");
   const [includePay, setIncludePay] = useState(false);
   const [payRevision, setPayRevision] = useState(0);
   const [extensionVersion, setExtensionVersion] = useState("");
@@ -217,7 +220,9 @@ function ImportSetup({ state, freshness }: {
         if (event.type === "PONG") {
           setExtensionVersion(event.version);
           setAppPay(event.appPay);
+          setShopAvailable(event.shop);
         }
+        if (event.type === "SHOP_ERROR") setExtensionMessage(miguriNow("shopError"));
         if (event.type === "APP_PAY_SAVED") setPayRevision(n => n + 1);
         if (event.type === "STARTED") {
           setExtensionMessage(
@@ -332,6 +337,24 @@ function ImportSetup({ state, freshness }: {
           </button>
         </> : extensionVersion && <a className="mg-text-action" href="/downloads/46log-miguri-sync.zip?v=1.1.25" download>{tr("payUpdate")}</a>}
         <AppPaySummary tr={tr} revision={payRevision} />
+        {shopAvailable ? (
+          <div className="mg-shop">
+            <select aria-label={tr("shopSource")} value={shop} onChange={e => setShop(e.target.value)}>
+              <option value="saku_goods">櫻坂46 GOODS · Plus Member</option>
+              <option value="hina_goods">日向坂46 GOODS · Plus Member</option>
+              <option value="nogi_goods">乃木坂46 GOODS</option>
+              <option value="saku_fc">櫻坂46 FC GOODS</option>
+              <option value="hina_fc">日向坂46 FC GOODS</option>
+              <option value="sakucolle">サクコレ</option>
+            </select>
+            <button type="button" className="mg-text-action" onClick={() => {
+              setExtensionMessage("");
+              startShop(shop, lang);
+            }}>
+              <RefreshCw size={14} />{tr("shopSync")}
+            </button>
+          </div>
+        ) : null}
         <a className="mg-text-action" href="/events/ledger/">{lang === "zh" ? "推活账本" : lang === "en" ? "Fan spending" : "推し活家計簿"} <ArrowRight size={14}/></a>
       </div>
       {!extensionVersion && <p className="mg-install-note">{tr("storeNotice")}</p>}

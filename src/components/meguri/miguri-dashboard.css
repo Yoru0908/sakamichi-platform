@@ -207,6 +207,13 @@
 }
 
 .mg-pay { display:flex; gap:0 20px; flex-wrap:wrap; align-items:center; font-size:13px; margin-top:4px; }
+.mg-shop { display:flex; align-items:center; gap:0 12px; min-width:0; max-width:100%; flex-wrap:wrap; }
+.mg-shop select { color:var(--text-primary); background:var(--bg-primary); min-width:0; max-width:100%; min-height:44px; font-weight:600; cursor:pointer; }
+.mg-shop button { min-height:44px; }
+@media(max-width:600px) {
+  .mg-shop { width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .mg-shop select { width:100%; text-overflow:ellipsis; }
+}
 .mg-pay label { display:inline-flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; }
 .mg-pay input { width:17px; height:17px; accent-color:var(--text-primary); }
 #mg-pay-details { flex-basis:100%; max-width:32rem; padding:6px 0; font-variant-numeric:tabular-nums; }

@@ -188,9 +188,9 @@ function Summary({ t }: { t: (zh: string, ja: string, en: string) => string }) {
         </p>
         <p>
           {t(
-            '周边需 1.1.26 插件。在已登录的购买履历页点插件图标，逐页核对保存。手机上的サクコレ付费购点履历可粘贴到插件选项。',
-            'グッズは拡張機能 1.1.26 が必要です。購入履歴で拡張機能をクリックし、ページごとに確認・保存します。サクコレは有料購入履歴をオプションに貼り付けられます。',
-            'With extension 1.1.26, open your order history and click the extension on each page. Paste paid Sakucolle receipts in extension options.',
+            '在 Miguri 面板选择商城并点击「同步周边与 FC」（插件 1.1.28），或在购买履历页点击插件图标，逐页核对保存。手机上的サクコレ付费购点履历可粘贴到插件选项。',
+            '拡張機能 1.1.28 ではミーグリ画面で購入先を選び「グッズ・FCを同期」を押してください。履歴画面で拡張機能をクリックしても取り込めます。サクコレは有料購入履歴をオプションに貼り付けられます。',
+            'With extension 1.1.28, select a store on the Miguri dashboard or click the extension on each history page. Paste paid Sakucolle receipts in extension options.',
           )}
         </p>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
