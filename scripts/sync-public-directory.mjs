@@ -1,11 +1,10 @@
 // Public snapshots only. Scheduled updates run in an isolated preview checkout.
 import { load } from 'cheerio';
-import { appendFile, writeFile, readFile, rename } from 'node:fs/promises';
+import { writeFile, readFile, rename, mkdir, unlink, statfs } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const compact = s => s.replace(/\s+/g, '');
@@ -150,22 +149,56 @@ async function blogs(incremental) {
   await save('blog-index', [...seen.values()]);
 }
 
-// Run with macOS launchd. Never execute upstream code, push, or deploy to production.
-// Only the public data files are refreshed; the preview code stays on the reviewed commit.
-async function refreshPreview() {
-  const branch = 'preview/member-history-20261213';
-  const project = 'sakamichi-platform';
-  const root = join(homedir(), 'Library/Application Support/46log-preview');
-  const git = (...args) => execFileSync('git',args,{encoding:'utf8',timeout:90000}).trim();
-  assert.equal(process.cwd(),root);
-  assert.equal(git('branch','--show-current'),branch);
+// Homeserver cron uses a separate preview checkout and the existing Git publisher.
+// Publish just the public <main> and metadata. No app code, article bodies or credentials.
+const root = '/vol1/46log-preview';
+const published = join(root,'published');
+const remoteBranch = 'preview/46log-public-pages';
+const git = (...args) => execFileSync('git',args,{cwd:published,encoding:'utf8',timeout:120000}).trim();
+
+async function publishPages() {
+  assert.equal(git('branch','--show-current'),remoteBranch);
   assert.equal(git('remote','get-url','origin'),'https://github.com/Yoru0908/sakamichi-platform.git');
-  const commit = git('rev-parse','HEAD');
-  const stateFile = '.git/preview-sync.json';
+  const xml = await readFile('dist/sitemap.xml','utf8');
+  const paths = [...xml.matchAll(/<loc>https:\/\/46log.com(\/[^<]*)<\/loc>/g)].map(m=>m[1])
+    .filter(path => /^\/(?:member(?:\/[a-z-]+)?|seichi(?:\/(?:guide|spot)\/[a-z0-9-]+)?|miguri\/history\/(?:singles|[a-z]+\/\d+[a-z]+))\/$/.test(path));
+  assert.ok(paths.length>100 && paths.length<15000);
+  const files = new Set(['sitemap.xml']);
+  for (const path of paths) {
+    const $ = load(await readFile('dist'+path+'index.html','utf8'));
+    assert.equal($('link[rel=canonical]').attr('href'),'https://46log.com'+path);
+    assert.equal($('main script, main iframe, main object, main embed, main astro-island, main form').length,0);
+    $('main *').each((_,el)=>{
+      for (const key of Object.keys(el.attribs)) if (/^on/i.test(key)) $(el).removeAttr(key);
+    });
+    const page = {path, title:$('title').text(), description:$('meta[name=description]').attr('content'), main:$('main').html()};
+    const file = path.slice(1,-1)+'.json';
+    files.add(file);
+    const target = join(published,file);
+    await mkdir(dirname(target),{recursive:true});
+    await writeFile(target,JSON.stringify(page));
+  }
+  for (const file of git('ls-files').split('\n').filter(Boolean)) {
+    assert.match(file,/^(?:(?:member|seichi|miguri)[a-z0-9\/-]*\.json|sitemap\.xml)$/);
+    if (!files.has(file)) await unlink(join(published,file)).catch(err=>{if(err.code!=='ENOENT') throw err;});
+  }
+  await writeFile(join(published,'sitemap.xml'),xml);
+  git('add','-A','--','member','member.json','seichi','seichi.json','miguri','sitemap.xml');
+  if (git('diff','--cached','--name-only')) git('commit','-qm','data: refresh public 46log preview pages');
+  git('push','--quiet','origin','HEAD:refs/heads/'+remoteBranch);
+  return git('rev-parse','HEAD');
+}
+
+async function refreshPreview() {
+  assert.equal(process.cwd(),join(root,'app'));
+  assert.equal(execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim(),'preview/member-history-20261213');
+  const disk = await statfs(root);
+  assert.ok(disk.bavail/disk.blocks>0.05,'/vol1 above 95%');
+  const stateFile = join(root,'sync.json');
   const state = JSON.parse(await readFile(stateFile,'utf8').catch(()=>'{}'));
   const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
   const full = state.full !== today;
-  const digest = createHash('sha256').update(commit);
+  const digest = createHash('sha256').update(execFileSync('git',['rev-parse','HEAD']));
   if (full) await profiles();
   await singles();
   await blogs(!full);
@@ -176,14 +209,13 @@ async function refreshPreview() {
     state[name] = count;
     digest.update(file);
   }
-
-  // Read the same GeoJSON snapshots as the existing map refresh jobs. The clone is
-  // shallow; fetching the production data ref never checks out or merges that ref.
-  git('fetch','--quiet','--depth=1','--no-tags','origin','refs/heads/sakamichi-platform');
+  // Reuse the committed snapshots of all three existing seichi jobs, at one revision.
+  const repo = '/vol1/sakamichi-platform';
+  const rev = execFileSync('git',['-C',repo,'rev-parse','refs/heads/sakamichi-platform'],{encoding:'utf8'}).trim();
   const { maps } = await import('../src/data/seichi.ts');
   for (const file of new Set(Object.values(maps).flatMap(m=>m.files))) {
     const path = 'public/seichi/' + file;
-    const raw = execFileSync('git',['show','FETCH_HEAD:'+path],{maxBuffer:25*1024*1024});
+    const raw = execFileSync('git',['-C',repo,'show',rev+':'+path],{maxBuffer:25*1024*1024});
     const geo = JSON.parse(raw);
     assert.ok(geo.type==='FeatureCollection' && geo.features?.length >= Math.max(1,(state[file]||0)*0.85),file);
     state[file] = geo.features.length;
@@ -193,32 +225,22 @@ async function refreshPreview() {
       await rename(path + '.next',path);
     }
   }
+  state.mapsRevision = rev;
   const hash = digest.digest('hex');
   if (hash !== state.hash) {
-    const run = (tool,args) => execFileSync(tool,args,{encoding:'utf8',timeout:600000,maxBuffer:16*1024*1024});
-    run('npm',['run','build']);
-    console.log(run('npm',['run','check:seo']).trim());
-    await appendFile('dist/_headers','\n/*\n  X-Robots-Tag: noindex\n');
-    const output = run('node_modules/.bin/wrangler',['pages','deploy','dist','--project-name',project,
-      '--branch',branch,'--commit-hash',commit,'--commit-dirty=true']);
-    const deployed = output.match(/https:\/\/[0-9a-f]+\.sakamichi-platform-test\.pages\.dev/);
-    assert.ok(deployed,'Missing preview URL');
-    state.url = deployed[0];
-    const xml = await get(state.url + '/sitemap.xml');
-    assert.equal(xml,await readFile('dist/sitemap.xml','utf8'));
-    const [recent] = JSON.parse(await readFile(dataFile('blog-index'),'utf8'));
-    const article = load(await get(state.url + '/blog/' + recent.id + '/'));
-    assert.equal(article('link[rel=canonical]').attr('href'), 'https://46log.com/blog/' + recent.id + '/');
-    assert.ok(article('astro-island[component-url*="GeoPassGate"]').length);
-    assert.equal(JSON.parse(article('script[type="application/ld+json"]').first().text())['@type'],'BlogPosting');
+    for (const task of ['build','check:seo']) {
+      const output = execFileSync('npm',['run',task],{encoding:'utf8',timeout:600000,maxBuffer:16*1024*1024});
+      console.log(output.trim().split('\n').at(-1));
+    }
+    state.revision = await publishPages();
     state.hash = hash;
-    state.deployed = new Date().toISOString();
+    state.published = new Date().toISOString();
   }
   state.full = today;
   state.checked = new Date().toISOString();
   await writeFile(stateFile+'.next',JSON.stringify(state,null,2));
   await rename(stateFile+'.next',stateFile);
-  console.log(state.checked, state.url, state.hash.slice(0,12));
+  console.log(state.checked, state.revision, state.hash.slice(0,12));
 }
 
 if (process.argv.includes('--preview')) await refreshPreview();
