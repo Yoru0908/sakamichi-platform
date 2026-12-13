@@ -14,7 +14,7 @@ export function ReplayDialog({ className, label, onClose, children, dismissOutsi
   }, []);
   return <dialog ref={ref} className={className} aria-label={label}
     onCancel={(e) => { e.preventDefault(); e.stopPropagation(); onClose(); }}
-    onClick={(e) => { if (dismissOutside && e.target === e.currentTarget && className === "mr-sheet") onClose(); }}>
+    onClick={(e) => { if (dismissOutside && e.target === e.currentTarget && (className === "mr-sheet" || className === "ms-dialog")) onClose(); }}>
     {children}
   </dialog>;
 }

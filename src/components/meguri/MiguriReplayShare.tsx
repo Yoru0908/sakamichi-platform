@@ -1,15 +1,15 @@
 import { useMemo, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, Share2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Copy, Download, Link2, Share2, X } from "lucide-react";
 import type { ReplayTranslate } from "./replay-copy";
 import { shareOrDownloadImage } from "./replay-delivery";
 import { brand } from "./replay-source";
 import { ReplayDialog } from "./ReplayDialog";
-import { loadPhoto, photosOf, renderReplayShare, sceneOf, type ReplayRamp, type ShareSpec } from "./miguri-replay-share";
+import { loadPhoto, photosOf, renderReplayShare, sceneOf, type LinkForSnapshot, type ReplayRamp, type ShareSpec } from "./miguri-replay-share";
 import type { MiguriReplay } from "./miguri-replay";
 import type { DeckPage } from "./MiguriReplayPages";
 
 // Only the selected image is rendered. Browsing the album never seeks the story behind it.
-type Props = { hide: boolean; setHide: (v: boolean) => void; tall: boolean; setTall: (v: boolean) => void; deck: DeckPage[]; cards: MiguriReplay["onlineCards"]; initial: string; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
+type Props = { linkFor?: LinkForSnapshot; hide: boolean; setHide: (v: boolean) => void; tall: boolean; setTall: (v: boolean) => void; deck: DeckPage[]; cards: MiguriReplay["onlineCards"]; initial: string; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
 
 
 /** X web intent can't carry an image: put it on the clipboard so it can be pasted into the composer. */
@@ -22,13 +22,13 @@ async function copyImage(blob: Blob) {
   }
 }
 
-export default function MiguriReplayShare({ hide, setHide, tall, setTall, deck, cards, initial, ramp, lang, locale, year, t, photo, onClose }: Props) {
+export default function MiguriReplayShare({ linkFor, hide, setHide, tall, setTall, deck, cards, initial, ramp, lang, locale, year, t, photo, onClose }: Props) {
   const options = useMemo(() => [
     ...deck.map(({ key, share, scene }, i) => ({
-      key, share, scene: sceneOf(scene, ramp), label: String(i + 1).padStart(2, "0") + "  ·  " + t(`chapter_${key}`),
+      key, share, tone: scene, scene: sceneOf(scene, ramp), label: String(i + 1).padStart(2, "0") + "  ·  " + t(`chapter_${key}`),
     })),
     ...cards.map(({ name, value, days, first, last, months }, i) => ({
-      key: "online-" + (i + 1), scene: sceneOf("light", ramp), label: "No. " + (i + 1) + "  ·  " + name,
+      key: "online-" + (i + 1), tone: "light" as const, scene: sceneOf("light", ramp), label: "No. " + (i + 1) + "  ·  " + name,
       share: (hidden: boolean): ShareSpec => ({
         avatar: name, title: name, eyebrow: t("chapter_online") + "  /  No. " + (i + 1),
         card: {
@@ -46,26 +46,31 @@ export default function MiguriReplayShare({ hide, setHide, tall, setTall, deck, 
   const page = options[index], scene = page.scene;
   const move = (by: number) => setIndex(i => (i + by + options.length) % options.length);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [rendered, setImage] = useState<{ blob: Blob; url: string; id: string } | null>(null);
-  const id = [page.key, hide, tall].join("-");
+  const [rendered, setImage] = useState<{ blob: Blob; url: string; id: string; link?: string } | null>(null);
+  const id = [page.key, hide, tall, lang, year].join("-");
   const image = rendered?.id === id ? rendered : null;
   const [failed, setFailed] = useState(false);
   const [status, setStatus] = useState("");
+  const [manual, setManual] = useState(false);
   const spec = page.share(hide);
   const filename = `${brand.tag}-replay-${year}-${lang}-${page.key}${tall ? "-story" : ""}.png`;
-  const text = [t("post", { year }), [spec.eyebrow, spec.title?.replace(/\n/g, "")].filter(Boolean).join(" "), `${t("hashtag", { year })} #${brand.tag}`, "https://" + brand.url].join("\n");
+  const text = [t("post", { year }), [spec.eyebrow, spec.title?.replace(/\n/g, "")].filter(Boolean).join(" "), `${t("hashtag", { year })} #${brand.tag}`].join("\n");
 
   useEffect(() => {
     let alive = true, url = "";
     setStatus("");
+    setManual(false);
     setImage(null);
     setFailed(false);
     const current = page.share(hide);
     (async () => {
       const names = photosOf(current);
-      const loaded = await Promise.all(names.map(async (name) => [name, photo(name) ? await loadPhoto(photo(name)) : null] as const));
+      const [linked, loaded] = await Promise.all([
+        linkFor?.({ spec: current, tall, scene: page.tone, ramp, lang: lang === "zh" ? "zh" : "ja", year }).catch(() => null),
+        Promise.all(names.map(async (name) => [name, photo(name) ? await loadPhoto(photo(name)) : null] as const)),
+      ]);
       if (!alive) return;
-      const blob = await renderReplayShare(current, tall, { scene, ramp, lang, locale, year, hashtag: t("hashtag", { year }), photos: new Map(loaded) });
+      const blob = await renderReplayShare(current, tall, { qr: linked?.qr, scene, ramp, lang, locale, year, hashtag: t("hashtag", { year }), photos: new Map(loaded) });
       if (!alive) return;
       // 坂ログ permits only same-origin <img> sources on /my. Decode directly to a canvas there.
       if (brand.canvasPreview) {
@@ -78,18 +83,34 @@ export default function MiguriReplayShare({ hide, setHide, tall, setTall, deck, 
         bitmap.close();
       }
       url = URL.createObjectURL(blob);
-      setImage({ blob, url, id });
+      setImage({ blob, url, id, link: linked?.url });
     })().catch(() => alive && setFailed(true));
     return () => {
       alive = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [id, page, hide, tall, scene, ramp, lang, locale, year, t, photo]);
+  }, [linkFor, id, page, hide, tall, scene, ramp, lang, locale, year, t, photo]);
 
+  const copyLink = async (saved = false) => {
+    if (!image?.link) return;
+    try {
+      await navigator.clipboard.writeText(image.link);
+      setManual(false);
+      setStatus(t(saved ? "shLinkSaved" : "shLinkCopied"));
+    } catch {
+      setManual(true);
+      setStatus(t("shManual"));
+    }
+  };
+  const caption = image?.link ? text : text + "\n" + "https://" + brand.url;
   const share = async () => {
     if (!image) return;
-    const result = await shareOrDownloadImage(image.blob, { filename, title: t("post", { year }), text });
-    if (result === "downloaded") setStatus(t("shSaved"));
+    const options = { filename, title: t("post", { year }), text: caption, url: image.link };
+    const result = await shareOrDownloadImage(image.blob, options);
+    if (result === "downloaded") {
+      if (image.link) await copyLink(true);
+      else setStatus(t("shSaved"));
+    }
   };
   const save = () => {
     if (!image) return;
@@ -102,7 +123,8 @@ export default function MiguriReplayShare({ hide, setHide, tall, setTall, deck, 
   const post = async () => {
     if (!image) return;
     const copied = copyImage(image.blob);
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    const url = image.link ? "&url=" + encodeURIComponent(image.link) : "";
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}${url}`, "_blank", "noopener,noreferrer");
     setStatus((await copied) ? t("shPaste") : t("shCopyFailed"));
   };
   const chip = (on: boolean) => `mr-btn${on ? " mr-main" : ""}`;
@@ -130,22 +152,33 @@ export default function MiguriReplayShare({ hide, setHide, tall, setTall, deck, 
             {t("shHide")}
           </label>
         </div>
-        {hide ? <p style={{ margin: 0, fontSize: 12, opacity: 0.7 }}>{t("shHideNote")}</p> : null}
+        {linkFor && <div className="mr-share-caption">
+          <p>{text}</p>
+          {image?.link && <a href={image.link} target="_blank" rel="noopener noreferrer" aria-label={t("shOpenLink")}>
+            {brand.url}/replay/… ↗
+          </a>}
+        </div>}
         <div className="mr-preview">
           {brand.canvasPreview && <canvas ref={canvas} role="img" aria-label={text.split("\n").slice(0, 2).join(" ")} hidden={!image} />}
           {failed ? <p role="alert" style={{ color: "#e11d48", fontSize: 14 }}>{t("shFailed")}</p>
             : image ? brand.canvasPreview ? null : <img src={image.url} alt={text.split("\n").slice(0, 2).join(" ")} />
             : <p role="status" style={{ fontSize: 14, opacity: 0.7 }}>{t("shMaking")}</p>}
         </div>
-        <div className="mr-ctrl" style={{ marginTop: 12 }}>
-          <button type="button" className="mr-btn mr-main" onClick={share} disabled={!image}><Share2 size={15} />{t("shShare")}</button>
-          <button type="button" className="mr-btn" onClick={save} disabled={!image}><Download size={15} />{t("shSave")}</button>
-          {typeof ClipboardItem !== "undefined" && typeof navigator.clipboard?.write === "function" && <button type="button" className="mr-btn" disabled={!image}
-            onClick={async () => image && setStatus(await copyImage(image.blob) ? t("copied") : t("shCopyFailed"))}>{t("copy")}</button>}
-          <button type="button" className="mr-btn" onClick={post} disabled={!image}>{t("shX")}</button>
+        <div className="mr-share-actions">
+          {linkFor && <p className="mr-link-note">{image && !image.link ? t("shLinkError") : t("shLinkNote")}</p>}
+          <div className="mr-share-main">
+            <button type="button" className="mr-btn mr-main" onClick={share} disabled={!image}><Share2 size={16} />{t(image?.link ? "shWithLink" : "shShare")}</button>
+            {linkFor && <button type="button" className="mr-btn mr-copy-link" onClick={() => copyLink()} disabled={!image?.link}><Link2 size={17} />{t("shLink")}</button>}
+          </div>
+          <div className="mr-share-more">
+            <button type="button" className="mr-btn" onClick={save} disabled={!image}><Download size={15} />{t("shSave")}</button>
+            {typeof ClipboardItem !== "undefined" && typeof navigator.clipboard?.write === "function" && <button type="button" className="mr-btn" disabled={!image}
+              onClick={async () => image && setStatus(await copyImage(image.blob) ? t("copied") : t("shCopyFailed"))}><Copy size={15} />{t("copy")}</button>}
+            <button type="button" className="mr-btn" onClick={post} disabled={!image}>{t("shX")}</button>
+          </div>
+          <p className="mr-link-note" role="status">{status || (hide ? t("shHideNote") : t("shNote"))}</p>
+          {manual && image?.link && <textarea aria-label={t("shLink")} readOnly value={image.link} onFocus={e => e.target.select()} />}
         </div>
-        {status ? <p role="status" style={{ margin: "8px 0 0", fontSize: 12, fontWeight: 700, color: "#059669" }}>{status}</p> : null}
-        <p style={{ margin: "10px 0 0", fontSize: 12, opacity: 0.7 }}>{t("shNote")}</p>
       </div>
     </ReplayDialog>
   );

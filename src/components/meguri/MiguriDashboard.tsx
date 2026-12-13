@@ -4,6 +4,7 @@ import {
   BarChart3,
   CalendarDays,
   CheckCircle2,
+  ChevronDown,
   CircleDollarSign,
   Download,
   LoaderCircle,
@@ -27,6 +28,7 @@ import {
   isMiguriLotteryResult,
   resolveMiguriEntrySpend,
 } from "./meguri-helpers";
+import "./miguri-dashboard.css";
 import WinRateTrend from "./WinRateTrend";
 import MiguriShareDialog from "./MiguriShareDialog";
 import { replayTranslator } from "@/i18n/miguri-replay";
@@ -191,7 +193,11 @@ function ImportStatus({
   );
 }
 
-function ImportSetup({ state }: { state: MiguriAutoImportState }) {
+function ImportSetup({ state, freshness }: {
+  state: MiguriAutoImportState;
+  freshness: ReturnType<typeof aggregateMiguriDashboard>["sourceFreshness"];
+}) {
+  const [expanded, setExpanded] = useState(false);
   const tr = miguriTranslator(useLanguage());
   const [extensionVersion, setExtensionVersion] = useState("");
   const [extensionMessage, setExtensionMessage] = useState("");
@@ -240,176 +246,122 @@ function ImportSetup({ state }: { state: MiguriAutoImportState }) {
     startMiguriExtensionSync(source);
   };
 
-  return (
-    <section className="rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-secondary)] p-4 sm:p-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">
-            <RefreshCw size={14} /> {tr("syncKicker")}
-          </div>
-          <h2 className="mt-2 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-            {tr("syncHeading")}
-          </h2>
-        </div>
-        <div
-          className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold ${
-            extensionVersion
-              ? needsUpdate
-                ? "border-amber-500/30 bg-amber-500/10 text-amber-700"
-                : "border-emerald-500/25 bg-emerald-500/10 text-emerald-700"
-              : "border-[var(--border-primary)] bg-[var(--bg-primary)] text-[var(--text-secondary)]"
-          }`}
-        >
-          {extensionVersion && !needsUpdate ? (
-            <CheckCircle2 size={16} />
-          ) : (
-            <Puzzle size={16} />
-          )}
-          {extensionVersion
-            ? tr(needsUpdate ? "extensionOutdated" : "extensionConnected", { v: extensionVersion })
-            : tr("extensionWaiting")}
-        </div>
-      </div>
+  const latest = freshness[0]?.syncedAt;
+  const auto = autoState?.enabled === true;
+  const syncing = autoState?.status === "syncing";
+  const showAuto = !!extensionVersion && !needsUpdate;
+  const status = extensionVersion
+    ? tr(needsUpdate ? "extensionOutdated" : "extensionConnected", { v: extensionVersion })
+    : tr("extensionWaiting");
 
-      {extensionVersion ? (
-        <div className="mt-5 space-y-3">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => startSync("fortunemusic")}
-              className="flex min-h-14 items-center justify-between rounded-2xl bg-indigo-600 px-5 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-            >
-              {needsUpdate ? tr("syncMusicUpdateFirst") : tr("syncAll")} <ArrowRight size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => startSync("fortunemeets")}
-              className="flex min-h-14 items-center justify-between rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-primary)] px-5 text-left text-sm font-bold text-[var(--text-primary)] transition-colors hover:border-pink-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
-            >
-              {tr("syncMeetsOnly")} <ArrowRight size={18} />
-            </button>
+  return (
+    <section className="mg-sync" aria-label={tr("syncKicker")}>
+      <div className="mg-sync-row">
+        <div className="mg-sync-info">
+          <div className="mg-sync-title">
+            <h2>{tr("syncKicker")}</h2>
+            <span className="mg-connection" data-ok={showAuto}>
+              {showAuto ? <CheckCircle2 size={14} /> : <Puzzle size={14} />} {status}
+            </span>
           </div>
-          {needsUpdate ? (
-            <div
-              className="flex flex-col gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 sm:flex-row sm:items-center sm:justify-between"
-              role="alert"
-            >
-              <div>
-                <div className="text-sm font-bold text-amber-800">
-                  {tr("updateNeeded")}
-                </div>
-                <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
-                  {tr("updateBody")}
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-wrap gap-2">
-                {autoState?.enabled ? (
-                  <button
-                    type="button"
-                    onClick={() => setMiguriExtensionAutoSync(false)}
-                    className="min-h-11 rounded-xl border border-amber-600/35 px-3 text-xs font-bold text-amber-800"
-                  >
-                    {tr("turnOffOldAuto")}
-                  </button>
-                ) : null}
-                <a
-                  href="/downloads/46log-miguri-sync.zip?v=1.1.22"
-                  download
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-xs font-bold text-white hover:bg-indigo-700"
-                >
-                  <Download size={15} /> {tr("downloadZip")}
-                </a>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <div className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
-                  <RefreshCw
-                    size={15}
-                    className={
-                      autoState?.status === "syncing" ? "animate-spin" : ""
-                    }
-                  />
-                  {tr("autoHeading")}
-                </div>
-                <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
-                  {tr("autoBody", { n: autoState?.intervalMinutes || 30 })}
-                  {autoState?.lastSuccessAt
-                    ? tr("lastSuccess", { when: relativeSyncTime(autoState.lastSuccessAt, tr) })
-                    : ""}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {autoState?.enabled ? (
-                  <button
-                    type="button"
-                    onClick={runMiguriExtensionAutoSync}
-                    disabled={autoState.status === "syncing"}
-                    className="min-h-11 rounded-xl border border-[var(--border-primary)] px-3 text-xs font-semibold text-[var(--text-primary)] disabled:cursor-wait disabled:opacity-50"
-                  >
-                    {autoState.status === "syncing" ? tr("checking") : tr("checkNow")}
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  aria-pressed={autoState?.enabled === true}
-                  onClick={() =>
-                    setMiguriExtensionAutoSync(!autoState?.enabled)
-                  }
-                  className={`min-h-11 rounded-xl px-4 text-xs font-bold ${
-                    autoState?.enabled
-                      ? "bg-emerald-600 text-white"
-                      : "bg-[var(--bg-secondary)] text-[var(--text-secondary)]"
-                  }`}
-                >
-                  {tr(autoState?.enabled ? "autoOn" : "autoOff")}
-                </button>
-              </div>
-            </div>
-          )}
+          <button type="button" className="mg-details-toggle" aria-expanded={expanded}
+            aria-controls="mg-sync-details" onClick={() => setExpanded(v => !v)}>
+            {latest ? tr("latestSync", { when: relativeSyncTime(latest, tr) }) : tr("syncState")}
+            <ChevronDown size={14} />
+          </button>
         </div>
-      ) : (
-        <div className="mt-5 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-4">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <div className="inline-flex min-h-8 items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 text-xs font-bold text-emerald-800">
-                <Puzzle size={14} /> {tr("zipBadge")}
+        {extensionVersion ? (
+          <>
+            {showAuto && (
+              <div className="mg-auto">
+                <button type="button" className="mg-switch" role="switch" aria-checked={auto}
+                  aria-label={tr("autoHeading")} title={tr("autoBody", { n: autoState?.intervalMinutes || 30 })}
+                  onClick={() => setMiguriExtensionAutoSync(!auto)}>
+                  {tr("autoShort")} <span aria-hidden="true" />
+                </button>
+                {auto && (
+                  <button type="button" className="mg-text-action" onClick={runMiguriExtensionAutoSync} disabled={syncing}>
+                    {syncing ? tr("checking") : tr("checkNow")}
+                  </button>
+                )}
               </div>
-              <div className="mt-3 text-sm font-bold text-[var(--text-primary)]">
-                {tr("installHeading")}
-              </div>
-              <p className="mt-2 text-xs leading-5 text-[var(--text-secondary)]">
-                {tr("installBody")}
-              </p>
+            )}
+            <div className="mg-sync-actions">
+              <button type="button" className="mg-primary" onClick={() => startSync("fortunemusic")}>
+                <RefreshCw size={15} className={syncing ? "motion-safe:animate-spin" : ""} />
+                {needsUpdate ? tr("syncMusicUpdateFirst") : tr("syncAll")}
+              </button>
+              <button type="button" className="mg-text-action" onClick={() => startSync("fortunemeets")}>
+                {tr("syncMeetsOnly")}
+              </button>
             </div>
-            <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-              <a
-                href="/miguri-support"
-                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-primary)] px-4 text-sm font-bold text-[var(--text-primary)] transition-colors hover:border-indigo-500/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-              >
-                {tr("installGuide")}
-              </a>
-              <a
-                href="https://chromewebstore.google.com/detail/46log-%E5%92%AA%E5%92%95%E5%8A%9B%E5%90%8C%E6%AD%A5/kdfpdlijajcjianjpffgnmodnmigckdh?authuser=0&hl=ja"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-              >
-                {tr("installStore")} <ArrowRight size={16} />
-              </a>
-              <a
-                href="/downloads/46log-miguri-sync.zip?v=1.1.22"
-                download
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border-primary)] px-4 text-sm font-bold text-[var(--text-primary)] transition-colors hover:border-indigo-500/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-              >
-                <Download size={16} /> {tr("downloadZip")}
-              </a>
+          </>
+        ) : (
+          <div className="mg-sync-actions">
+            <a href="/downloads/46log-miguri-sync.zip?v=1.1.22" download className="mg-primary">
+              <Download size={16} /> {tr("downloadZip")}
+            </a>
+            <a href="/miguri-support" className="mg-text-action">{tr("installGuide")}</a>
+            <a href="https://chromewebstore.google.com/detail/46log-%E5%92%AA%E5%92%95%E5%8A%9B%E5%90%8C%E6%AD%A5/kdfpdlijajcjianjpffgnmodnmigckdh?authuser=0&hl=ja"
+              target="_blank" rel="noreferrer" className="mg-text-action">
+              {tr("installStore")} <ArrowRight size={14} />
+            </a>
+          </div>
+        )}
+      </div>
+      {!extensionVersion && <p className="mg-install-note">{tr("storeNotice")}</p>}
+      <div id="mg-sync-details" hidden={!expanded} className="mg-details">
+        {showAuto && (
+          <p>
+            <strong>{tr("autoHeading")}</strong> {tr("autoBody", { n: autoState?.intervalMinutes || 30 })}
+            {autoState?.lastSuccessAt && tr("lastSuccess", { when: relativeSyncTime(autoState.lastSuccessAt, tr) })}
+          </p>
+        )}
+        {!extensionVersion && <p><strong>{tr("installHeading")}</strong> {tr("installBody")}</p>}
+        {freshness.length > 0 ? (
+          <ul aria-label={tr("syncState")}>
+            {freshness.slice(0, 6).map(item => (
+              <li key={`${item.source}-${item.group}-${item.syncedAt}`}>
+                <strong>{item.source === "fortunemusic" ? "Music" : "Meets"} {GROUP_LABELS[item.group as MiguriGroupId]}</strong>
+                {" · "}{relativeSyncTime(item.syncedAt, tr)}
+              </li>
+            ))}
+          </ul>
+        ) : <p>{tr("never")}</p>}
+      </div>
+      {needsUpdate && (
+        <div
+          className="mt-3 flex flex-col gap-3 border-l-2 border-amber-500 pl-4 sm:flex-row sm:items-center sm:justify-between"
+          role="alert"
+        >
+          <div>
+            <div className="text-sm font-bold text-[var(--text-primary)]">
+              {tr("updateNeeded")}
             </div>
+            <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
+              {tr("updateBody")}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            {autoState?.enabled ? (
+              <button
+                type="button"
+                onClick={() => setMiguriExtensionAutoSync(false)}
+                className="min-h-11 rounded-xl border border-amber-600/35 px-3 text-xs font-bold text-[var(--text-primary)]"
+              >
+                {tr("turnOffOldAuto")}
+              </button>
+            ) : null}
+            <a
+              href="/downloads/46log-miguri-sync.zip?v=1.1.22"
+              download
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-xs font-bold text-white hover:bg-indigo-700"
+            >
+              <Download size={15} /> {tr("downloadZip")}
+            </a>
           </div>
         </div>
       )}
-
       {extensionMessage ? (
         <p
           className="mt-3 text-xs font-medium text-[var(--text-secondary)]"
@@ -547,6 +499,24 @@ function Donut({
         </p>
       )}
     </section>
+  );
+}
+
+// The native picker stays keyboard and touch accessible. Its visible width follows the selected label.
+function FilterSelect<T extends string | number>({ label, value, items, onChange }: {
+  label: string;
+  value: T;
+  items: { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <label className="mg-picker" data-active={value !== "all"}>
+      <span aria-hidden="true">{items.find(item => item.value === value)?.label}</span>
+      <ChevronDown size={15} aria-hidden="true" />
+      <select aria-label={label} value={value} onChange={e => onChange(items[e.currentTarget.selectedIndex].value)}>
+        {items.map(item => <option value={item.value} key={item.value}>{item.label}</option>)}
+      </select>
+    </label>
   );
 }
 
@@ -818,136 +788,60 @@ export default function MiguriDashboard({
           .join(", ")
       : "";
 
+  const periods = [
+    { value: "all" as const, label: tr("periodAll") },
+    ...years.map(year => ({ value: year, label: tr("periodYear", { year }) })),
+  ];
+
   return (
     <div className="space-y-5 sm:space-y-6">
-      <ImportSetup state={importState} />
-
-      <section aria-label={tr("filters")} className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          {(["all", ...years] as MiguriPeriod[]).map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={period === value}
-              onClick={() => setPeriod(value)}
-              className={`min-h-11 rounded-full border px-4 text-xs font-semibold ${
-                period === value
-                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                  : "border-[var(--border-primary)] text-[var(--text-secondary)]"
-              }`}
-            >
-              {value === "all" ? tr("periodAll") : tr("periodYear", { year: value })}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setSharing(true)}
-            disabled={dashboard.totalApplied === 0}
-            className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-indigo-600 px-4 text-xs font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <Share2 size={14} /> {tr("shareOpen")}
-          </button>
-          {replayYear != null ? (
-            <button
-              type="button"
-              onClick={() => setReplaying(true)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rose-300 bg-[#fbe2ea] px-4 text-sm font-bold text-[#46293a] transition-colors hover:bg-[#f7ccdd] focus-visible:outline-offset-2"
-            >
-              <Play size={15} fill="currentColor" /> {replayTranslator(language)("open", { year: replayYear })}
-            </button>
-          ) : null}
-        </div>
-        {groups.length > 1 ? (
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              aria-pressed={selectedGroup === "all"}
-              onClick={() => setSelectedGroup("all")}
-              className={`min-h-11 rounded-full border px-4 text-xs font-semibold ${
-                selectedGroup === "all"
-                  ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-700"
-                  : "border-[var(--border-primary)] text-[var(--text-secondary)]"
-              }`}
-            >
-              {tr("allGroups")}
-            </button>
-            {groups.map((group) => (
-              <button
-                key={group}
-                type="button"
-                aria-pressed={selectedGroup === group}
-                onClick={() => setSelectedGroup(group)}
-                className={`min-h-11 rounded-full border px-4 text-xs font-semibold ${
-                  selectedGroup === group
-                    ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-700"
-                    : "border-[var(--border-primary)] text-[var(--text-secondary)]"
-                }`}
-              >
-                {GROUP_LABELS[group]}
-              </button>
-            ))}
+      <div className="mg-controls">
+        <ImportSetup state={importState} freshness={dashboard.sourceFreshness} />
+        <section className="mg-filters" aria-label={tr("filters")}>
+          <div className="mg-filter-fields">
+            <div className="mg-periods" role="group" aria-label={tr("periodLabel")}>
+              {periods.map(item => (
+                <button type="button" key={item.value} aria-pressed={period === item.value}
+                  onClick={() => setPeriod(item.value)}>{item.label}</button>
+              ))}
+            </div>
+            <div className="mg-period-picker">
+              <FilterSelect label={tr("periodLabel")} value={period} items={periods} onChange={setPeriod} />
+            </div>
+            {groups.length > 1 && (
+              <FilterSelect<MiguriGroupId | "all"> label={tr("groupLabel")} value={selectedGroup}
+                items={[{ value: "all", label: tr("allGroups") }, ...groups.map(group => ({ value: group, label: GROUP_LABELS[group] }))]}
+                onChange={setSelectedGroup} />
+            )}
+            {categories.length > 1 && (
+              <FilterSelect<MiguriEntryCategory | "all"> label={tr("categoryLabel")} value={selectedCategory}
+                items={[{ value: "all", label: tr("allCategories") }, ...categories.map(category => ({ value: category, label: category }))]}
+                onChange={setSelectedCategory} />
+            )}
           </div>
-        ) : null}
-        {categories.length > 1 ? (
-          <div className="flex gap-2 overflow-x-auto pb-1">
-            <button
-              type="button"
-              aria-pressed={selectedCategory === "all"}
-              onClick={() => setSelectedCategory("all")}
-              className={`min-h-11 shrink-0 rounded-full border px-4 text-xs font-semibold ${
-                selectedCategory === "all"
-                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                  : "border-[var(--border-primary)] text-[var(--text-secondary)]"
-              }`}
-            >
-              {tr("allCategories")}
+          <div className="mg-exports">
+            <button type="button" className="mg-text-action" onClick={() => setSharing(true)} disabled={dashboard.totalApplied === 0}>
+              <Share2 size={15} /> {tr("shareOpen")}
             </button>
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={selectedCategory === category}
-                onClick={() => setSelectedCategory(category)}
-                className={`min-h-11 shrink-0 rounded-full border px-4 text-xs font-semibold ${
-                  selectedCategory === category
-                    ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                    : "border-[var(--border-primary)] text-[var(--text-secondary)]"
-                }`}
-              >
-                {category}
+            {replayYear != null && (
+              <button type="button" className="mg-play" onClick={() => setReplaying(true)}>
+                <Play size={15} fill="currentColor" /> {replayTranslator(language)("open", { year: replayYear })}
               </button>
-            ))}
+            )}
           </div>
-        ) : null}
-      </section>
+        </section>
+      </div>
 
-      {dashboard.sourceFreshness.length > 0 ? (
-        <div className="flex flex-wrap gap-2" aria-label={tr("syncState")}>
-          {dashboard.sourceFreshness.slice(0, 6).map((item) => (
-            <span
-              key={`${item.source}-${item.group}`}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-primary)] px-3 py-1.5 text-[11px] text-[var(--text-secondary)]"
-            >
-              <span className="h-2 w-2 rounded-full bg-emerald-600" />
-              {item.source === "fortunemusic"
-                ? "forTUNE music"
-                : GROUP_LABELS[item.group as MiguriGroupId] || "Meets"}
-              · {relativeSyncTime(item.syncedAt, tr)}
-            </span>
-          ))}
-        </div>
-      ) : null}
-
-      <section className="overflow-hidden rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-5 sm:p-7">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,.9fr)] lg:items-end">
-          <div>
+      <section className="mg-summary">
+        <div className="grid gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,.9fr)] lg:gap-12">
+          <div className="min-w-0">
             <div className="text-sm font-semibold text-[var(--text-secondary)]">
               {selectedCategory === "all"
                 ? tr("paid")
                 : tr("paidOf", { category: selectedCategory })}
             </div>
             <div className="mt-2 text-5xl font-black tracking-[-0.055em] text-[var(--text-primary)] sm:text-7xl">
-              <span className="mr-1 text-2xl font-semibold text-[var(--text-tertiary)] sm:text-4xl">
+              <span className="mr-1 text-2xl font-semibold text-[var(--text-secondary)] sm:text-4xl">
                 ¥
               </span>
               {Math.round(dashboard.totalPaidSpendYen).toLocaleString("ja-JP")}
@@ -963,11 +857,11 @@ export default function MiguriDashboard({
                 {tr("oshiShare", { pct: formatPercent(dashboard.topMember.share) })}
               </p>
             ) : (
-              <p className="mt-3 text-sm text-[var(--text-tertiary)]">
+              <p className="mt-3 text-sm text-[var(--text-secondary)]">
                 {tr("noPrice")}
               </p>
             )}
-            <p className="mt-2 text-xs leading-5 text-[var(--text-tertiary)]">
+            <p className="mt-2 text-xs leading-5 text-[var(--text-secondary)]">
               {tr("priceRule")}
             </p>
             {dashboard.estimatedSpendYen > 0 ? (
@@ -976,14 +870,69 @@ export default function MiguriDashboard({
               </p>
             ) : null}
             {dashboard.unpricedWonTickets > 0 ? (
-              <p className="mt-1 text-xs leading-5 text-[var(--text-tertiary)]">
+              <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
                 {tr("unpriced", { n: dashboard.unpricedWonTickets })}
               </p>
             ) : null}
+            <div className="mt-7">
+              <span className="text-sm font-bold text-[var(--text-primary)]">
+                {tr(`oshi_${dashboard.oshiType}` as MiguriText)}
+              </span>
+              <div
+                className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--bg-secondary)]"
+                style={{
+                  background: memberGradient
+                    ? `linear-gradient(90deg, ${memberGradient})`
+                    : undefined,
+                }}
+                role="img"
+                aria-label={dashboard.memberBreakdown
+                  .map((item) => `${item.label} ${formatPercent(item.percentage)}`)
+                  .join(tr("listSep"))}
+              />
+              {dashboard.topMember ? (
+                <p className="mt-2 text-xs text-[var(--text-secondary)]">
+                  {tr("topSpend", { pct: formatPercent(dashboard.topMember.share), name: dashboard.topMember.name })}
+                </p>
+              ) : null}
+            </div>
           </div>
-          <div className="space-y-5">
+          <div className="min-w-0 space-y-5 lg:border-l lg:border-[var(--border-primary)] lg:pl-10">
+            <div className="mg-totals">
+              <div>
+                <div className="text-xs leading-5 text-[var(--text-secondary)]">
+                  {tr("winRate")}
+                  <br />
+                  {tr("winRateScope")}
+                </div>
+                <div className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
+                  {formatPercent(dashboard.winRate)}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs leading-5 text-[var(--text-secondary)]">
+                  {tr("applied")}
+                </div>
+                <div className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
+                  {dashboard.totalApplied}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs leading-5 text-[var(--text-secondary)]">
+                  {tr("won")}
+                </div>
+                <div className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
+                  {dashboard.totalWon}
+                </div>
+                {dashboard.totalLapsed > 0 && (
+                  <div className="mt-1 text-xs text-[var(--text-secondary)]">
+                    {tr("lapsed", { n: dashboard.totalLapsed })}
+                  </div>
+                )}
+              </div>
+            </div>
             {hasMeetsEntries ? (
-              <label className="block rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-secondary)] p-4">
+              <div className="block border-t border-[var(--border-primary)] pt-4">
                 <span className="flex items-center justify-between gap-4 text-sm font-bold text-[var(--text-primary)]">
                   <span>{tr("discount")}</span>
                   <output className="tabular-nums text-indigo-600">
@@ -1013,7 +962,7 @@ export default function MiguriDashboard({
                   </strong>
                 </span>
                 {selectedCategory === "all" || selectedCategory === "サイン会" ? (
-                  <span className="mt-2 flex items-center justify-between gap-3 text-xs text-[var(--text-tertiary)]">
+                  <span className="mt-2 flex items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
                     <span>{tr("signPaid")}</span>
                     <strong className="shrink-0 tabular-nums text-[var(--text-primary)]">
                       {formatYen(meetsSpend.signPaid)}
@@ -1024,7 +973,7 @@ export default function MiguriDashboard({
                 selectedCategory === "リアミ" ||
                 selectedCategory === "全国ミーグリ" ? (
                   <>
-                    <span className="mt-2 flex items-center justify-between gap-3 text-xs text-[var(--text-tertiary)]">
+                    <span className="mt-2 flex items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
                       <span>{tr("combinedPaid")}</span>
                       <strong className="shrink-0 tabular-nums text-[var(--text-primary)]">
                         {formatYen(combinedMiguriSpend.paid)}
@@ -1039,7 +988,7 @@ export default function MiguriDashboard({
                   </>
                 ) : null}
                 {meetsSpend.rescue > 0 ? (
-                  <span className="mt-2 flex items-center justify-between gap-3 text-xs text-[var(--text-tertiary)]">
+                  <span className="mt-2 flex items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
                     <span>{tr("rescue")}</span>
                     <strong className="shrink-0 tabular-nums text-[var(--text-primary)]">
                       {tr("rescueCount", { n: meetsSpend.rescue })}
@@ -1047,68 +996,13 @@ export default function MiguriDashboard({
                     </strong>
                   </span>
                 ) : null}
-                <span className="mt-3 block text-[11px] leading-5 text-[var(--text-tertiary)]">
+                <details className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
+                  <summary className="cursor-pointer py-3 font-semibold">{tr("meetsCalculation")}</summary>
                   {tr("meetsRule")}
-                </span>
-              </label>
+                </details>
+              </div>
             ) : null}
-            <div className="grid grid-cols-3 gap-3">
-              <div>
-                <div className="text-xs leading-5 text-[var(--text-tertiary)]">
-                  {tr("winRate")}
-                  <br />
-                  {tr("winRateScope")}
-                </div>
-                <div className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                  {formatPercent(dashboard.winRate)}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs leading-5 text-[var(--text-tertiary)]">
-                  {tr("applied")}
-                </div>
-                <div className="mt-7 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                  {dashboard.totalApplied}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs leading-5 text-[var(--text-tertiary)]">
-                  {tr("won")}
-                </div>
-                <div className="mt-7 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                  {dashboard.totalWon}
-                </div>
-                {dashboard.totalLapsed > 0 && (
-                  <div className="mt-1 text-xs text-[var(--text-tertiary)]">
-                    {tr("lapsed", { n: dashboard.totalLapsed })}
-                  </div>
-                )}
-              </div>
-            </div>
           </div>
-        </div>
-
-        <div className="mt-7">
-          <span className="inline-flex rounded-full bg-indigo-500/10 px-3 py-1 text-sm font-bold text-indigo-600">
-            {tr(`oshi_${dashboard.oshiType}` as MiguriText)}
-          </span>
-          <div
-            className="mt-3 h-3 overflow-hidden rounded-full bg-[var(--bg-secondary)]"
-            style={{
-              background: memberGradient
-                ? `linear-gradient(90deg, ${memberGradient})`
-                : undefined,
-            }}
-            role="img"
-            aria-label={dashboard.memberBreakdown
-              .map((item) => `${item.label} ${formatPercent(item.percentage)}`)
-              .join(tr("listSep"))}
-          />
-          {dashboard.topMember ? (
-            <p className="mt-2 text-xs text-[var(--text-secondary)]">
-              {tr("topSpend", { pct: formatPercent(dashboard.topMember.share), name: dashboard.topMember.name })}
-            </p>
-          ) : null}
         </div>
       </section>
 

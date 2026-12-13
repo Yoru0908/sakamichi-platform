@@ -1,0 +1,199 @@
+/* /miguri page tools and the dashboard's first screen */
+.mg-page-heading, .mg-page-actions, .mg-views, .mg-controls {
+  --mg-accent: var(--color-brand-nogi);
+  color: var(--text-primary);
+}
+.dark :is(.mg-page-heading, .mg-page-actions, .mg-views, .mg-controls) {
+  --mg-accent: #e3a7eb;
+}
+.mg-page-heading, .mg-sync-row, .mg-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+.mg-page-heading h1 {
+  font-size: clamp(21px, 2.2vw, 30px);
+  line-height: 1.35;
+  letter-spacing: -.03em;
+  font-weight: 800;
+}
+.mg-page-heading p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.mg-page-actions, .mg-views, .mg-sync-title, .mg-auto, .mg-sync-actions, .mg-periods,
+.mg-filter-fields, .mg-exports {
+  display: flex;
+  align-items: center;
+  gap: 0 20px;
+  flex-wrap: wrap;
+}
+.mg-page-actions button, .mg-views button, .mg-controls :is(button, a), .mg-picker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.mg-controls svg { flex: none; }
+.mg-page-actions button:hover, .mg-views button:hover,
+.mg-controls :is(.mg-text-action, .mg-details-toggle, .mg-periods button, .mg-picker):hover,
+.mg-picker[data-active=true], .mg-periods button[aria-pressed=true] {
+  color: var(--mg-accent);
+}
+.mg-controls button:disabled { opacity: .45; cursor: not-allowed; }
+:is(.mg-page-actions, .mg-views, .mg-controls) :is(button, a):focus-visible, .mg-picker:focus-within {
+  outline: 2px solid var(--mg-accent);
+  outline-offset: 2px;
+}
+.mg-views {
+  margin-top: 12px;
+  gap: 0 clamp(20px, 3vw, 36px);
+  border-bottom: 1px solid var(--border-primary);
+}
+.mg-views button {
+  position: relative;
+  min-height: 48px;
+}
+.mg-views button[aria-pressed=true] { color: var(--mg-accent); font-weight: 750; }
+.mg-views button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Sync status, preferences and actions share a single row when space permits. */
+.mg-sync {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-primary);
+}
+.mg-sync-info { margin-right: auto; }
+.mg-sync-title { gap: 4px 16px; }
+.mg-sync-title h2 { font-size: 16px; font-weight: 700; }
+.mg-connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.mg-connection[data-ok=true] { color: #127152; }
+.dark .mg-connection[data-ok=true] { color: #65dcac; }
+.mg-controls .mg-details-toggle {
+  min-height: 30px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.mg-details-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+.mg-sync-actions { gap: 4px 20px; }
+.mg-controls .mg-primary, .mg-controls .mg-play {
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.mg-controls .mg-primary { color: #fff; background: var(--color-brand-nogi); }
+.mg-controls .mg-primary:hover { background: var(--color-brand-nogi-dark); }
+.mg-auto { gap: 0 12px; }
+.mg-switch span {
+  display: flex;
+  align-items: center;
+  width: 34px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 20px;
+  background: #818994;
+}
+.mg-switch span::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+}
+.mg-switch[aria-checked=true] span { background: #15805d; justify-content: flex-end; }
+.mg-install-note, .mg-details {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+.mg-details ul {
+  display: flex;
+  gap: 4px 24px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native filters, no frames around individual choices. */
+.mg-filters { padding: 12px 0; border-bottom: 1px solid var(--border-primary); }
+.mg-periods { gap: 0 22px; }
+.mg-periods button { font-variant-numeric: tabular-nums; }
+.mg-periods button[aria-pressed=true] { font-weight: 800; text-decoration: underline; text-underline-offset: 6px; }
+.mg-period-picker { display: none; }
+.mg-picker { position: relative; }
+.mg-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.mg-filter-fields > .mg-picker::before {
+  content: "";
+  width: 1px;
+  height: 16px;
+  background: var(--border-secondary);
+  margin-right: 13px;
+}
+.mg-controls .mg-play { color: #76294a; background: #fae5ee; }
+.mg-controls .mg-play:hover { background: #f7ccdd; }
+.dark .mg-controls .mg-play { color: #ffcbe1; background: #50273b; }
+.mg-summary { padding-block: 6px 16px; }
+.mg-totals {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 12px;
+}
+.mg-totals > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+.mg-totals > div > div { margin: 0; }
+.mg-totals > div > div:first-child { color: var(--text-secondary); }
+@media (max-width: 1100px) {
+  .mg-periods { display: none; }
+  .mg-period-picker { display: flex; }
+  .mg-sync-row { gap: 6px 18px; }
+}
+@media (max-width: 740px) {
+  .mg-page-heading { flex-wrap: nowrap; gap: 6px; }
+  .mg-page-heading p, .mg-page-heading .mg-page-actions span, .mg-views svg { display: none; }
+  .mg-page-heading .mg-page-actions { flex: none; gap: 0; margin-right: -8px; }
+  .mg-page-heading .mg-page-actions button { width: 44px; }
+  .mg-page-heading .mg-page-actions svg { width: 18px; height: 18px; }
+  .mg-views { justify-content: space-between; gap: 0 10px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; margin-top: 4px; }
+  .mg-views button { min-height: 44px; font-size: 13px; }
+  .mg-sync { padding: 14px 0; }
+  .mg-sync-title { gap: 0 10px; }
+  .mg-sync-title h2 { font-size: 15px; }
+  .mg-connection { font-size: 12px; }
+  .mg-sync-actions { width: 100%; gap: 4px 16px; }
+  .mg-controls :is(.mg-text-action, .mg-primary, .mg-switch, .mg-play, .mg-picker) { font-size: 13px; gap: 5px; }
+  .mg-controls :is(.mg-primary, .mg-play) { padding-inline: 12px; }
+  .mg-filters { gap: 4px 16px; padding: 8px 0 12px; }
+  .mg-filter-fields { gap: 0 12px; }
+  .mg-filter-fields > .mg-picker::before { margin-right: 7px; }
+  .mg-exports { gap: 0 12px; }
+  .mg-totals { gap: 8px; }
+}

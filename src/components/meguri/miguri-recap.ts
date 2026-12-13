@@ -168,19 +168,19 @@ export async function renderMiguriRecapImage(card: MiguriRecapCard, style: Migur
     { label: 'ミーグリ', value: String(card.onlineDays + card.realDays), unit: '日' },
     { label: '当選率', value: card.rate === null ? '—' : pct(card.rate).replace('%', ''), unit: card.rate === null ? '' : '%' },
   ];
-  const tileGap = 14, tileW = (INNER - tileGap * 3) / 4, tileY = 424, tileH = 116;
+  const tileGap = 14, tileW = (INNER - tileGap * 3) / 4, tileY = 430;
   tiles.forEach(({ label, value, unit }, index) => {
     const x = PAD + index * (tileW + tileGap);
-    box(ctx, x, tileY, tileW, tileH, theme.radius * 0.7);
-    fill();
-    text(label, x + 22, tileY + 38, { size: 22, color: theme.muted, weight: 700, max: tileW - 36 });
-    text(value, x + 22, tileY + 94, { size: 56, weight: 800, family: theme.num, max: tileW - 36 - (unit ? 30 : 0) });
+    text(label, x + 14, tileY + 38, { size: 26, color: theme.muted, weight: 700, max: tileW - 36 });
+    text(value, x + 14, tileY + 94, { size: 56, weight: 800, family: theme.num, max: tileW - 36 - (unit ? 30 : 0) });
     if (unit) {
       ctx.font = `800 56px ${theme.num}`;
       const width = Math.min(ctx.measureText(value).width, tileW - 66);
-      text(unit, x + 26 + width, tileY + 94, { size: 24, weight: 800, color: theme.muted });
+      text(unit, x + 18 + width, tileY + 94, { size: 24, weight: 800, color: theme.muted });
     }
   });
+
+  rule(ctx, theme, 559);
 
   // 月ごとの当選枚数 (●= ライブ)
   const hasLive = card.months.some((month) => month.live !== null);

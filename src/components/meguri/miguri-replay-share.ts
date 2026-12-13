@@ -56,7 +56,10 @@ export type ShareSpec = {
   months?: { bars: Array<{ won: number; color: string }>; legend: Array<{ name: string; color: string }> };
   note?: string;
 };
-export type ShareContext = { scene: Scene; ramp: ReplayRamp; lang: string; year: number; hashtag: string; photos: Map<string, HTMLImageElement | null>; locale: string };
+export type LinkForSnapshot = (page: {
+  spec: ShareSpec; tall: boolean; scene: SceneName; ramp: ReplayRamp; lang: "zh" | "ja"; year: number;
+}) => Promise<{ url: string; qr: boolean[][] }>;
+export type ShareContext = { qr?: boolean[][]; scene: Scene; ramp: ReplayRamp; lang: string; year: number; hashtag: string; photos: Map<string, HTMLImageElement | null>; locale: string };
 
 /** Loads each photo once through the given URL mapper; gives up after `ms` so one slow photo can't hold the image. */
 export function loadPhoto(url: string, ms = 5000): Promise<HTMLImageElement | null> {
@@ -161,6 +164,11 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
 
   x.fillStyle = s.bg;
   x.fillRect(0, 0, W, H);
+  // Reserve quiet space for the link on stills only. The video keeps its existing footer.
+  const qr = c.qr;
+  const cell = qr ? Math.max(1, Math.floor(240 / qr.length)) : 0;
+  const size = qr ? qr.length * cell : 0;
+  const bottom = H - (qr ? Math.max(230, size + 76) : 170);
   const drift = (1 - ease(k)) * 60;
   x.fillStyle = s.a; x.beginPath(); x.arc(W * 0.95 + drift, H * 0.1, W * 0.42, 0, 7); x.fill();
   x.fillStyle = s.b; x.beginPath(); x.arc(W * 0.02 - drift, H * 0.96, W * 0.38, 0, 7); x.fill();
@@ -170,7 +178,7 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   // A single-member print has its own composition. The private variant receives no dates or counts.
   if (spec.card && spec.avatar) {
     const name = spec.avatar, { rank, details } = spec.card;
-    const height = H - 360;
+    const height = bottom - 190;
     block(height, y => {
       const strip = details ? 266 : 0;
       const edge = y + height - strip;
@@ -192,7 +200,7 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
       x.restore();
       T('ONLINE', PAD, y + 54, { px: 46, f: NUM, w: 900 });
       T('No.', PAD, y + 180, { px: 58, f: NUM, w: 800, c: ramp.deep });
-      T(String(rank).padStart(2, '0'), PAD - 10, y + 395, { px: 270, w: 900, max: left - PAD - 16, f: NUM });
+      T(String(rank).padStart(2, '0'), PAD - 10, y + (qr ? Math.min(395, ph - 208) : 395), { px: qr ? Math.min(270, ph - 400) : 270, w: 900, max: left - PAD - 16, f: NUM });
       const labelWidth = Math.min(IN, 82 + name.length * 100);
       R(PAD, edge - 190, labelWidth, 156, 28, ramp.deep);
       T(name, PAD + 34, edge - 78, { px: 98, w: 900, c: '#fff', max: labelWidth - 68 });
@@ -313,13 +321,13 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   }
   if (spec.note) para(spec.note, 34, 500, 0.85);
 
-  const top = 190, bottom = H - 170, gap = 26;
+  const top = 190, gap = 26;
   const used = blocks.reduce((sum, b) => sum + b.h, 0) + gap * (blocks.length - 1);
   // Long titles, many signatures and TOP5 can exceed the shorter X canvas.
   // Fit the full composition inside the reserved footer and keep both watermarks fixed.
   const scale = Math.min(1, (bottom - top) / used);
   x.save();
-  x.translate(PAD * (1 - scale), top * (1 - scale));
+  x.translate((qr ? W / 2 : PAD) * (1 - scale), top * (1 - scale));
   x.scale(scale, scale);
   let y = top + Math.max(0, (bottom - top - used) * (tall ? 0.5 : 0.35));
   blocks.forEach((b, i) => {
@@ -332,6 +340,20 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   x.restore();
   x.globalAlpha = 0.3;
   x.fillStyle = s.fg;
+  if (qr) {
+    const left = W - PAD - size, by = Math.round((H + bottom - size) / 2);
+    x.fillRect(PAD, bottom + 24, left - PAD - 36, 2);
+    x.globalAlpha = 1;
+    T(c.hashtag, PAD, by + size / 2 - 10, { px: 40, w: 800, max: left - PAD - 42 });
+    T(brand.url + '/replay', PAD, by + size / 2 + 46, { px: 33, w: 700, f: NUM, al: .84 });
+    x.fillStyle = '#fff';
+    x.fillRect(left, by, size, size);
+    x.fillStyle = '#16131b';
+    qr.forEach((row, j) => row.forEach((on, i) => {
+      if (on) x.fillRect(left + i * cell, by + j * cell, cell, cell);
+    }));
+    return;
+  }
   x.fillRect(PAD, H - 128, IN, 2);
   x.globalAlpha = 1;
   T(brand.url, PAD, H - 72, { px: 32, w: 800, f: NUM });

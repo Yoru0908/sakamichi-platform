@@ -249,37 +249,41 @@ export async function renderMiguriShareImage(card: MiguriShareCard, showSpend: b
   drawStrip(ctx, theme);
   const text = (value: string, x: number, y: number, options: TextOptions = {}) => draw(ctx, value, x, y, { color: theme.ink, family: theme.body, ...options });
 
-  text('46log MIGURI', PAD, 108, { size: 28, color: theme.brandColor, weight: 800 });
-  text(card.period === 'all' ? 'ALL TIME' : String(card.period), W - PAD, 108, { size: 28, color: theme.muted, weight: 800, align: 'right', family: theme.num });
-  text(card.title[0], PAD, 226, { size: 92, color: theme.titleColor, weight: 900, family: theme.title });
-  text(card.title[1], PAD, 326, { size: 92, weight: 900, family: theme.title });
-  text([card.range, card.scope].filter(Boolean).join(' · '), PAD, 382, { size: 30, color: theme.muted, weight: 500 });
-
-  // 当選 / 当選率
-  box(ctx, PAD, 420, INNER, 300, theme.radius);
-  if (theme.panel) {
-    ctx.fillStyle = theme.panel;
+  // Repeated petals echo the Replay cover, leaving the ranking and timeline unboxed.
+  ctx.save();
+  ctx.translate(W - PAD - 134, 192);
+  for (let i = 0; i < 13; i++) {
+    ctx.rotate(2 * Math.PI / 13);
+    ctx.globalAlpha = .27 + i * .042;
+    ctx.fillStyle = theme.acc;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(10, -50, 92, -42, 134, 0);
+    ctx.bezierCurveTo(110, 52, 40, 44, 0, 0);
     ctx.fill();
-  } else {
-    ctx.strokeStyle = theme.ink;
-    ctx.lineWidth = 3;
-    ctx.setLineDash([12, 9]);
-    ctx.stroke();
-    ctx.setLineDash([]);
   }
-  text('当選', PAD + 44, 484, { size: 30, color: theme.muted });
-  const wonText = String(card.won);
-  text(wonText, PAD + 40, 628, { size: 150, weight: 900, family: theme.num, max: 520 });
-  const wonWidth = Math.min(ctx.measureText(wonText).width, 520);
-  text('枚', PAD + 48 + wonWidth, 628, { size: 48, weight: 800 });
-  text('当選率', W - PAD - 44, 484, { size: 30, color: theme.muted, align: 'right' });
-  text(card.rate === null ? '—' : pct(card.rate), W - PAD - 44, 604, { size: 104, weight: 900, color: theme.hi, align: 'right', max: 360, family: theme.num });
-  text(`応募 ${card.applied}枚 · 当選した日 ${card.wonDays}日`, PAD + 44, 668, { size: 28, color: theme.muted, weight: 600, max: INNER - 88 });
-  text([`当選メンバー ${card.wonMembers}人`, card.oshiType !== '—' ? card.oshiType : null].filter(Boolean).join(' · '), PAD + 44, 704, { size: 28, color: theme.muted, weight: 600, max: INNER - 88 });
+  ctx.restore();
+  text('46log   /   MIGURI', PAD, 91, { size: 32, color: theme.brandColor, weight: 800 });
+  text(card.title[0], PAD, 196, { size: 82, color: theme.titleColor, weight: 900, family: theme.title });
+  text(card.title[1], PAD, 300, { size: 94, weight: 900, family: theme.title, max: INNER - 285 });
+  text([card.range, card.scope].filter(Boolean).join(' · '), PAD, 373, { size: 30, color: theme.muted, weight: 500 });
+  rule(ctx, theme, 413);
 
-  // 当選枚数ランキング
-  text('当選枚数ランキング', PAD, 792, { size: 32, weight: 800 });
-  if (showSpend && card.spendYen > 0) text(`支払総額 ${yen(card.spendYen)}`, W - PAD, 792, { size: 28, weight: 800, align: 'right', color: theme.muted, max: 460, family: theme.num });
+  // Align both headline numbers on one baseline even with a large ticket count.
+  text('当選', PAD, 477, { size: 33, color: theme.muted });
+  const wonText = card.won.toLocaleString('ja-JP');
+  text(wonText, PAD - 6, 622, { size: 146, weight: 900, family: theme.num, max: 448 });
+  const wonWidth = Math.min(ctx.measureText(wonText).width, 448);
+  text('枚', PAD + 12 + wonWidth, 618, { size: 44, weight: 800 });
+  text('当選率', W - PAD, 477, { size: 33, color: theme.muted, align: 'right' });
+  text(card.rate === null ? '—' : pct(card.rate), W - PAD, 622, { size: 114, weight: 900, color: theme.hi, align: 'right', max: 390, family: theme.num });
+  const stats = [`応募 ${card.applied}枚`, `当選した日 ${card.wonDays}日`, `当選メンバー ${card.wonMembers}人`];
+  if (card.oshiType !== '—') stats.push(card.oshiType);
+  text(stats.join('  ·  '), PAD, 695, { size: 32, color: theme.muted, weight: 600 });
+  rule(ctx, theme, 731);
+
+  text('当選枚数ランキング', PAD, 792, { size: 34, weight: 800 });
+  if (showSpend && card.spendYen > 0) text(`支払総額 ${yen(card.spendYen)}`, W - PAD, 792, { size: 30, weight: 800, align: 'right', color: theme.muted, max: 460, family: theme.num });
   const most = Math.max(1, ...card.ranking.map((row) => row.won));
   const barX = PAD + 360, barW = W - PAD - 150 - barX;
   card.ranking.forEach((row, index) => {

@@ -4,7 +4,7 @@ import { replayTranslator } from "./replay-copy";
 import { brand, type LiveRecord, type ReplayEntry } from "./replay-source";
 import { buildMiguriReplay } from "./miguri-replay";
 import { ReplayDialog } from "./ReplayDialog";
-import { REPLAY_GROUPS, replayFont, sceneOf } from "./miguri-replay-share";
+import { type LinkForSnapshot, REPLAY_GROUPS, replayFont, sceneOf } from "./miguri-replay-share";
 import { buildDeck } from "./MiguriReplayPages";
 import MiguriReplayShare from "./MiguriReplayShare";
 import MiguriReplayVideo, { canExportReplayVideo } from "./MiguriReplayVideo";
@@ -13,12 +13,12 @@ import "./miguri-replay.css";
 // ミーグリ Replay (2026-12-06): full-screen stories over the dashboard. Tap right = next, left 30% = back,
 // hold = pause, arrows / Esc on a keyboard. Every chapter and online member card can be saved.
 type Props = {
-  entries: ReplayEntry[]; year: number; onClose: () => void; language: "zh" | "en" | "ja";
+  linkFor?: LinkForSnapshot; entries: ReplayEntry[]; year: number; onClose: () => void; language: "zh" | "en" | "ja";
   photo: (name: string) => string; loadLives: () => Promise<LiveRecord[] | null>;
 };
 type Shown = { index: number; origin: { x: string; y: string } | null; n: number };
 
-export default function ReplayPlayer({ entries, year, onClose, language, photo, loadLives }: Props) {
+export default function ReplayPlayer({ linkFor, entries, year, onClose, language, photo, loadLives }: Props) {
   const [lang, setLang] = useState<"zh" | "ja">(language === "zh" ? "zh" : "ja");
   const t = useMemo(() => replayTranslator(lang), [lang]);
   const [videoOk, setVideoOk] = useState(false);
@@ -193,7 +193,7 @@ export default function ReplayPlayer({ entries, year, onClose, language, photo, 
         </div>
       </ReplayDialog>}
       {sharing !== null && r ? (
-        <MiguriReplayShare hide={hide} setHide={setHide} tall={tall} setTall={setTall} deck={deck} cards={r.onlineCards} initial={sharing} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setSharing(null)} />
+        <MiguriReplayShare linkFor={linkFor} hide={hide} setHide={setHide} tall={tall} setTall={setTall} deck={deck} cards={r.onlineCards} initial={sharing} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setSharing(null)} />
       ) : null}
     </ReplayDialog>
   );

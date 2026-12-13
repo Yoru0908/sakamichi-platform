@@ -1,0 +1,140 @@
+---
+/* No layout, analytics or login on the public reader. All personal content stays in the URL fragment. */
+const title = 'ミーグリ Replay · 46log';
+const description = '会った日、話した時間、あなたの一年を一枚に。46log で自分の Replay を作ろう。';
+---
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://46log.com/images/miguri-replay.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <main>
+      <section id="intro">
+        <div class="art" aria-hidden="true">
+          {Array.from({ length: 13 }, (_, i) => <i style={`--i:${i}`}></i>)}
+        </div>
+        <strong>46log</strong>
+        <h1><span>ミーグリ</span>Replay</h1>
+        <p id="description">会った日、話した時間、あなたの一年を一枚に。</p>
+      </section>
+      <p id="status" role="status" hidden>Replay …</p>
+      <img id="card" alt="" hidden />
+      <footer>
+        <a id="save" download hidden>画像を保存</a>
+        <a id="create" href="/miguri/">自分の Replay を作る ↗</a>
+      </footer>
+      <noscript>この画像を見るには JavaScript を有効にしてください。</noscript>
+    </main>
+    <script>
+      import { decodeSnapshot, replayLink, replayQR } from "@/components/meguri/replay-link";
+      import { loadMemberImages, memberPhoto } from "@/components/meguri/replay-photos";
+      import { photosOf, loadPhoto, sceneOf, renderReplayShare } from "@/components/meguri/miguri-replay-share";
+      import { replayTranslator } from "@/i18n/miguri-replay";
+
+      const intro = document.querySelector<HTMLElement>("#intro")!;
+      const status = document.querySelector<HTMLElement>("#status")!;
+      const picture = document.querySelector<HTMLImageElement>("#card")!;
+      const save = document.querySelector<HTMLAnchorElement>("#save")!;
+      const create = document.querySelector<HTMLAnchorElement>("#create")!;
+      const zh = navigator.language.startsWith("zh");
+      let request = 0;
+      async function showCard() {
+        const id = ++request, hash = location.hash;
+        if (picture.src) URL.revokeObjectURL(picture.src);
+        save.removeAttribute("href");
+        picture.removeAttribute("src");
+        save.hidden = picture.hidden = true;
+        intro.hidden = !!hash;
+        status.hidden = !hash;
+        status.textContent = "Replay …";
+        document.documentElement.lang = zh ? "zh-CN" : "ja";
+        create.textContent = zh ? "制作我的 Replay ↗" : "自分の Replay を作る ↗";
+        if (!hash) {
+          if (zh) document.querySelector("#description")!.textContent = "见过谁、聊了多久，把这一年的见面回忆做成一张图。";
+          return;
+        }
+        try {
+          const { spec, lang, year, ramp, scene, tall } = await decodeSnapshot(hash);
+          if (id !== request) return;
+          const locale = lang === "zh" ? "zh-CN" : "ja-JP";
+          const t = replayTranslator(lang);
+          const names = photosOf(spec);
+          const images = names.length ? await loadMemberImages() : {};
+          const photos = await Promise.all(names.map(async name => {
+            const src = memberPhoto(images, name);
+            return [name, src ? await loadPhoto(src) : null] as const;
+          }));
+          if (id !== request) return;
+          const blob = await renderReplayShare(spec, tall, {
+            scene: sceneOf(scene, ramp), ramp, lang, locale, year, hashtag: t("hashtag", { year }),
+            photos: new Map(photos), qr: await replayQR(replayLink(hash)),
+          });
+          if (id !== request) return;
+          document.documentElement.lang = locale;
+          picture.alt = [t("post", { year }), spec.eyebrow, spec.title].filter(Boolean).join(" ");
+          save.href = picture.src = URL.createObjectURL(blob);
+          save.download = "46log-replay-" + year + ".png";
+          save.textContent = t("shSave");
+          create.textContent = lang === "zh" ? "制作我的 Replay ↗" : "自分の Replay を作る ↗";
+          picture.hidden = save.hidden = false;
+          status.hidden = true;
+        } catch {
+          if (id === request) status.textContent = zh
+            ? "这张图打不开。请检查链接是否完整，或用新版浏览器打开。"
+            : "この画像を表示できません。リンク全体を最新のブラウザで開いてください。";
+        }
+      }
+      window.addEventListener("hashchange", showCard);
+      showCard();
+    </script>
+  </body>
+</html>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Helvetica Neue", "Hiragino Sans", "PingFang SC", sans-serif; background: #faf7fb; color: #38233d; }
+  main { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; gap: 18px; }
+  #intro {
+    isolation: isolate; position: relative; overflow: hidden; width: min(100%, 960px); aspect-ratio: 1200 / 630; container-type: inline-size;
+    background: linear-gradient(120deg,#f4e4ff,#fbe3ed 55%,#e3ebfa); padding: 5.7% 6%; border-radius: 24px;
+  }
+  strong, h1, #description { position: absolute; left: 7%; margin: 0; }
+  strong { font-size: 3.4cqw; font-weight: 800; letter-spacing: -.05em; top: 10%; }
+  h1 { top: 30%; line-height: .98; font-size: 14cqw; letter-spacing: -.064em; }
+  h1 span { display: block; margin: 0 0 1cqw; font-size: 4.6cqw; letter-spacing: .03em; }
+  #description { bottom: 12%; font-size: 2cqw; font-weight: 600; max-width: 51%; }
+  .art { position: absolute; inset: 0; z-index: -1; }
+  i {
+    position: absolute; left: 76%; top: 50%; width: 23%; height: 28%; border-radius: 0 100% 0 100%;
+    transform-origin: 0 0; transform: rotate(calc(var(--i) * 27.6923deg + 4deg));
+    background: linear-gradient(130deg,#3e294f, hsl(calc(260deg + var(--i) * 9deg) 74% 78%) 80%);
+    mix-blend-mode: multiply;
+  }
+  #status { text-align: center; max-width: 24em; }
+  #card { max-height: 80svh; max-width: 100%; border-radius: 12px; box-shadow: 0 12px 44px #37224418; }
+  footer { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  a { padding: 14px 18px; font-size: 15px; font-weight: 700; color: inherit; text-decoration: none; }
+  #create { background: #38233d; color: white; border-radius: 12px; }
+  a:hover { text-decoration: underline; }
+  @media(max-width: 620px) {
+    #intro { aspect-ratio: 4 / 5; }
+    strong { font-size: 7cqw; top: 7%; }
+    h1 { top: 40%; font-size: 26cqw; }
+    h1 span { font-size: 8.5cqw; }
+    .art { bottom: 54%; left: 0; }
+    #description { bottom: 10%; max-width: 82%; font-size: 4.3cqw; line-height: 1.65; text-wrap: balance; }
+    a { font-size: 14px; padding-inline: 10px; }
+  }
+</style>
