@@ -314,14 +314,22 @@ dialog.mr-sheet{padding:0}
 .mr-share-actions .mr-link-note { margin: 2px 0 8px; }
 .mr-share-actions .mr-share-more { margin: 0; border: 0; }
 .mr-share-actions .mr-link-note:last-child { margin: 2px 0 0; }
-@container (max-width: 333px) {
+.mr-brand { white-space: nowrap; }
+.mr-top-actions .mr-chip-btn { padding-inline: 6px; }
+@container (max-width: 365px) {
   .mr-brand { font-size: 12px; }
-  .mr-chip-btn { padding-inline: 6px; font-size: 12px; }
+  .mr-chip-btn { font-size: 12px; }
   .mr-share-link svg { display: none; }
 }
-@container (max-width: 272px) {
+@container (max-width: 310px) {
   .mr-brand > span:first-child { display: none; }
   .mr-top-actions { margin-left: auto; }
+}
+@container (max-width: 248px) {
+  .mr-share-link span { display: none; }
+  .mr-share-link svg { display: block; }
+  .mr-top-actions { gap: 2px; }
+  .mr-top-actions .mr-chip-btn { padding-inline: 2px; }
 }
 @media (max-width:759px) {
   .mr-sheet > .mr-album { padding: 8px 16px max(10px,env(safe-area-inset-bottom)); }

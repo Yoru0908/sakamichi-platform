@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { Film, Link2, List, ChevronLeft, ChevronRight, Pause, Play, Image as ImageIcon, X } from "lucide-react";
+import { Film, Link2, List, ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX, Image as ImageIcon, X } from "lucide-react";
+import { useReplayMusic } from "./useReplayMusic";
 import { replayTranslator } from "./replay-copy";
-import { brand, type LiveRecord, type ReplayEntry } from "./replay-source";
+import { brand, type MiguriGroupId, type LiveRecord, type ReplayEntry } from "./replay-source";
 import { buildMiguriReplay } from "./miguri-replay";
 import { ReplayDialog } from "./ReplayDialog";
 import { type LinkForSnapshot, type ReplayRamp, REPLAY_GROUPS, replayFont, sceneOf } from "./miguri-replay-share";
@@ -58,6 +59,13 @@ export default function ReplayPlayer({ guest, startLink, linkFor, entries, year,
   }, [guest, loadLives]);
   const r = useMemo(() => (lives ? buildMiguriReplay({ entries, year, lives: lives.records }) : null), [entries, year, lives]);
   const ramp = guest?.ramp ?? REPLAY_GROUPS[r?.group ?? "sakurazaka"];
+  const modalOpen = linkOpen || exporting || indexOpen || sharing !== null;
+  const musicGroup = guest
+    ? (Object.keys(REPLAY_GROUPS) as MiguriGroupId[]).find(id => REPLAY_GROUPS[id] === ramp)
+    : r?.group;
+  const holdTimer = useRef<number | undefined>(undefined);
+  const [longPress, setLongPress] = useState(false);
+  useEffect(() => () => window.clearTimeout(holdTimer.current), []);
   const current = useRef(0);
   const show = useCallback((index: number, origin: Shown["origin"] = null) => {
     elapsed.current = 0;
@@ -66,11 +74,16 @@ export default function ReplayPlayer({ guest, startLink, linkFor, entries, year,
     setLeaving(origin && !matchMedia("(prefers-reduced-motion: reduce)").matches ? shown : null);
     setShown({ index, origin, n: shown.n + 1 });
   }, [shown]);
+  const [replays, setReplays] = useState(0);
+  const again = useCallback(() => { setReplays(n => n + 1); show(0); }, [show]);
   const deck = useMemo(
-    () => guest?.pages ?? (r ? buildDeck({ r, t, locale, ramp, photo, onCard: openCard, onShare: () => setSharing("outro"), onAgain: () => show(0) }) : []),
-    [guest, r, t, locale, ramp, photo, show, openCard],
+    () => guest?.pages ?? (r ? buildDeck({ r, t, locale, ramp, photo, onCard: openCard, onShare: () => setSharing("outro"), onAgain: again }) : []),
+    [guest, r, t, locale, ramp, photo, again, openCard],
   );
   const count = deck.length;
+  const { silent, toggle, restart } = useReplayMusic(musicGroup, paused || modalOpen || longPress, shown.index === count - 1);
+  useEffect(() => { if (replays) restart(); }, [replays, restart]);
+  const soundLabel = silent ? (lang === "zh" ? "开启伴奏" : "BGMをオンにする") : (lang === "zh" ? "伴奏静音" : "BGMをミュートする");
   const go = useCallback((step: number, origin: Shown["origin"] = null) => {
     const next = shown.index + step;
     if (next < 0 || next >= count) return;
@@ -83,7 +96,6 @@ export default function ReplayPlayer({ guest, startLink, linkFor, entries, year,
     return () => clearTimeout(timer);
   }, [leaving]);
 
-  const modalOpen = linkOpen || exporting || indexOpen || sharing !== null;
   // Only touch the active progress indicator. Paused/finished decks don't poll every frame.
   useEffect(() => {
     if (!count) return;
@@ -121,6 +133,7 @@ export default function ReplayPlayer({ guest, startLink, linkFor, entries, year,
   const onDown = (event: ReactPointerEvent) => {
     if (!event.isPrimary || event.button !== 0 || (event.target as HTMLElement).closest("button,a")) return;
     held.current = true;
+    holdTimer.current = window.setTimeout(() => setLongPress(true), 280);
     press.current = { id: event.pointerId, x: event.clientX, y: event.clientY, start: performance.now() };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -129,6 +142,8 @@ export default function ReplayPlayer({ guest, startLink, linkFor, entries, year,
     if (!p || p.id !== event.pointerId) return;
     press.current = null;
     held.current = false;
+    window.clearTimeout(holdTimer.current);
+    setLongPress(false);
     if (event.type !== "pointerup") return;
     const dx = event.clientX - p.x, dy = event.clientY - p.y;
     const box = event.currentTarget.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top;
@@ -166,9 +181,12 @@ export default function ReplayPlayer({ guest, startLink, linkFor, entries, year,
           <div className="mr-chrome">
             <div ref={bars} className="mr-bars">{deck.map((p, i) => <i key={p.key}><b style={{ transform: i < shown.index ? "scaleX(1)" : i === shown.index ? undefined : "scaleX(0)" }} /></i>)}</div>
             <div className="mr-brand">
-              <span>{brand.name} Replay{guest && " · " + year}</span>
+              <span>{brand.name}{guest && " Replay · " + year}</span>
               <span className="mr-top-actions">
-                {linkFor && <button type="button" className="mr-chip-btn mr-share-link" disabled={!count} onClick={() => setLinkOpen(true)}><Link2 size={16} />{t("shareLink")}</button>}
+                <button type="button" className="mr-chip-btn mr-sound" disabled={!musicGroup} onClick={toggle} aria-label={soundLabel} title={soundLabel}>
+                  {silent ? <VolumeX size={18} /> : <Volume2 size={18} />}
+                </button>
+                {linkFor && <button type="button" className="mr-chip-btn mr-share-link" aria-label={t("shareLink")} disabled={!count} onClick={() => setLinkOpen(true)}><Link2 size={16} /><span>{t("shareLink")}</span></button>}
                 {!guest && brand.languageSwitch && <button type="button" className="mr-chip-btn" onClick={() => { elapsed.current = 0; setLang(lang === "zh" ? "ja" : "zh"); }}>{lang === "zh" ? "日本語" : "中文"}</button>}
                 <button type="button" className="mr-chip-btn" onClick={onClose} aria-label={t("close")}><X size={18} /></button>
               </span>
@@ -180,7 +198,7 @@ export default function ReplayPlayer({ guest, startLink, linkFor, entries, year,
         <button type="button" className="mr-btn mr-index-btn" disabled={!count} aria-label={t("chapters")} onClick={() => setIndexOpen(true)}><List size={18} />{shown.index + 1}/{count || 1}</button>
         <button type="button" className="mr-btn" onClick={() => go(-1)} disabled={shown.index === 0} aria-label={t("prev")}><ChevronLeft size={20} /></button>
         <button type="button" className="mr-btn" aria-label={paused ? t("play") : t("pause")} onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? <Play size={18} /> : <Pause size={18} />}</button>
-        <button type="button" className="mr-btn" onClick={() => guest && shown.index === count - 1 ? show(0) : go(1)} disabled={!guest && shown.index >= count - 1} aria-label={guest && shown.index === count - 1 ? t("outroAgain") : t("next")}><ChevronRight size={20} /></button>
+        <button type="button" className="mr-btn" onClick={() => guest && shown.index === count - 1 ? again() : go(1)} disabled={!guest && shown.index >= count - 1} aria-label={guest && shown.index === count - 1 ? t("outroAgain") : t("next")}><ChevronRight size={20} /></button>
         {guest && <a className="mr-btn mr-main" href="/miguri/">{t("shCreate")} ↗</a>}
         {page && !guest && <button type="button" className="mr-btn mr-main" onClick={() => setSharing(page.key)}><ImageIcon size={17} /><span>{t("outroShare")}</span></button>}
         {videoOk && r && <button type="button" className="mr-btn mr-video" aria-label={t("video")} onClick={() => setExporting(true)}><Film size={17} /><span>{t("video")}</span></button>}
