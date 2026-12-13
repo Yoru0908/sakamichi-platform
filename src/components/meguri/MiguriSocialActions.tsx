@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { copyText, shareOrDownloadImage } from "../seichi/route-share";
 import { useLanguage } from "@/i18n/use-language";
+import { shareRednotePhoto } from "./rednote-share";
 import "./miguri-social.css";
 
 const copy = {
   zh: {
+    rednote: "发小红书",
+    choose: "请选择小红书。文案和链接会同时复制，发帖时可粘贴。",
+    noteCopied: "已复制文案和链接，可在小红书发布页粘贴。",
+    noteManual: "自动复制失败，请手动复制下方文案和链接。",
+    cancelled: "已取消分享，文案和链接已复制。",
     sites: ["微博", "小红书", "QQ"], picker: "请在系统分享面板选择",
     paste: "链接已带入，请粘贴已复制的图片。",
     saved: "已下载图片，请在发布页添加图片。",
@@ -13,6 +19,11 @@ const copy = {
     label: "分享文案和链接",
   },
   ja: {
+    rednote: "小紅書に投稿",
+    choose: "共有シートで小紅書を選んでください。投稿文とリンクをコピーします。",
+    noteCopied: "小紅書の投稿画面でコピーした本文とリンクを貼り付けてください。",
+    noteManual: "下の本文とリンクを手動でコピーしてください。",
+    cancelled: "共有をキャンセルしました。本文とリンクはコピー済みです。",
     sites: ["Weibo", "小紅書", "QQ"], picker: "共有シートで選択してください · ",
     paste: "リンクと一緒にコピー済みの画像を貼り付けてください。",
     saved: "保存した画像を投稿画面に追加してください。",
@@ -21,6 +32,11 @@ const copy = {
     label: "投稿文とリンク",
   },
   en: {
+    rednote: "Post to Rednote",
+    choose: "Choose Rednote. The caption and link will be copied for pasting.",
+    noteCopied: "Paste the copied caption and link in Rednote.",
+    noteManual: "Copy the caption and link below manually.",
+    cancelled: "Sharing cancelled. Caption and link copied.",
     sites: ["Weibo", "Rednote", "QQ"], picker: "Choose this app in the share sheet · ",
     paste: "Paste the copied image alongside the link.",
     saved: "Attach the downloaded image to the post.",
@@ -50,6 +66,7 @@ export default function MiguriSocialActions({ image, link, text, filename, langu
   const labels = copy[language ?? current];
   const [manual, setManual] = useState<string>();
   const caption = [text, link].filter(Boolean).join("\n");
+  const touch = typeof window !== "undefined" && (matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
   const post = async (site: Site) => {
     if (!image || !link) return;
     setManual(undefined);
@@ -61,6 +78,15 @@ export default function MiguriSocialActions({ image, link, text, filename, langu
       a.click();
     };
     const file = new File([image.blob], filename, { type: "image/png" });
+    if (site === "rednote" && touch) {
+      onStatus(labels.choose);
+      const { result, copied } = await shareRednotePhoto(file, caption, copyText);
+      if (result === "cancelled") { onStatus(copied ? labels.cancelled : ""); return; }
+      if (result === "fallback") download();
+      if (!copied) setManual(caption);
+      onStatus(result === "fallback" ? (copied ? labels.ready : labels.manual) : (copied ? labels.noteCopied : labels.noteManual));
+      return;
+    }
     if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
       onStatus(labels.picker + labels.sites[sites.indexOf(site)]);
       const result = await shareOrDownloadImage(image.blob, { filename, title, text, url: link });
@@ -78,9 +104,7 @@ export default function MiguriSocialActions({ image, link, text, filename, langu
       // Rednote does not accept prefilled captions. Hand the user the file and text separately.
       const copied = copyText(caption);
       download();
-      if (!matchMedia("(pointer: coarse)").matches) {
-        window.open("https://creator.xiaohongshu.com/publish/publish?from=menu&target=image", "_blank", "noopener,noreferrer");
-      }
+      window.open("https://creator.xiaohongshu.com/publish/publish?from=menu&target=image", "_blank", "noopener,noreferrer");
       if (await copied) { onStatus(labels.ready); return; }
       setManual(caption);
       onStatus(labels.manual);
@@ -92,7 +116,7 @@ export default function MiguriSocialActions({ image, link, text, filename, langu
   return <>
     <div className="mg-social">
       {sites.map((site, index) => <button type="button" key={site} data-share={site} disabled={!image || !link} onClick={() => post(site)}>
-        {labels.sites[index]} <span aria-hidden="true">↗</span>
+        {site === "rednote" && touch ? labels.rednote : labels.sites[index]} <span aria-hidden="true">↗</span>
       </button>)}
     </div>
     {manual && manual === caption && <textarea readOnly aria-label={labels.label} value={manual} onFocus={e => e.target.select()} />}
