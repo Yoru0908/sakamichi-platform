@@ -152831,6 +152831,61 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          131.4721877,
+          31.8032667
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:d619dbe49af3c106d8f2",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:d619dbe49af3c106d8f2",
+        "name": "弥生橋",
+        "category": "メンバーブログ・SNS・その他",
+        "subcategory": "メンバーブログ・SNS・その他",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "弥生橋",
+        "sceneNote": "2026年秋、ひなたフェス2026の中止を受けて森本茉莉がプライベートで宮崎訪問をした際に訪れた場所。（2026.11.06森本茉莉インスタより）https://www.instagram.com/p/DfZoieIEu61/?hl=ja&img_index=11 題名:",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "メンバーブログ・SNS・その他"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjmlmyA4wpZoQfI_q4Nevf6uQlgGkdi_ADCbYB2TLagAXDcJVEFEtTxAAxr4PHL-F6QVEGN0XP_Gp2UvVX_faIhO-nFn8RC43XUt6RrtnONsLW1OaAOE7gqENgs1bmEMe3NVjMa2Bca_xTg_EYAYUQ-h1ewB3jtEsIEkeeN8AlucKNt-KCIHGqpnQTb110LyJ_PaNt2pyZ0J0mpIItkUr0gah_TbmaYSd3IclhjSb1S47Y3wbfRSgZZnkM%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "メンバーブログ・SNS・その他",
+          "tags": [
+            "日向坂46",
+            "メンバーブログ・SNS・その他"
+          ],
+          "name": "弥生橋",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "メンバーブログ・SNS・その他",
+          "subcategory": "メンバーブログ・SNS・その他",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.7387671,
           35.652231
         ]
@@ -164486,7 +164541,12 @@
           "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiAEKFU7GP5gx2AIZ8mLl5YHJ70ksyE-WinUA_dn0U4CRzGIgl0seh-vCIk9tpbjD9Zw90RwsC-HgsQ4eP8CCyg0VaBeMsKSxcfdXmsr5sXBsPmZ3zX9g705rA6CCjyJIjOqFnK0t4jgMB_9JK8nl_86s40QhAjxcPyx-w_bpM7fmkhzXoNe-blhocaQ4rhsIKj1TSn5mgntbi_-7y5pnxwPIKX3MeEiY7qabASte-P6iazDPe0qLkPISE%3Ffife%3Ds16383",
           "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjUGyUS_lcdKVtIlel_ghONvPSJGdsI9mLG5kN33xKKjXlCSA0nNLBc6gt66pHCV6DsHa8VKbC0jd1JRamjiC6Is8Ie2ENr3iupMxT1SAsDmASSW8oG_2zUsb7ZdFmGAKFLRu0F-XT3NGB1fu8D7IWrwuTZhlyNAUhwpu4mshhQa2TTYUS3kIPVh-bk04B9kmXHbZmKjMlE25DA9N_ecHzeniY2-hSxsF0IeoxB4hY3JrVimbTpW17AvfM%3Ffife%3Ds16383",
           "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhfVJEVYYfytao0VYoOFKteQC73aE4XnUzIgzn5aIVUdo6WkXe5xHW6DqvZ4Jan5EHZ0xFaPpu22XgCQqA3bQN9XA4GLQ3hYe_TJqibC7_xkqZCIoTcb0HKj7faAZaPJxJPIOQGPpc01AFfO8PY8mjVJsRZk0cA2vY4shxBhJ6jsYjtg5ENhx5UVvApO--6XybYiW4ShsNzPdTcMiQX1kEdsQua670k6TYueNZ3tzJiM4605WFtuSWvQ98%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjOoty6KSuLujId8cmiCjO1lx8ci3Xd9yU5l48wan6-vzA8BGixY_Ql0sFRTafwxOcm13dkUrqUlWb5LJC97ciT3ERmZYrqowZjHHAgn6yvTJDG1m2Uhqn-dDcPCesII9TVHnJnCUU5nq1spvqsx3dfO9yWD7L9VsNHDOjOYAd3RqK_xE0EjZhCzuIZdR24x2uiwWLb_WkY4SQaaAY-vRT5WYPVBN0tUgl_3ZQ_Xzj_CcNBuiar6qDhqaE%3Ffife%3Ds16383"
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjOoty6KSuLujId8cmiCjO1lx8ci3Xd9yU5l48wan6-vzA8BGixY_Ql0sFRTafwxOcm13dkUrqUlWb5LJC97ciT3ERmZYrqowZjHHAgn6yvTJDG1m2Uhqn-dDcPCesII9TVHnJnCUU5nq1spvqsx3dfO9yWD7L9VsNHDOjOYAd3RqK_xE0EjZhCzuIZdR24x2uiwWLb_WkY4SQaaAY-vRT5WYPVBN0tUgl_3ZQ_Xzj_CcNBuiar6qDhqaE%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhzcmONTMvAWrgndVUDICXncDEWNTxN7l4suP3FZ5GnJurQcRJjp8f2j1gmEY4ZaY3KRL8wFMzbdKCFcnlU3QcLapZdW5fG1R3g1BARqcO4WSPD8AbtgiKbq95Bcrnuvzq1SBBMhGIMYIVxbUmb505Laq5w-kOxUYaMMfPKHyX9YvaCXtslvykWmdFd0iMeBoSkkZfH3PJ5JLw0IQr98WIRW52D2j_4f7G1vNCjyyEP1uSVz90mrcXEeHM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhnSFL7Nqfm1ulml8ZpmBXxI5OpZjFeJE2K6VB3jmq5vAyXDJR8Sy5f6Xwsl86E7WSKEOUwQ7qth2QTu9ITTUZWM2n_WwjUm-Gt1PNLOAR7NXpVjwcqHWePVm2dEppe7-Z2SmOwjv8k775VwqKTezKpUUYsrgc_YKd7ZMFh24zYz63ZJTyM1iBPVRxr02ORqWmhzHlo0tgWaesK5dKeV87L2iD81-hpSF6KgtIALJhS6BaqG8_wZDoIHbQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg-FqjmGrvpjFZVY6pzhisOCfXooHeTNN3cv1E28yju2y72LJkeNwdjPdStI3WG9hH5h7t0ONklYsyxrWUdv0MaD_TsaHwoAnkp-9qK-g91Jtkfgq6JvabHvwVrPY27wyn3CQsjtUWl8dvzgJ4GLXIXECYVtGF8scFUKjKag29j4xEFxFBA0i6_FbPMchTNp2vdszZawFSmGQ_aZb0Qn3azKe54fcVUONmv2LhJIV1S3UOvWYowq11OyLs%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhs-QwdqpKKMqK6uB4hsj8qN1Pp9J9PSd0IEuPrWHX-wJ2jQJeR0pXiG2B7vc_JM0m1yHMdPprXSgmfAmstjfRtwi6yGIMuHUJ8E5lOZmVEKny2ty63p4xbtyXygGGmfYiAQODoCK7It9n7GJoZYMryiQyxuIYVMCLCjwyIeo7HT7PYdBa7GVSPpbNSNHkq2J1C18xPyViYJiBINWiONYoR5_wUBlgfA0DGdgmseD-dYxpvXMb7OpqAN4o%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjD7Hpb9TzujpXP1Y-seM4Op0J4nBxCKDAZMPeaR5as-fYUJMEe4p8xwF5nuY9iOhzaeaC0JsjS1YJLVq74CoqJ_sZnoxabL8x6K6wPS4dhneviqlM2uh6CP-TeO4dAiX9CA3QWKYCf8R1JOi1E5Uww-yD-97C58MpgVXbx4EeCvDRqMwYXwd-20VdL2d_rComQCTYFn8i6wTGeZqhLyQQ0DNb29ksMi2_LsCjljEOh2fFD6PUVoL7gYys%3Ffife%3Ds16383"
         ],
         "members": [],
         "source": {
@@ -164541,7 +164601,8 @@
           "映画・ドラマ・TV番組・雑誌・新聞"
         ],
         "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhYKhdbwo7Iw8PkHWFZO6jnGqPJ1Ybx5EbBCoIzr4J6A5yydbfMtlbKRfcaDsRa2Tjo8YUnOR_uA2vu6c1HhC-kcO7yEHZXKLAq6YFXiWnibIih-qojJqLm29--aIFmQCH-hvvTE-kbd4CLzQTzZdGU7Ekkf08iHWUyxsSnU_Alpd5tNKaNR1SjEV0r0UxT3HRzep58G11uB9hFvpQWKudSotTBAHVpVMcCpwgnzc4mkVBhOv-bcb53wj0%3Ffife%3Ds16383"
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhYKhdbwo7Iw8PkHWFZO6jnGqPJ1Ybx5EbBCoIzr4J6A5yydbfMtlbKRfcaDsRa2Tjo8YUnOR_uA2vu6c1HhC-kcO7yEHZXKLAq6YFXiWnibIih-qojJqLm29--aIFmQCH-hvvTE-kbd4CLzQTzZdGU7Ekkf08iHWUyxsSnU_Alpd5tNKaNR1SjEV0r0UxT3HRzep58G11uB9hFvpQWKudSotTBAHVpVMcCpwgnzc4mkVBhOv-bcb53wj0%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZh9KBUr8ji-vy_W8NC1aExhgKIFq86GebMieW2NsyJIE8mnj9ui2iLvC6iaXTgsJGQiEyk3N3lMUbaJ8YMY-e2M3JOXZ44LeNULXYa-vKnu6ca4UgXQj6H1MISe2RdPHlGJwEPZm6rV4CYNEEUBK2o-GAAvPNr4Bcvwvp3EbcmOIjn80r_3lGKOOdnh_gCDYGUMF9uDcCpigDbQLkzUBnJ5Mvy3y4b9lbtj-U6VE1YPjtFDF3Z7P-wJvqM%3Ffife%3Ds16383"
         ],
         "members": [],
         "source": {
