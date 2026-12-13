@@ -132,3 +132,8 @@ export const FOOTER_HELP_LINKS: NavItem[] = [
   { labelKey: 'footer.contact', href: '/contact' },
   { labelKey: 'footer.links', href: '/links' },
 ];
+
+// Keep navigation keys stable for active states and full reloads. Only format the rendered link.
+export function pageHref(href: string): string {
+  return /^\/[\w-]+(?:\/[\w-]+)*$/.test(href) ? href + '/' : href;
+}

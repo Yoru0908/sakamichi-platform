@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SeichiMap from '@/components/seichi/SeichiMap';
+import { catalogues, maps } from '@/data/seichi';
+
+export function getStaticPaths() {
+  return catalogues.flatMap(({ map, spots }) => [
+    { params: { path: map }, props: { map, spots } },
+    ...spots.map(spot => ({
+      params: { path: 'spot/' + spot.slug },
+      props: { map, spot },
+    })),
+  ]);
+}
+
+type Place = typeof catalogues[number]['spots'][number];
+interface Props { map: string; spot?: Place; spots?: Place[] }
+const { map, spot, spots } = Astro.props;
+const config = maps[map as keyof typeof maps];
+const { files, name, viewer } = config;
+const feed = 'feed' in config ? config.feed : undefined;
+const snapshot = '/seichi/' + files[0];
+const scene = spot?.scenes[0];
+const heading = spot ? `${spot.title}｜${name} 聖地巡礼` : config.title;
+const description = spot && scene
+  ? `${name}「${scene.work}」のロケ地、${spot.title}。地図で場所を確認し、出典や周辺のスポット、巡礼ルートを調べられます。`
+  : config.description;
+// Only attach approved permalinks to the existing list. No raw notes or coordinates.
+const links = spots?.map(s => [s.title, s.href]);
+---
+<BaseLayout title={heading + '｜46log'} description={description} hideFooter>
+  <div data-seichi-map={map} data-place-links={links && JSON.stringify(links)} data-spot-key={scene?.key} data-spot-name={spot?.title}>
+    <SeichiMap client:only="react" {...viewer}
+      geojsonUrl={feed || snapshot}
+      fallbackGeojsonUrl={feed ? snapshot : undefined}
+      supplementalGeojsonUrl={files[1] ? '/seichi/' + files[1] : undefined}
+    >
+      <section slot="fallback" aria-busy="true" class="flex h-[calc(100dvh-56px)] items-center justify-center bg-[var(--bg-secondary)]">
+        <h1 data-map-heading class="sr-only">{heading}</h1>
+        <span role="status" class="sr-only">地図を読み込み中</span>
+        <div class="size-7 rounded-full border-2 border-[var(--border-primary)] border-t-[var(--color-brand-nogi)] motion-safe:animate-spin"></div>
+      </section>
+    </SeichiMap>
+  </div>
+  <noscript data-map-details>
+    <style is:inline>[data-seichi-map] { display: none }</style>
+    <article class="p-4">
+      <h2>{heading}</h2>
+      <p>{description}</p>
+      {scene && <a href={scene.source} rel="noopener noreferrer">{scene.sourceLabel}</a>}
+      <p>地図の操作には JavaScript が必要です。</p>
+      {spots && <ul>{spots.map(s => <li><a href={s.href}>{s.title}</a></li>)}</ul>}
+      <a href="/seichi/">地図一覧</a>
+    </article>
+  </noscript>
+</BaseLayout>

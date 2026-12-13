@@ -6,4 +6,11 @@ import { t } from '@/i18n';
 
 <BaseLayout title={t('miguri.page_title')} titleKey="miguri.page_title" description={t('miguri.description')} descriptionKey="miguri.description">
   <MeguriPrototype client:load />
+  <noscript>
+    <nav class="p-4 space-x-4 underline">
+      <a href="/miguri/history/">{t('miguri.history.title')}</a>
+      <a href="/miguri/queue/">{t('nav.miguri.queue')}</a>
+      <a href="/miguri-support/">46log Miguri Sync</a>
+    </nav>
+  </noscript>
 </BaseLayout>

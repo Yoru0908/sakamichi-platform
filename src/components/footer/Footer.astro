@@ -1,5 +1,5 @@
 ---
-import { FOOTER_CONTENT_LINKS, FOOTER_COMMUNITY_LINKS, FOOTER_TOOL_LINKS, FOOTER_HELP_LINKS } from '@/utils/navigation';
+import { pageHref, FOOTER_CONTENT_LINKS, FOOTER_COMMUNITY_LINKS, FOOTER_TOOL_LINKS, FOOTER_HELP_LINKS } from '@/utils/navigation';
 import { t } from '@/i18n';
 
 const year = new Date().getFullYear().toString();
@@ -24,7 +24,7 @@ const columns = [
           <ul class="space-y-2.5">
             {column.links.map((link) => (
               <li>
-                <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}
+                <a href={pageHref(link.href)} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}
                   {...(reloadHrefs.has(link.href) ? { 'data-astro-reload': true } : {})}
                   class="text-sm text-[var(--text-secondary)] hover:text-[var(--color-brand-nogi)] transition-colors">
                   <span data-i18n={link.labelKey}>{t(link.labelKey)}</span>
@@ -41,8 +41,8 @@ const columns = [
         <span data-i18n="footer.copyright" data-i18n-params={JSON.stringify({ year })}>{t('footer.copyright', 'zh', { year })}</span>
         <span class="hidden sm:inline">·</span>
         <span data-i18n="footer.summary">{t('footer.summary')}</span>
-        <a href="/privacy" class="underline hover:text-[var(--text-secondary)]" data-i18n="footer.privacy">{t('footer.privacy')}</a>
-        <a href="/terms" class="underline hover:text-[var(--text-secondary)]" data-i18n="footer.terms">{t('footer.terms')}</a>
+        <a href="/privacy/" class="underline hover:text-[var(--text-secondary)]" data-i18n="footer.privacy">{t('footer.privacy')}</a>
+        <a href="/terms/" class="underline hover:text-[var(--text-secondary)]" data-i18n="footer.terms">{t('footer.terms')}</a>
       </div>
     </div>
   </div>

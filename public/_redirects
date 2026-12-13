@@ -8,3 +8,6 @@
 /photocard/user /photocard/user 200
 /photocard/user/:userId /photocard/user?userId=:userId 200
 /photocard/:id /photocard/work?id=:id 200
+# Old guide bookmarks now open the original map.
+/seichi/guide/:map/ /seichi/:map/ 301
+/seichi/guide/:map /seichi/:map/ 301

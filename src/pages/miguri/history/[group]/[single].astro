@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { singles, members, team, memberUrl, singleUrl, count, fullAt, summary } from '@/data/directory';
+import { ArrowUpRight } from 'lucide-astro';
+import '@/styles/directory.css';
+
+export function getStaticPaths() {
+  return singles.map(s => ({ params: { group:s.group, single:s.number }, props: { s } }));
+}
+const { s } = Astro.props;
+const g = team(s.group);
+const { sold, total, full } = summary(s);
+const latest = s.rounds.at(-1)!;
+const all = Array.from({length:latest}, (_,i)=>i+1);
+const missing = all.filter(n=>!s.rounds.includes(n));
+const columns = all.map(n=>{
+  const index = s.rounds.indexOf(n);
+  return { n, index, value: index < 0 ? null : s.rows.reduce((sum,r)=>sum+r.counts[index],0) };
+});
+const rows = s.rows.map(r=>({...r, member: members.find(m=>m.group===s.group && m.name===r.name), full:fullAt(s,r)}))
+  .sort((a,b)=>(a.full ?? Infinity)-(b.full ?? Infinity) || count(b)-count(a) || a.name.localeCompare(b.name,'ja'));
+const related = singles.filter(t=>t.group===s.group && t.slug!==s.slug);
+const label = g.name + ' ' + s.number + '『' + s.title + '』';
+---
+<BaseLayout title={`${label} 咪咕力完售表・ミーグリ完売表｜46log`} description={`${label}个握历史完售记录。截至${s.captured}第${latest}轮，已记录完售${sold}部，共安排${total}部。按成员查看各轮累计部数。`}>
+  <article class="directory" style={`--accent:${g.accent}`} lang="zh-CN">
+    <nav class="crumbs"><a href="/">46log</a> / <a href="/miguri/history/singles/">单曲完售表</a> / {g.name} {s.number}</nav>
+    <header class="panel tint">
+      <p class="eyebrow">{g.name}　/　{s.number} SINGLE</p>
+      <h1><span lang="ja">{s.title}</span> <span class="subtitle">个握完售表</span></h1>
+      <p class="note">最后记录 {s.captured}　·　第 {latest} 轮</p>
+      <dl>
+        <div><dt>已记录完售 / 安排部数</dt><dd>{sold} <small>/ {total}</small></dd></div>
+        <div><dt>完售比例</dt><dd>{(100*sold/total).toFixed(1)}<small>%</small></dd></div>
+        <div><dt>全完售成员</dt><dd>{full} <small>/ {rows.length} 人</small></dd></div>
+      </dl>
+      <div class="actions">
+        <a class="button primary" href={`/miguri/history/?event=${s.slug}`}>查看场次明细 →</a>
+        <a class="button" href={s.sourceUrl} target="_blank" rel="noopener">forTUNE music <ArrowUpRight size={14}/></a>
+      </div>
+    </header>
+    <div class="heading"><h2>各轮累计完售</h2><span class="note">单位　部</span></div>
+    <div class="panel table-wrap">
+      <ol class="chart" style={`min-width:${columns.length * 44 + 28}px`}>
+        {columns.map(({n,value}) => <li>
+          <div class="bar" style={`height:${100*(value ?? 0)/total}%`}><strong>{value ?? '—'}</strong></div>
+          <span>{n} 轮</span>
+        </li>)}
+      </ol>
+    </div>
+    {missing.length > 0 && <p class="note mt-3">第 {missing.join('、')} 轮未收录，表中以「—」标记。首次记录全完售的轮次可能晚于实际售完时间。</p>}
+    <div class="heading"><h2>成员完售明细</h2><a class="text-link" href={`/member/?group=${s.group}`}>成员名鉴 →</a></div>
+    <p class="note mb-3">按首次记录全完售的轮次排列。各轮为累计部数，计划部数因成员而异。可横向滚动查看全部轮次。</p>
+    <div class="panel table-wrap" tabindex="0" aria-label="成员各轮累计完售部数">
+      <table>
+        <thead><tr><th scope="col">成员</th><th scope="col">完售 / 排期</th><th scope="col">全完售</th>{all.map(n=><th scope="col">{n}轮</th>)}</tr></thead>
+        <tbody>
+          {rows.map(r => <tr id={r.member ? 'member-'+r.member.slug : undefined}>
+            <th scope="row">{r.member ? <a class="text-link" href={memberUrl(r.member)}>{r.name}</a> : r.name}</th>
+            <td>{count(r)} / {r.total}</td><td class:list={[{number:r.full}]}>{r.full ? `第 ${r.full} 轮` : '未记录'}</td>
+            {columns.map(({index})=><td class:list={[{complete:index>=0 && r.counts[index]===r.total}]}>{r.counts[index] ?? '—'}</td>)}
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="note mt-3">统计来自 46log 保存的 forTUNE music 场次快照，仅供历史查询。最新情况请以官方页面为准。</p>
+    <div class="heading"><h2>{g.name} 其他单曲</h2></div>
+    <div class="actions">{related.map(t=><a class="button" href={singleUrl(t)}>{t.number} · {t.title} →</a>)}</div>
+  </article>
+</BaseLayout>
+<style>
+  .subtitle {font-size:.55em;color:var(--ink);white-space:nowrap}
+  dl {display:flex;gap:10%;margin:26px 0 8px}
+  dt {font-size:13px;color:var(--text-secondary)}
+  dd {font-size:clamp(1.4rem,4vw,2rem);font-weight:750;color:var(--ink);margin-top:4px}
+  small {font-size:.58em;font-weight:500}
+  .chart {display:flex;gap:8px;align-items:end;padding:48px 20px 38px;height:202px}
+  li {flex:1;height:100%;display:flex;align-items:end;justify-content:center;position:relative}
+  li>span,.bar strong {position:absolute;width:100%;text-align:center;font-size:12px}
+  li>span {top:calc(100% + 7px);color:var(--text-secondary)}
+  .bar {position:relative;width:80%;max-width:112px;border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--accent) 55%,var(--bg-primary))}
+  li:last-child .bar {background:var(--accent)}
+  .bar strong {bottom:calc(100% + 5px);left:0}
+  .directory :is(th,td) {text-align:center;padding:12px 13px;font-size:13px}
+  .directory tr {scroll-margin-top:96px}
+  .directory tr:target,.directory tr:target th {background:var(--wash);box-shadow:inset 3px 0 var(--accent)}
+  .directory th:first-child {text-align:left;position:sticky;left:0;z-index:1;background:var(--bg-primary);border-right:1px solid var(--border-primary)}
+  .directory .complete {background:var(--wash);color:var(--ink)}
+  @media(max-width:540px){dl{gap:6%;justify-content:space-between}dt{font-size:11px}dd{font-size:20px}.directory :is(th,td){padding:11px 9px}}
+</style>

@@ -43,9 +43,14 @@ export function decodeRoute(param: string | null | undefined, maxStops = 12): Sh
   }
 }
 
-/** 現在のページ（= 地点キーが有効なデータセット）に対する共有 URL。他のクエリは持ち越さない。 */
+// A shared route and its room always belong to the map, even from a place permalink.
+export function mapPath(path: string): string {
+  return path.replace(/^\/seichi\/spot\/([a-z0-9-]+)-[a-f0-9]{16}\/?$/, '/seichi/$1/');
+}
+
+/** 地図の共有 URL。他のクエリは持ち越さない。 */
 export function buildShareUrl(origin: string, pathname: string, keys: string[], mode: ShareMode): string {
-  return `${origin}${pathname}?${ROUTE_PARAM}=${encodeRoute(keys, mode)}`;
+  return `${origin}${mapPath(pathname)}?${ROUTE_PARAM}=${encodeRoute(keys, mode)}`;
 }
 
 export const routeLetter = (index: number): string => (index < 26 ? String.fromCharCode(65 + index) : String(index + 1));

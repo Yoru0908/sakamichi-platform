@@ -23,7 +23,7 @@ const { blogs = [] } = Astro.props;
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
     {blogs.map((blog) => (
       <a
-        href={`/blog#blog/${blog.id}`}
+        href={`/blog/${blog.id}/`}
         data-astro-reload
         class="group flex flex-col rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 overflow-hidden"
       >

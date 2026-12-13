@@ -1,9 +1,11 @@
 ---
-import { Pen, Radio, Image, Calendar, Mic, Wrench, Cake, Activity } from 'lucide-astro';
+import { pageHref } from '@/utils/navigation';
+import { Users, Pen, Radio, Image, Calendar, Mic, Wrench, Cake, Activity } from 'lucide-astro';
 import { t, type TranslationKey } from '@/i18n';
 
 const items: { key: TranslationKey; href: string; icon: string; color: string }[] = [
   { key: 'nav.blog', href: '/blog', icon: 'pen', color: 'var(--color-brand-nogi)' },
+  { key: 'nav.members', href: '/member', icon: 'members', color: 'var(--color-brand-nogi)' },
   { key: 'nav.radio', href: '/radio', icon: 'radio', color: 'var(--color-brand-sakura)' },
   { key: 'nav.photocard', href: '/photocard', icon: 'image', color: 'var(--color-brand-sakura)' },
   { key: 'nav.birthdays', href: '/birthday-cards', icon: 'cake', color: 'var(--color-brand-sakura)' },
@@ -20,12 +22,13 @@ const reloadHrefs = new Set(['/blog', '/repo']);
   <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
     {items.map((item) => (
       <a
-        href={item.href}
+        href={pageHref(item.href)}
         {...(reloadHrefs.has(item.href) ? { 'data-astro-reload': true } : {})}
         class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-tertiary)] transition-colors duration-200"
       >
         <span style={`color: ${item.color};`}>
           {item.icon === 'pen' && <Pen size={13} />}
+          {item.icon === 'members' && <Users size={13} />}
           {item.icon === 'radio' && <Radio size={13} />}
           {item.icon === 'image' && <Image size={13} />}
           {item.icon === 'cake' && <Cake size={13} />}

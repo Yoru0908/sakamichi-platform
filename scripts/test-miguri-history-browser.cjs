@@ -118,9 +118,9 @@ function detail(slug) {
       assert.equal(await page.getByRole('link', { name: '个握历史完售 · 已结束活动也能查 →' }).count(), 0);
       assert.equal(await page.getByRole('link', { name: '排队监控 · 实时队列与历史回顾 →' }).count(), 0);
       if (name === 'desktop') {
-        await page.locator('nav a[href="/miguri"]').first().hover();
-        await page.locator('nav a[href="/miguri/history"]').waitFor();
-        await page.locator('nav a[href="/miguri/queue"]').waitFor();
+        await page.locator('nav a[href="/miguri/"]').first().hover();
+        await page.locator('nav a[href="/miguri/history/"]').waitFor();
+        await page.locator('nav a[href="/miguri/queue/"]').waitFor();
       } else {
         await page.getByRole('button', { name: /^(Open menu|打开菜单|メニューを開く)$/ }).click();
         await page.getByRole('link', { name: '历史完售', exact: true }).first().waitFor();

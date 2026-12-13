@@ -316,7 +316,7 @@ function ImportSetup({ state, freshness }: {
             <a href="/downloads/46log-miguri-sync.zip?v=1.1.25" download className="mg-primary">
               <Download size={16} /> {tr("downloadZip")}
             </a>
-            <a href="/miguri-support" className="mg-text-action">{tr("installGuide")}</a>
+            <a href="/miguri-support/" className="mg-text-action">{tr("installGuide")}</a>
             <a href="https://chromewebstore.google.com/detail/46log-%E5%92%AA%E5%92%95%E5%8A%9B%E5%90%8C%E6%AD%A5/kdfpdlijajcjianjpffgnmodnmigckdh?authuser=0&hl=ja"
               target="_blank" rel="noreferrer" className="mg-text-action">
               {tr("installStore")} <ArrowRight size={14} />

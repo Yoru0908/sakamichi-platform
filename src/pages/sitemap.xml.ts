@@ -1,5 +1,12 @@
-export function GET() {
-  const pages = ['/', '/about', '/contact', '/links', '/privacy', '/terms', '/blog', '/schedule', '/events', '/miguri', '/miguri/history', '/miguri/queue', '/repo', '/radio', '/tools', '/tools/msg-generator', '/tools/subtitle-merge', '/seichi', '/seichi/sakurazaka', '/seichi/hinatazaka', '/seichi/keyakizaka', '/seichi/keyaki-hiragana', '/seichi/oversea', '/seichi/yamakawa-ui', '/seichi/tokyo10sha', '/seichi/fumi-sakurazaka'];
-  const guides = ['sakurazaka','hinatazaka','keyakizaka','keyaki-hiragana','oversea','yamakawa-ui','tokyo10sha','fumi-sakurazaka'].map(m => '/seichi/guide/' + m);
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages,...guides].map(p => `<url><loc>https://46log.com${p}</loc></url>`).join('')}</urlset>`, { headers: { 'Content-Type': 'application/xml;charset=utf-8' } });
-}
+import blogs from '@/data/blog-index.json';
+import { blogPath } from '@/components/blog/blog-config';
+import type { APIRoute } from 'astro';
+import { publicPages } from '@/utils/seo';
+
+export const GET: APIRoute = ({ site }) => {
+  const urls = [...publicPages, ...blogs.map(b => blogPath(b.id))].map(path => `  <url><loc>${new URL(path, site)}</loc></url>`);
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>`, { headers: { 'Content-Type': 'application/xml;charset=utf-8' } });
+};

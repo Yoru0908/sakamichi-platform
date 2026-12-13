@@ -1,5 +1,5 @@
 ---
-const targetPath = '/miguri';
+const targetPath = '/miguri/';
 ---
 
 <html lang="zh-CN">
@@ -7,7 +7,8 @@ const targetPath = '/miguri';
     <meta charset="utf-8" />
     <meta http-equiv="refresh" content={`0;url=${targetPath}`} />
     <title>Miguri 页面已迁移</title>
-    <link rel="canonical" href={targetPath} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={new URL(targetPath, Astro.site)} />
   </head>
   <body>
     <p><a href={targetPath}>页面已迁移到 {targetPath}</a></p>
