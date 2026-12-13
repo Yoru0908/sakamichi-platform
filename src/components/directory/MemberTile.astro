@@ -1,0 +1,17 @@
+---
+import { memberUrl, type Member } from '@/data/directory';
+import Portrait from './Portrait.astro';
+interface Props { member: Member }
+const { member: m } = Astro.props;
+---
+<a class="member-tile" href={memberUrl(m)} data-match={m.name + m.kana + m.slug}>
+  <Portrait member={m} />
+  <strong>{m.name}</strong>
+  <span>{m.generation}期生 · {m.birthday.slice(5).replace('-', '/')}</span>
+</a>
+<style>
+  a {min-width:0}
+  strong {display:block;margin-top:.65rem;font-size:.95rem;letter-spacing:.02em}
+  span {font-size:.75rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+  a:hover strong {color:var(--ink);text-decoration:underline}
+</style>

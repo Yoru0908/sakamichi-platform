@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { groups, singles, singleUrl, summary } from '@/data/directory';
+import '@/styles/directory.css';
+---
+<BaseLayout title="坂道单曲咪咕力完售表｜乃木坂46・櫻坂46・日向坂46 ミーグリ完売表｜46log" description="按团体和单曲浏览已记录的个握完售数据，比较各轮次的累计部数、成员排期和全完售情况。">
+  <div class="directory" lang="zh-CN">
+    <nav class="crumbs"><a href="/">46log</a> / <a href="/miguri/history/">个握历史完售</a> / 单曲档案</nav>
+    <p class="eyebrow">MEET &amp; GREET　/　SINGLES</p>
+    <h1>单曲完售表</h1>
+    <p class="note">收录 {singles.length} 张有完售记录的单曲。选择单曲，查看每一轮记录到的成员完售部数。</p>
+    {groups.map(g => <section data-team={g.key} style={`--accent:${g.accent}`}>
+      <div class="heading"><h2>{g.name}</h2><a href={`/member/?group=${g.key}`} class="text-link">成员名鉴 →</a></div>
+      <div class="releases">
+        {singles.filter(s => s.group === g.key).map(s => {
+          const {sold,total} = summary(s);
+          return <a href={singleUrl(s)} class="panel">
+            <div class="top"><b>{s.number} SINGLE</b><span>{s.captured}</span></div>
+            <h3 lang="ja">{s.title}</h3>
+            <div class="stats"><span>第 {s.rounds.at(-1)} 轮</span><strong>{sold} / {total} 部</strong></div>
+            <div class="track"><span style={`width:${sold/total*100}%`}></span></div>
+          </a>
+        })}
+      </div>
+    </section>)}
+  </div>
+</BaseLayout>
+<style>
+  .releases {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .panel {padding:21px;display:flex;flex-direction:column}
+  .panel:hover {border-color:var(--accent);background:var(--wash)}
+  .top,.stats {display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text-secondary)}
+  b,strong {color:var(--ink)}
+  b {letter-spacing:.08em}
+  h3 {flex:1;font-size:18px;font-weight:bold;line-height:1.45;margin:12px 0 24px}
+  .stats {margin-bottom:10px}
+  strong {font-size:14px}
+  @media(max-width:800px){.releases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:540px){.releases{grid-template-columns:1fr;gap:10px}.panel{padding:16px}h3{margin:8px 0 15px}}
+</style>

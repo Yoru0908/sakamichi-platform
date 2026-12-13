@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MemberTile from '@/components/directory/MemberTile.astro';
+import { members, groups } from '@/data/directory';
+import '@/styles/directory.css';
+---
+<BaseLayout title="坂道成员名鉴｜乃木坂46、櫻坂46、日向坂46 成员资料与生日｜46log" description="按团体、期别或姓名查找坂道成员。查看日文读音、生日、官方资料、成员博客中文翻译入口和各单曲咪咕力完售记录。">
+  <member-directory class="directory block" lang="zh-CN">
+    <nav class="crumbs"><a href="/">46log</a> / 成员名鉴</nav>
+    <div class="eyebrow">MEMBERS　/　坂道シリーズ</div>
+    <h1>成员名鉴</h1>
+    <div class="controls">
+      <div class="teams">
+        <button data-group="" aria-pressed="true">全部 {members.length}</button>
+        {groups.map(g => <button data-group={g.key} aria-pressed="false">{g.name} <small>{members.filter(m=>m.group===g.key).length}</small></button>)}
+      </div>
+      <input type="search" class="search" aria-label="搜索成员" placeholder="搜索姓名、假名或罗马字" />
+    </div>
+    <p class="note" role="status" hidden>未找到符合条件的成员，请更换关键词或团体。</p>
+    {groups.map(g => {
+      const roster = members.filter(m => m.group === g.key);
+      return <section data-team={g.key} style={`--accent:${g.accent}`}>
+        <div class="heading"><h2>{g.name}</h2><a href={`/blog/#${g.key}`} data-astro-reload class="text-link">团体博客 ↗</a></div>
+        <div class="members">{roster.map(member => <MemberTile member={member} />)}</div>
+      </section>
+    })}
+  </member-directory>
+</BaseLayout>
+<script>
+  class MemberDirectory extends HTMLElement {
+    connectedCallback() {
+      const search = this.querySelector('input')!;
+      const filters = this.querySelectorAll<HTMLButtonElement>('button[data-group]');
+      const url = new URL(location.href);
+      let group = Array.from(filters).find(b => b.dataset.group === url.searchParams.get('group'))?.dataset.group || '';
+      search.value = url.searchParams.get('q') || '';
+      const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[\s-]/g,'').replaceAll('崎','﨑').replaceAll('高','髙');
+      const filter = () => {
+        const q = normalize(search.value);
+        let hits = 0;
+        filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.group === group)));
+        this.querySelectorAll<HTMLElement>('section[data-team]').forEach(section => {
+          let found = 0;
+          section.querySelectorAll<HTMLElement>('[data-match]').forEach(card => {
+            card.hidden = !normalize(card.dataset.match!).includes(q);
+            if (!card.hidden) found++;
+          });
+          section.hidden = (!!group && section.dataset.team !== group) || !found;
+          if (!section.hidden) hits += found;
+        });
+        this.querySelector<HTMLElement>('[role=status]')!.hidden = !!hits;
+        for (const [key,value] of [['group',group],['q',search.value]]) {
+          if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
+        }
+        if (url.href !== location.href) history.replaceState(history.state,'',url);
+      };
+      filters.forEach(b => b.onclick = () => {group = b.dataset.group || '';filter();});
+      search.oninput = filter;
+      filter();
+    }
+  }
+  if (!customElements.get('member-directory')) customElements.define('member-directory', MemberDirectory);
+</script>
+<style>
+  .controls,.teams {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .controls {justify-content:space-between;margin:22px 0 30px;gap:15px}
+  button {cursor:pointer;border-radius:20px;font-size:13px;font-weight:600;background:var(--bg-secondary);padding:9px 14px}
+  button[aria-pressed=true] {color:var(--bg-primary);background:var(--text-primary)}
+  h2 {border-left:4px solid var(--accent);padding-left:11px}
+  @media(max-width:600px){.teams{gap:5px}button {font-size:12px;padding:8px 10px}small{display:none}.controls input{width:100%}}
+</style>
