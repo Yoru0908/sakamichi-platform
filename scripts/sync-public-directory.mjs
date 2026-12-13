@@ -1,4 +1,4 @@
-// Public snapshots only. Scheduled updates run in an isolated preview checkout.
+// Public snapshots only. Scheduled updates run in an isolated checkout.
 import { load } from 'cheerio';
 import { writeFile, readFile, rename, mkdir, unlink, statfs } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -149,11 +149,13 @@ async function blogs(incremental) {
   await save('blog-index', [...seen.values()]);
 }
 
-// Homeserver cron uses a separate preview checkout and the existing Git publisher.
+// Reuse the original Homeserver installation path and Git publisher after promotion.
 // Publish just the public <main> and metadata. No app code, article bodies or credentials.
 const root = '/vol1/46log-preview';
 const published = join(root,'published');
-const remoteBranch = 'preview/46log-public-pages';
+const production = process.argv.includes('--publish');
+const remoteBranch = production ? 'data/46log-public-pages' : 'preview/46log-public-pages';
+const appBranch = production ? 'sakamichi-platform' : 'preview/member-history-20261213';
 const git = (...args) => execFileSync('git',args,{cwd:published,encoding:'utf8',timeout:120000}).trim();
 
 async function publishPages() {
@@ -208,21 +210,21 @@ async function publishPages() {
   }
   await writeFile(join(published,'sitemap.xml'),xml);
   git('add','-A','--','member','member.json','seichi','seichi.json','miguri','sitemap.xml');
-  if (git('diff','--cached','--name-only')) git('commit','-qm','data: refresh public 46log preview pages');
+  if (git('diff','--cached','--name-only')) git('commit','-qm','data: refresh public 46log pages');
   git('push','--quiet','origin','HEAD:refs/heads/'+remoteBranch);
   return git('rev-parse','HEAD');
 }
 
-async function refreshPreview() {
+async function refreshDirectory() {
   assert.equal(process.cwd(),join(root,'app'));
-  assert.equal(execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim(),'preview/member-history-20261213');
+  assert.equal(execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim(),appBranch);
   const disk = await statfs(root);
   assert.ok(disk.bavail/disk.blocks>0.05,'/vol1 above 95%');
   const stateFile = join(root,'sync.json');
   const state = JSON.parse(await readFile(stateFile,'utf8').catch(()=>'{}'));
   const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
   const full = state.full !== today;
-  const digest = createHash('sha256').update(execFileSync('git',['rev-parse','HEAD']));
+  const digest = createHash('sha256').update(remoteBranch).update(execFileSync('git',['rev-parse','HEAD']));
   if (full) await profiles();
   await singles();
   await blogs(!full);
@@ -267,7 +269,7 @@ async function refreshPreview() {
   console.log(state.checked, state.revision, state.hash.slice(0,12));
 }
 
-if (process.argv.includes('--preview')) await refreshPreview();
+if (production || process.argv.includes('--preview')) await refreshDirectory();
 else {
   if (process.argv.includes('--profiles')) await profiles();
   if (process.argv.includes('--singles')) await singles();

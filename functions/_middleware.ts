@@ -1,7 +1,7 @@
-// Only the rolling preview alias consumes Homeserver data. Immutable deployment
-// URLs, other branches and production always retain their own built-in snapshots.
+// Only the public hosts read the released data. A preview cannot change production.
+const production = new Set(['46log.com', 'sakamichi-platform-test.pages.dev']);
 const preview = 'preview-member-history-20261.sakamichi-platform-test.pages.dev';
-const source = 'https://raw.githubusercontent.com/Yoru0908/sakamichi-platform/refs/heads/preview/46log-public-pages';
+const origin = 'https://raw.githubusercontent.com/Yoru0908/sakamichi-platform/refs/heads/';
 const templates: [RegExp,string][] = [
   [/^\/member\/$/, '/member/'],
   [/^\/member\/[a-z-]+\/$/, '/member/yamakawa-ui/'],
@@ -15,7 +15,11 @@ type Snapshot = { path:string; title:string; description:string; main?:string; p
 export const onRequest: PagesFunction = async ({request, env, next}) => {
   const url = new URL(request.url);
   const path = url.pathname;
-  if (url.hostname !== preview || !['GET','HEAD'].includes(request.method)) return next();
+  const live = production.has(url.hostname);
+  const indexable = url.hostname === '46log.com';
+  if ((!live && url.hostname !== preview) || !['GET','HEAD'].includes(request.method)) return next();
+  const source = origin + (live ? 'data/46log-public-pages' : 'preview/46log-public-pages');
+  const sourceHeader = live ? 'X-46log-Source' : 'X-46log-Preview';
   const xml = path === '/sitemap.xml';
   const spotMap = path.match(/^\/seichi\/spot\/([a-z0-9-]+)-[a-f0-9]{16}\/$/)?.[1];
   const map = spotMap || path.match(/^\/seichi\/([a-z0-9-]+)\/$/)?.[1];
@@ -28,8 +32,9 @@ export const onRequest: PagesFunction = async ({request, env, next}) => {
     if (!upstream.ok) throw Error('No preview data');
     const headers = new Headers({
       'Cache-Control':'public, max-age=60, s-maxage=300',
-      'X-Robots-Tag':'noindex', 'X-46log-Preview':'homeserver',
+      [sourceHeader]:'homeserver',
     });
+    if (!indexable) headers.set('X-Robots-Tag','noindex');
     if (xml) {
       const content = await upstream.text();
       if (!content.startsWith('<?xml') || !content.includes('</urlset>')) throw Error('Invalid sitemap');
@@ -83,8 +88,8 @@ export const onRequest: PagesFunction = async ({request, env, next}) => {
   } catch {
     const fallback = await next();
     const response = new Response(fallback.body,fallback);
-    response.headers.set('X-46log-Preview','snapshot');
-    response.headers.set('X-Robots-Tag','noindex');
+    response.headers.set(sourceHeader,'snapshot');
+    if (!indexable) response.headers.set('X-Robots-Tag','noindex');
     return response;
   }
 };
