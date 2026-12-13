@@ -167,7 +167,8 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   x.fillRect(0, 0, W, H);
   // Reserve quiet space for the link on stills only. The video keeps its existing footer.
   const qr = c.qr;
-  const cell = qr ? Math.max(2, Math.floor(240 / qr.length)) : 0;
+  // Three pixels per module leave two after social apps resize 1080px to 720px.
+  const cell = qr ? Math.max(3, Math.floor(240 / qr.length)) : 0;
   const size = qr ? qr.length * cell : 0;
   const bottom = H - (qr ? Math.max(230, size + 76) : 170);
   const drift = (1 - ease(k)) * 60;
@@ -181,7 +182,8 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   // A single-member print has its own composition. The private variant receives no dates or counts.
   if (spec.card && spec.avatar) {
     const name = spec.avatar, { rank, details } = spec.card;
-    const height = bottom - 190;
+    // Scale the whole card if a dense code leaves too little space for the rank above the name.
+    const height = Math.max(bottom - 190, details ? 826 : 560);
     block(height, y => {
       const strip = details ? 266 : 0;
       const edge = y + height - strip;
@@ -326,7 +328,7 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
 
   const top = c.playback ? 255 : 190, gap = 26;
   const used = blocks.reduce((sum, b) => sum + b.h, 0) + gap * (blocks.length - 1);
-  // Long titles, many signatures and TOP5 can exceed the shorter X canvas.
+  // Long titles, many signatures and TOP5 can exceed the shorter 4:5 canvas.
   // Fit the full composition inside the reserved footer and keep both watermarks fixed.
   const scale = Math.min(1, (bottom - top) / used);
   x.save();
@@ -344,11 +346,14 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   x.globalAlpha = 0.3;
   x.fillStyle = s.fg;
   if (qr) {
-    const left = W - PAD - size, by = Math.round((H + bottom - size) / 2);
+    // Align dense codes to the resize grid so module edges stay sharp.
+    const grid = cell === 3 ? 3 : 1;
+    const left = Math.round((W - PAD - size) / grid) * grid;
+    const by = Math.round((H + bottom - size) / (2 * grid)) * grid;
     x.fillRect(PAD, bottom + 24, left - PAD - 36, 2);
     x.globalAlpha = 1;
     T(c.hashtag, PAD, by + size / 2 - 10, { px: 40, w: 800, max: left - PAD - 42 });
-    T(brand.url + '/replay', PAD, by + size / 2 + 46, { px: 33, w: 700, f: NUM, al: .84 });
+    T(brand.url + '/replay', PAD, by + size / 2 + 46, { px: 33, w: 700, f: NUM, al: .84, max: left - PAD - 42 });
     x.fillStyle = '#fff';
     x.fillRect(left, by, size, size);
     x.fillStyle = '#16131b';
