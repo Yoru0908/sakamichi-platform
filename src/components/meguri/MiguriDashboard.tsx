@@ -90,7 +90,7 @@ const GROUP_LABELS: Record<MiguriGroupId, string> = {
 };
 const MEETS_DISCOUNT_STORAGE_KEY =
   "46log:miguri:limited-edition-discount-pct";
-const MIN_RECOMMENDED_EXTENSION_VERSION = [1, 1, 22] as const;
+const MIN_RECOMMENDED_EXTENSION_VERSION = [1, 1, 24] as const;
 
 function extensionNeedsUpdate(version: string) {
   const current = version.split(".").map((part) => Number(part) || 0);
@@ -299,7 +299,7 @@ function ImportSetup({ state, freshness }: {
           </>
         ) : (
           <div className="mg-sync-actions">
-            <a href="/downloads/46log-miguri-sync.zip?v=1.1.22" download className="mg-primary">
+            <a href="/downloads/46log-miguri-sync.zip?v=1.1.24" download className="mg-primary">
               <Download size={16} /> {tr("downloadZip")}
             </a>
             <a href="/miguri-support" className="mg-text-action">{tr("installGuide")}</a>
@@ -354,7 +354,7 @@ function ImportSetup({ state, freshness }: {
               </button>
             ) : null}
             <a
-              href="/downloads/46log-miguri-sync.zip?v=1.1.22"
+              href="/downloads/46log-miguri-sync.zip?v=1.1.24"
               download
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-xs font-bold text-white hover:bg-indigo-700"
             >
