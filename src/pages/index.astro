@@ -45,8 +45,11 @@ try {
 }
 ---
 
-<BaseLayout>
-  <meta name="description" content="Sakamichi Tools (46log.com) is a fan-made platform for Sakamichi Series idol groups. It provides blog translations, radio streaming, event management, and creative tools. Uses Google Calendar API to sync event schedules." slot="head" />
+<BaseLayout
+  title="46log｜乃木坂46、櫻坂46、日向坂46 博客翻译与活动日程"
+  description="46log（Sakamichi Tools）是坂道系列非官方粉丝站。阅读乃木坂46、櫻坂46、日向坂46成员博客中文翻译，查看活动日程、广播、咪咕力完售记录和圣地巡礼地图，支持通过 Google Calendar API 同步日程。"
+>
+  <h1 class="sr-only">46log 坂道成员博客翻译、活动日程与粉丝工具</h1>
 
   {/* SSG Hero: static HTML with preloaded LCP image — no JS needed */}
   {heroBlog && (
@@ -62,11 +65,11 @@ try {
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
               <h2 class="text-xs font-semibold uppercase tracking-wider">最新博客翻译</h2>
             </div>
-            <a href="/blog" data-astro-reload class="flex items-center gap-1 text-xs font-medium hover:underline" style={`color: var(--color-brand-nogi)`}>
+            <a href="/blog/" data-astro-reload class="flex items-center gap-1 text-xs font-medium hover:underline" style={`color: var(--color-brand-nogi)`}>
               查看全部 →
             </a>
           </div>
-          <a href={`/blog#blog/${heroBlog.id}`} data-astro-reload class="group flex flex-col sm:flex-row rounded-2xl overflow-hidden border" style="border-color: var(--border-primary)">
+          <a href={`/blog/#blog/${heroBlog.id}`} data-astro-reload class="group flex flex-col sm:flex-row rounded-2xl overflow-hidden border" style="border-color: var(--border-primary)">
             <div class="sm:w-[40%] w-full aspect-[4/3] sm:aspect-auto overflow-hidden shrink-0" style="min-height: 320px; background: var(--bg-tertiary)">
               <img
                 src={heroBlog.heroImage}

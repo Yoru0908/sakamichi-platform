@@ -1,22 +1,26 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import MapFallback from '@/components/seichi/MapFallback.astro';
 import SeichiMap from '@/components/seichi/SeichiMap.tsx';
 
 const mapTitle = 'けやき坂46 ロケ地マップ';
+const description = 'けやき坂46（日向坂46前身）のMV・雑誌・特典映像ロケ地マップ。fumi Diary 2号店データより。';
 const geojsonUrl = '/seichi/keyaki-hiragana.geojson';
 ---
 
 <BaseLayout
-  title={`${mapTitle} - Sakamichi Tools`}
-  description="けやき坂46（日向坂46前身）のMV・雑誌・特典映像ロケ地マップ。fumi Diary 2号店データより。"
+  title={`${mapTitle}｜46log`}
+  description={description}
   hideFooter
 >
-  <p class="px-4 py-2 text-sm"><a href="/seichi/guide/keyaki-hiragana" class="underline">ロケ地・出典・巡り方のガイド</a></p>
+  <p class="px-4 py-2 text-sm"><a href="/seichi/guide/keyaki-hiragana/" class="underline">{mapTitle}の巡り方・出典</a></p>
   <SeichiMap
     client:only="react"
     geojsonUrl={geojsonUrl}
     memberName="けやき坂46 ロケ地"
     groupLabel="けやき坂46"
     groupColor="#8B5CF6"
-  />
+  >
+    <MapFallback slot="fallback" title={mapTitle} description={description} />
+  </SeichiMap>
 </BaseLayout>

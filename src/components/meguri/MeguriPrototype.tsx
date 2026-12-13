@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import SoldOutMatrix from './SoldOutMatrix';
+import { t } from '@/i18n';
 import { useLanguage } from '@/i18n/use-language';
 import { miguriNow, miguriTranslator } from '@/i18n/miguri';
 import { manageNow, manageTranslator, type ManageTranslate } from '@/i18n/miguri-manage';
@@ -760,7 +761,18 @@ export default function MeguriPrototype() {
   }
 
   if (isLoading) {
-    return <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-sm text-[var(--text-tertiary)]">{tr('loading')}</div>;
+    return (
+      <section className="mx-auto max-w-[1600px] space-y-3 px-4 py-8 text-sm text-[var(--text-secondary)]">
+        <h1 className="text-2xl font-bold text-[var(--text-primary)]">{tr('title')}</h1>
+        <p>{t('miguri.description', lang)}</p>
+        <nav className="flex flex-wrap gap-4 underline">
+          <a href="/miguri/history/">{mt('historyLink')}</a>
+          <a href="/miguri/queue/">{t('nav.miguri.queue', lang)}</a>
+          <a href="/miguri-support/">46log Miguri Sync</a>
+        </nav>
+        <p role="status">{tr('loading')}</p>
+      </section>
+    );
   }
 
   if (!selectedEvent) {
@@ -812,7 +824,7 @@ export default function MeguriPrototype() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-[var(--text-primary)]">{mt('overview')}</h2>
-            <a href="/miguri/history" className="mt-1 inline-block text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
+            <a href="/miguri/history/" className="mt-1 inline-block text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
           </div>
           <button
             type="button"
@@ -896,7 +908,7 @@ export default function MeguriPrototype() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-semibold text-[var(--text-primary)]">{mt('overview')}</h2>
-                <a href="/miguri/history" className="mt-1 inline-block text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
+                <a href="/miguri/history/" className="mt-1 inline-block text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
               </div>
               <button
                 onClick={() => setIsSidebarOpen(false)}

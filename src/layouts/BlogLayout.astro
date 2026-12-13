@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
+import PageMeta from '@/components/PageMeta.astro';
 import Navbar from '@/components/nav/Navbar.astro';
 import Footer from '@/components/footer/Footer.astro';
 import ActivityBeacon from '@/components/analytics/ActivityBeacon.astro';
@@ -11,12 +12,9 @@ interface Props {
 }
 
 const {
-  title = '坂道博客翻译 - Sakamichi Tools',
-  description = '坂道博客翻译 - 乃木坂46、樱坂46、日向坂46成员博客中文翻译，每日更新，提供双语对照阅读',
+  title = '乃木坂46、櫻坂46、日向坂46 成员博客中文翻译｜46log',
+  description = '按团体和成员查找乃木坂46、櫻坂46（樱坂46）和日向坂46的博客，阅读中文翻译，切换日文原文与中日双语对照。',
 } = Astro.props;
-
-const siteUrl = Astro.site || new URL('https://46log.com');
-const canonicalURL = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', siteUrl);
 ---
 
 <!DOCTYPE html>
@@ -24,21 +22,7 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', siteU
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content={description}>
-  <meta name="theme-color" content="#742581">
-  <title>{title}</title>
-  <link rel="canonical" href={canonicalURL} />
-
-  <!-- Favicons -->
-  <link rel="icon" type="image/jpeg" href="/images/sakamichi.jpg">
-  <link rel="apple-touch-icon" href="/images/sakamichi.jpg">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content={canonicalURL}>
-  <meta property="og:title" content={title}>
-  <meta property="og:description" content={description}>
-  <meta property="og:image" content={new URL('/images/sakamichi.jpg', siteUrl).toString()}>
+  <PageMeta title={title} description={description} />
 
   <!-- Fonts (shared with BaseLayout) — kaomoji-compatible, reduced to 3 weights (fonts.font.im = 国内镜像) -->
   <link rel="preconnect" href="https://fonts.font.im">

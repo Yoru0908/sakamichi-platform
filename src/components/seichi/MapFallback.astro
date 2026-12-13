@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<section class="mx-auto max-w-4xl space-y-4 px-4 py-8">
+  <h1 class="text-2xl font-bold">{title}</h1>
+  <p>{description}</p>
+  <p>地図では地点を選んで詳細を確認できます。地図が表示されない場合は、上のガイドから収録地点の例をご覧ください。</p>
+  <a class="underline" href="/seichi/">坂道シリーズの聖地巡礼マップ一覧</a>
+</section>

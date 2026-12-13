@@ -36,5 +36,5 @@ test('history is reachable even when manager has no current events; desktop/mobi
   assert.doesNotMatch(read('src/pages/miguri.astro'), /个握历史完售 ·|排队监控 ·/);
   assert.match(read('src/pages/miguri/history.astro'), /<SoldOutHistory client:load/);
   assert.equal((read('src/utils/navigation.ts').match(/href: '\/miguri\/history'/g) || []).length, 3);
-  assert.equal((read('src/components/meguri/MeguriPrototype.tsx').match(/href="\/miguri\/history"/g) || []).length, 2);
+  assert.equal((read('src/components/meguri/MeguriPrototype.tsx').match(/href="\/miguri\/history\/"/g) || []).length, 3); // loading, empty, populated
 });

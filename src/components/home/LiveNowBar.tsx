@@ -83,7 +83,7 @@ export default function LiveNowBar() {
               </span>
 
               <a
-                href="/radio"
+                href="/radio/"
                 className="ml-auto shrink-0 text-xs font-medium text-[var(--color-brand-nogi)] hover:underline"
               >
                 立即收听 →
@@ -105,13 +105,13 @@ export default function LiveNowBar() {
                 {formatRadioTime(next.startTime)} - {formatRadioTime(next.endTime)}
               </span>
               <a
-                href="/radio"
+                href="/radio/"
                 className="shrink-0 text-xs font-medium text-[var(--color-brand-nogi)] hover:underline hidden sm:inline"
               >
                 查看节目表 →
               </a>
               <a
-                href="/radio"
+                href="/radio/"
                 className="shrink-0 text-xs font-medium text-[var(--color-brand-nogi)] hover:underline sm:hidden"
               >
                 收听 →

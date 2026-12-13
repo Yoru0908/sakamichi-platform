@@ -1,16 +1,20 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import MapFallback from '@/components/seichi/MapFallback.astro';
 import SeichiMap from '@/components/seichi/SeichiMap.tsx';
 
 const mapTitle = '櫻坂46 的野美青・山下瞳月 東京10社めぐりマップ';
+const description = '櫻坂46 三期生 的野美青、山下瞳月による東京10社めぐり聖地巡礼マップ。';
 const geojsonUrl = '/seichi/tokyo10sha.geojson';
 ---
 
 <BaseLayout
-  title={`${mapTitle} - Sakamichi Tools`}
-  description="櫻坂46 三期生 的野美青、山下瞳月による東京10社めぐり聖地巡礼マップ（全210スポット収録）。"
+  title={`${mapTitle}｜46log`}
+  description={description}
   hideFooter
 >
-  <p class="px-4 py-2 text-sm"><a href="/seichi/guide/tokyo10sha" class="underline">ロケ地・出典・巡り方のガイド</a></p>
-  <SeichiMap client:only="react" geojsonUrl={geojsonUrl} memberName="的野美青・山下瞳月 東京10社" />
+  <p class="px-4 py-2 text-sm"><a href="/seichi/guide/tokyo10sha/" class="underline">{mapTitle}の巡り方・出典</a></p>
+  <SeichiMap client:only="react" geojsonUrl={geojsonUrl} memberName="的野美青・山下瞳月 東京10社">
+    <MapFallback slot="fallback" title={mapTitle} description={description} />
+  </SeichiMap>
 </BaseLayout>

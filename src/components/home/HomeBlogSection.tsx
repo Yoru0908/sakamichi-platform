@@ -260,7 +260,7 @@ export default function HomeBlogSection() {
             <Pen size={14} />
             <h2 className="text-xs font-semibold uppercase tracking-wider">最新博客翻译</h2>
           </div>
-          <a href="/blog" data-astro-reload className="flex items-center gap-1 text-xs font-medium text-[var(--color-brand-nogi)] hover:underline">
+          <a href="/blog/" data-astro-reload className="flex items-center gap-1 text-xs font-medium text-[var(--color-brand-nogi)] hover:underline">
             查看全部 <ArrowRight size={12} />
           </a>
         </div>
@@ -277,7 +277,7 @@ export default function HomeBlogSection() {
             return (
               <a
                 key={blog.id}
-                href={`/blog#blog/${blog.id}`}
+                href={`/blog/#blog/${blog.id}`}
                 data-astro-reload
                 className={`group flex flex-col sm:flex-row transition-opacity duration-700 ${isActive ? 'relative' : 'absolute inset-0'}`}
                 style={{ opacity: isActive ? 1 : 0, pointerEvents: isActive ? 'auto' : 'none' }}

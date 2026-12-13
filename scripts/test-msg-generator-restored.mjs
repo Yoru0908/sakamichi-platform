@@ -28,15 +28,15 @@ try {
     await page.goto(`${base}/tools/`);
     await page.locator('astro-island[component-url*="MobileDrawer"]:not([ssr])').waitFor({ state: 'attached' });
     await page.getByRole('heading', { name: 'その他', exact: true }).waitFor();
-    const card = page.locator('main a[href="/tools/msg-generator"]');
+    const card = page.locator('main a[href="/tools/msg-generator/"]');
     await card.waitFor();
     if (width > 1280) {
       await page.locator('astro-island[component-url*="NavPill"]:not([ssr])').waitFor({ state: 'attached' });
-      await page.locator('nav a[href="/tools"]').hover();
+      await page.locator('nav a[href="/tools/"]').hover();
     } else {
       await page.getByRole('button', { name: 'メニューを開く' }).click();
     }
-    await page.locator(`astro-island[component-url*="${width > 1280 ? 'NavPill' : 'MobileDrawer'}"] a[href="/tools/msg-generator"]`).first().waitFor();
+    await page.locator(`astro-island[component-url*="${width > 1280 ? 'NavPill' : 'MobileDrawer'}"] a[href="/tools/msg-generator/"]`).first().waitFor();
     await page.screenshot({ path: `${out}/menu-${width}.png` });
     await page.goto(`${base}/tools/msg-generator/`);
     await page.locator('astro-island[component-url*="MsgGenerator"]:not([ssr])').waitFor({ state: 'attached' });

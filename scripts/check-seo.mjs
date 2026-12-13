@@ -1,0 +1,70 @@
+// Run after astro build. Test the emitted HTML as a crawler without JS would see it.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { load } from 'cheerio';
+
+const origin = 'https://46log.com';
+const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
+assert.ok(read('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
+const xml = load(read('sitemap.xml'), { xml: true });
+const urls = xml('urlset > url > loc').toArray().map(el => xml(el).text());
+const pages = new Set(urls);
+assert.ok(pages.has(origin + '/'));
+assert.equal(pages.size, urls.length, 'repeated sitemap entry');
+
+const titles = new Set();
+const descriptions = new Set();
+const links = new Map();
+for (const url of pages) {
+  const { pathname } = new URL(url);
+  assert.equal(url, origin + pathname);
+  assert.match(pathname, /\/$/);
+  assert.doesNotMatch(pathname, /^\/(?:auth|user|dashboard|messages|instagram|video|gallery|prototypes|events\/(?:history|ranking)|miguri\/replay|repo\/create|photocard\/(?:create|work|user))\//);
+  const $ = load(read(pathname.slice(1) + 'index.html'));
+  $('template').remove(); // Astro serializes an extra copy of fallback slots in inert templates.
+  const one = selector => {
+    assert.equal($(selector).length, 1, url + ' ' + selector);
+    return $(selector);
+  };
+  one('main');
+  assert.ok(one('h1').text().trim(), url);
+  assert.match(one('meta[name=robots]').attr('content'), /^index, follow, noimageindex/);
+  assert.equal(one('link[rel=canonical]').attr('href'), url);
+  assert.equal(one('meta[property="og:url"]').attr('content'), url);
+  const title = one('title').text().trim();
+  const description = one('meta[name=description]').attr('content')?.trim();
+  assert.ok(title && !titles.has(title), url + ' missing or duplicate title');
+  assert.ok(description && !descriptions.has(description), url + ' missing or duplicate description');
+  titles.add(title);
+  descriptions.add(description);
+  const graph = JSON.parse(one('script[type="application/ld+json"]').text())['@graph'];
+  const page = graph.find(item => item['@type'] === 'WebPage');
+  assert.equal(page.url, url);
+  assert.equal(page.name, title);
+  assert.equal(page.description, description);
+  if (pathname.startsWith('/seichi/guide/')) {
+    const spots = $('article li');
+    assert.ok(spots.length > 0, url);
+    assert.equal(spots.find('a[href^="http"]').length, spots.length, url + ' missing source link');
+  }
+  const targets = new Set();
+  for (const el of $('a[href]')) {
+    const link = new URL(el.attribs.href, url);
+    const target = link.origin + link.pathname;
+    assert.ok(!pages.has(target + '/'), url + ' links to redirect ' + target);
+    if (pages.has(target)) targets.add(target);
+  }
+  links.set(url, targets);
+}
+
+const reachable = new Set([origin + '/']);
+for (const url of reachable) for (const target of links.get(url)) reachable.add(target);
+assert.deepEqual([...pages].filter(url => !reachable.has(url)), [], 'unreachable from homepage');
+
+const html = readdirSync(new URL('../dist/', import.meta.url), { recursive: true }).filter(f => f.endsWith('.html'));
+for (const file of html) {
+  if (pages.has(origin + '/' + file.replace(/index\.html$/, ''))) continue;
+  const $ = load(read(file));
+  assert.match($('meta[name=robots]').attr('content') || '', /\bnoindex\b/i, file);
+}
+console.log(`SEO checks passed: ${pages.size} reachable URLs, ${html.length - pages.size} excluded HTML pages`);

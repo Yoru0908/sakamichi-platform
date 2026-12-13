@@ -602,7 +602,7 @@ export default function SakamichiSchedule({ initialDate }: { initialDate: string
 
   return (
     <div className="bg-[var(--bg-secondary)]/45">
-      <main className="mx-auto min-h-[75vh] max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <section className="mx-auto min-h-[75vh] max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <header className="flex flex-col gap-5 pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="flex items-center gap-3">
@@ -729,7 +729,7 @@ export default function SakamichiSchedule({ initialDate }: { initialDate: string
           <span>数据来自三团官方网站与 46log Miguri 日历。页面和订阅均按 JST 更新。</span>
           <span className="shrink-0">非官方粉丝项目</span>
         </div>
-      </main>
+      </section>
 
       <EventDetail event={selectedEvent} onClose={() => setSelectedEvent(null)} onSubscribe={openSubscription} />
       <CalendarSubscriptionModal
