@@ -1,8 +1,47 @@
 import { API_BASE, blogMeta, blogPath, isBlogId } from '../../src/components/blog/blog-config';
 
+import snapshot from '../../src/data/blog-index.json';
+
+type Entry = typeof snapshot[number];
+type Blog = Parameters<typeof blogMeta>[0];
+let cache: { source:string; expires:number; byId: Map<string,Entry> } | undefined;
+
+async function article(id:string, source?:string): Promise<{blog:Blog; from:string} | null> {
+  // Use the public list for metadata even when the article service is unavailable.
+  // A successful refresh replaces the whole list so withdrawn entries disappear.
+  let entry: Entry | undefined;
+  let from = 'snapshot';
+  if (source) {
+    try {
+      if (cache?.source !== source || cache.expires <= Date.now()) {
+        const result = await fetch(source + '/blog-index.json', {
+          signal:AbortSignal.timeout(2500), cf:{cacheEverything:true,cacheTtl:300},
+        });
+        if (!result.ok) throw Error('Index unavailable');
+        const list = await result.json() as Entry[];
+        if (!Array.isArray(list) || !list.length) throw Error('Invalid index');
+        cache = {source, expires:Date.now()+300000, byId:new Map(list.map(b=>[b.id,b]))};
+      }
+      entry = cache.byId.get(id);
+      from = 'homeserver';
+    } catch {
+      entry = snapshot.find(b=>b.id===id);
+    }
+  } else {
+    entry = snapshot.find(b=>b.id===id);
+  }
+  if (entry) return {blog:{id,title:entry.title,member:entry.member,publish_date:entry.date},from};
+  // New posts remain readable in the interval before the next directory sync.
+  const result = await fetch(API_BASE + '/api/blogs/' + id, {signal:AbortSignal.timeout(6000)});
+  if (result.status === 404) return null;
+  if (!result.ok) throw Error('Upstream');
+  const { blog } = await result.json() as {blog:Blog};
+  return blog?.id === id ? {blog,from:'api'} : null;
+}
+
 // Reuse the static blog shell, its reader and its geo gate. Never inject the article
 // body or forward visitor credentials to the upstream metadata request.
-export const onRequest: PagesFunction = async ({ request, params, env }) => {
+export const onRequest: PagesFunction = async ({ request, params, env, data:context }) => {
   const id = String(params.id);
   const url = new URL(request.url);
   if (!['GET','HEAD'].includes(request.method)) return new Response(null, {status:405});
@@ -13,16 +52,15 @@ export const onRequest: PagesFunction = async ({ request, params, env }) => {
     return Response.redirect(url, 308);
   }
   try {
-    const result = await fetch(API_BASE + '/api/blogs/' + id, {signal:AbortSignal.timeout(9000)});
-    if (result.status === 404) return missing();
-    if (!result.ok) throw Error('Upstream');
-    const { blog } = await result.json() as {blog: Parameters<typeof blogMeta>[0]};
-    if (blog?.id !== id) return missing();
+    const item = await article(id, context.publicDirectory as string | undefined);
+    if (!item) return missing();
+    const { blog, from } = item;
     const meta = blogMeta(blog);
     const shell = await env.ASSETS.fetch(new URL('/blog/',url).href);
     if (!shell.ok) throw Error('Missing blog layout');
     const headers = new Headers(shell.headers);
     for (const k of ['etag','last-modified','content-length','content-encoding']) headers.delete(k);
+    headers.set('X-46log-Source',from);
     headers.set('Cache-Control','public, max-age=60, s-maxage=300');
     if (url.hostname.endsWith('.pages.dev')) headers.set('X-Robots-Tag','noindex');
     const data = JSON.stringify({

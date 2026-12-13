@@ -165,7 +165,7 @@ async function publishPages() {
   const paths = [...xml.matchAll(/<loc>https:\/\/46log.com(\/[^<]*)<\/loc>/g)].map(m=>m[1])
     .filter(path => /^\/(?:member(?:\/[a-z-]+)?|seichi(?:\/(?:spot\/)?[a-z0-9-]+)?|miguri\/history\/(?:singles|[a-z]+\/\d+[a-z]+))\/$/.test(path));
   assert.ok(paths.length>100 && paths.length<15000);
-  const files = new Set(['sitemap.xml']);
+  const files = new Set(['sitemap.xml','blog-index.json']);
   // Read the validated build, not the in-process map catalogue from before the sync.
   const pages = new Map();
   const directories = new Map();
@@ -205,11 +205,14 @@ async function publishPages() {
     await writeFile(target,JSON.stringify(page));
   }
   for (const file of git('ls-files').split('\n').filter(Boolean)) {
-    assert.match(file,/^(?:(?:member|seichi|miguri)[a-z0-9\/-]*\.json|sitemap\.xml)$/);
+    assert.match(file,/^(?:blog-index\.json|(?:member|seichi|miguri)[a-z0-9\/-]*\.json|sitemap\.xml)$/);
     if (!files.has(file)) await unlink(join(published,file)).catch(err=>{if(err.code!=='ENOENT') throw err;});
   }
+  // check:seo verifies the exact field allowlist and every blog URL before publish.
+  const index = JSON.parse(await readFile(dataFile('blog-index'),'utf8'));
+  await writeFile(join(published,'blog-index.json'),JSON.stringify(index.map(({id,title,member,date})=>({id,title,member,date}))));
   await writeFile(join(published,'sitemap.xml'),xml);
-  git('add','-A','--','member','member.json','seichi','seichi.json','miguri','sitemap.xml');
+  git('add','-A','--','member','member.json','seichi','seichi.json','miguri','blog-index.json','sitemap.xml');
   if (git('diff','--cached','--name-only')) git('commit','-qm','data: refresh public 46log pages');
   git('push','--quiet','origin','HEAD:refs/heads/'+remoteBranch);
   return git('rev-parse','HEAD');

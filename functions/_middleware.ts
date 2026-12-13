@@ -12,13 +12,17 @@ const templates: [RegExp,string][] = [
 
 type Place = { name:string; path:string; key:string; title:string; description:string };
 type Snapshot = { path:string; title:string; description:string; main?:string; places?:Place[] };
-export const onRequest: PagesFunction = async ({request, env, next}) => {
+export const onRequest: PagesFunction = async ({request, env, data, next}) => {
   const url = new URL(request.url);
   const path = url.pathname;
   const live = production.has(url.hostname);
   const indexable = url.hostname === '46log.com';
   if ((!live && url.hostname !== preview) || !['GET','HEAD'].includes(request.method)) return next();
   const source = origin + (live ? 'data/46log-public-pages' : 'preview/46log-public-pages');
+  if (path.startsWith('/blog/')) {
+    data.publicDirectory = source;
+    return next();
+  }
   const sourceHeader = live ? 'X-46log-Source' : 'X-46log-Preview';
   const xml = path === '/sitemap.xml';
   const spotMap = path.match(/^\/seichi\/spot\/([a-z0-9-]+)-[a-f0-9]{16}\/$/)?.[1];
