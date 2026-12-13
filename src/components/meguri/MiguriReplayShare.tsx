@@ -3,26 +3,18 @@ import { ChevronLeft, ChevronRight, Copy, Download, Link2, Share2, X } from "luc
 import type { ReplayTranslate } from "./replay-copy";
 import { shareOrDownloadImage } from "./replay-delivery";
 import { brand } from "./replay-source";
+import MiguriSocialActions, { copyImage } from "./MiguriSocialActions";
 import { ReplayDialog } from "./ReplayDialog";
 import { loadPhoto, photosOf, renderReplayShare, sceneOf, type LinkForSnapshot, type ReplayRamp, type ShareSpec } from "./miguri-replay-share";
 import type { MiguriReplay } from "./miguri-replay";
 import type { DeckPage } from "./MiguriReplayPages";
 
 // Only the selected image is rendered. Browsing the album never seeks the story behind it.
-type Props = { linkFor?: LinkForSnapshot; hide: boolean; setHide: (v: boolean) => void; tall: boolean; setTall: (v: boolean) => void; deck: DeckPage[]; cards: MiguriReplay["onlineCards"]; initial: string; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
+type Props = { whole?: boolean; linkFor?: LinkForSnapshot; hide: boolean; setHide: (v: boolean) => void; tall: boolean; setTall: (v: boolean) => void; deck: DeckPage[]; cards: MiguriReplay["onlineCards"]; initial: string; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
 
 
-/** X web intent can't carry an image: put it on the clipboard so it can be pasted into the composer. */
-async function copyImage(blob: Blob) {
-  try {
-    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export default function MiguriReplayShare({ linkFor, hide, setHide, tall, setTall, deck, cards, initial, ramp, lang, locale, year, t, photo, onClose }: Props) {
+export default function MiguriReplayShare({ whole, linkFor, hide, setHide, tall, setTall, deck, cards, initial, ramp, lang, locale, year, t, photo, onClose }: Props) {
+  const [full, setFull] = useState(!!whole);
   const options = useMemo(() => [
     ...deck.map(({ key, share, scene }, i) => ({
       key, share, tone: scene, scene: sceneOf(scene, ramp), label: String(i + 1).padStart(2, "0") + "  ·  " + t(`chapter_${key}`),
@@ -46,14 +38,14 @@ export default function MiguriReplayShare({ linkFor, hide, setHide, tall, setTal
   const page = options[index], scene = page.scene;
   const move = (by: number) => setIndex(i => (i + by + options.length) % options.length);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [rendered, setImage] = useState<{ blob: Blob; url: string; id: string; link?: string } | null>(null);
-  const id = [page.key, hide, tall, lang, year].join("-");
+  const [rendered, setImage] = useState<{ blob: Blob; url: string; id: string; link?: string; qr: boolean } | null>(null);
+  const id = [page.key, hide, tall, lang, year, full].join("-");
   const image = rendered?.id === id ? rendered : null;
   const [failed, setFailed] = useState(false);
   const [status, setStatus] = useState("");
   const [manual, setManual] = useState(false);
   const spec = page.share(hide);
-  const filename = `${brand.tag}-replay-${year}-${lang}-${page.key}${tall ? "-story" : ""}.png`;
+  const filename = `${brand.tag}-replay-${year}-${lang}-${full ? "full-" : ""}${page.key}${tall ? "-story" : ""}.png`;
   const text = [t("post", { year }), [spec.eyebrow, spec.title?.replace(/\n/g, "")].filter(Boolean).join(" "), `${t("hashtag", { year })} #${brand.tag}`].join("\n");
 
   useEffect(() => {
@@ -65,8 +57,9 @@ export default function MiguriReplayShare({ linkFor, hide, setHide, tall, setTal
     const current = page.share(hide);
     (async () => {
       const names = photosOf(current);
+      const chapters = full ? deck.map(p => ({ key: p.key, scene: p.scene, spec: p.share(hide) })) : undefined;
       const [linked, loaded] = await Promise.all([
-        linkFor?.({ spec: current, tall, scene: page.tone, ramp, lang: lang === "zh" ? "zh" : "ja", year }).catch(() => null),
+        linkFor?.({ spec: current, tall, scene: page.tone, ramp, lang: lang === "zh" ? "zh" : "ja", year }, chapters).catch(() => null),
         Promise.all(names.map(async (name) => [name, photo(name) ? await loadPhoto(photo(name)) : null] as const)),
       ]);
       if (!alive) return;
@@ -83,26 +76,26 @@ export default function MiguriReplayShare({ linkFor, hide, setHide, tall, setTal
         bitmap.close();
       }
       url = URL.createObjectURL(blob);
-      setImage({ blob, url, id, link: linked?.url });
+      setImage({ blob, url, id, link: linked?.url, qr: !!linked?.qr });
     })().catch(() => alive && setFailed(true));
     return () => {
       alive = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [linkFor, id, page, hide, tall, scene, ramp, lang, locale, year, t, photo]);
+  }, [linkFor, id, full, deck, page, hide, tall, scene, ramp, lang, locale, year, t, photo]);
 
   const copyLink = async (saved = false) => {
     if (!image?.link) return;
     try {
       await navigator.clipboard.writeText(image.link);
       setManual(false);
-      setStatus(t(saved ? "shLinkSaved" : "shLinkCopied"));
+      setStatus(t(saved ? "shLinkSaved" : full ? "shFullCopied" : "shLinkCopied"));
     } catch {
       setManual(true);
       setStatus(t("shManual"));
     }
   };
-  const caption = image?.link ? text : text + "\n" + "https://" + brand.url;
+  const caption = full ? [t("post", { year }), t("hashtag", { year }) + " #" + brand.tag].join("\n") : text;
   const share = async () => {
     if (!image) return;
     const options = { filename, title: t("post", { year }), text: caption, url: image.link };
@@ -120,22 +113,29 @@ export default function MiguriReplayShare({ linkFor, hide, setHide, tall, setTal
     a.click();
     setStatus(t("shSaved"));
   };
-  const post = async () => {
-    if (!image) return;
-    const copied = copyImage(image.blob);
-    const url = image.link ? "&url=" + encodeURIComponent(image.link) : "";
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}${url}`, "_blank", "noopener,noreferrer");
-    setStatus((await copied) ? t("shPaste") : t("shCopyFailed"));
+  const copyCaption = async () => {
+    if (!image?.link) return;
+    try {
+      await navigator.clipboard.writeText(caption + "\n" + image.link);
+      setStatus(t("shTextCopied"));
+    } catch {
+      setManual(true);
+      setStatus(t("shManual"));
+    }
   };
   const chip = (on: boolean) => `mr-btn${on ? " mr-main" : ""}`;
 
   return (
-    <ReplayDialog className="mr-sheet" onClose={onClose} label={t("shTitle")}>
+    <ReplayDialog className="mr-sheet" onClose={onClose} label={t(full ? "shFullTitle" : "shTitle")}>
       <div className="mr-album">
         <div className="mr-sheet-title">
-          <h2>{index < deck.length ? t("shTitle") : t("collection")} <small>{index + 1} / {options.length}</small></h2>
+          <h2>{full ? t("shFullTitle") : index < deck.length ? t("shTitle") : t("collection")} {!full && <small>{index + 1} / {options.length}</small>}</h2>
           <button type="button" className="mr-btn" onClick={onClose} aria-label={t("close")}><X size={16} /></button>
         </div>
+        {linkFor && <div className="mr-scope" role="group" aria-label={t("shareLink")}>
+          <button type="button" aria-pressed={full} onClick={() => setFull(true)}>{t("shFull", { n: deck.length })}</button>
+          <button type="button" aria-pressed={!full} onClick={() => setFull(false)}>{t("shPage")}</button>
+        </div>}
         <div className="mr-picker">
           <button type="button" className="mr-btn" aria-label={t("prev")} onClick={() => move(-1)}><ChevronLeft size={20} /></button>
           <select aria-label={t("gallery")} value={page.key} onChange={e => setIndex(e.target.selectedIndex)}>
@@ -153,10 +153,7 @@ export default function MiguriReplayShare({ linkFor, hide, setHide, tall, setTal
           </label>
         </div>
         {linkFor && <div className="mr-share-caption">
-          <p>{text}</p>
-          {image?.link && <a href={image.link} target="_blank" rel="noopener noreferrer" aria-label={t("shOpenLink")}>
-            {brand.url}/replay/… ↗
-          </a>}
+          <p>{caption}</p>
         </div>}
         <div className="mr-preview">
           {brand.canvasPreview && <canvas ref={canvas} role="img" aria-label={text.split("\n").slice(0, 2).join(" ")} hidden={!image} />}
@@ -165,19 +162,29 @@ export default function MiguriReplayShare({ linkFor, hide, setHide, tall, setTal
             : <p role="status" style={{ fontSize: 14, opacity: 0.7 }}>{t("shMaking")}</p>}
         </div>
         <div className="mr-share-actions">
-          {linkFor && <p className="mr-link-note">{image && !image.link ? t("shLinkError") : t("shLinkNote")}</p>}
+          {linkFor && <>
+            <div className="mr-link-row">
+              <Link2 size={15} />
+              <input type="text" readOnly aria-label={t("shareLink")} value={image?.link ?? ""} placeholder={image ? t("shLinkError") : t("loading")} onFocus={e => e.target.select()} />
+              {image?.link && <a href={image.link} target="_blank" rel="noopener noreferrer" aria-label={t(full ? "shOpenStory" : "shOpenLink")}>{t("shPreview")} ↗</a>}
+            </div>
+            <p className="mr-link-note">{image && !image.link ? t("shLinkError") : t(full ? "shFullNote" : "shLinkNote")}
+              {image?.link && !image.qr && " " + t("shNoQR")}</p>
+          </>}
           <div className="mr-share-main">
             <button type="button" className="mr-btn mr-main" onClick={share} disabled={!image}><Share2 size={16} />{t(image?.link ? "shWithLink" : "shShare")}</button>
             {linkFor && <button type="button" className="mr-btn mr-copy-link" onClick={() => copyLink()} disabled={!image?.link}><Link2 size={17} />{t("shLink")}</button>}
           </div>
+          <MiguriSocialActions key={id} image={image} link={image?.link} text={caption} language={lang === "zh" ? "zh" : "ja"}
+            filename={filename} onStatus={setStatus} />
           <div className="mr-share-more">
             <button type="button" className="mr-btn" onClick={save} disabled={!image}><Download size={15} />{t("shSave")}</button>
             {typeof ClipboardItem !== "undefined" && typeof navigator.clipboard?.write === "function" && <button type="button" className="mr-btn" disabled={!image}
               onClick={async () => image && setStatus(await copyImage(image.blob) ? t("copied") : t("shCopyFailed"))}><Copy size={15} />{t("copy")}</button>}
-            <button type="button" className="mr-btn" onClick={post} disabled={!image}>{t("shX")}</button>
+            <button type="button" className="mr-btn" onClick={copyCaption} disabled={!image?.link}>{t("shCaption")}</button>
           </div>
           <p className="mr-link-note" role="status">{status || (hide ? t("shHideNote") : t("shNote"))}</p>
-          {manual && image?.link && <textarea aria-label={t("shLink")} readOnly value={image.link} onFocus={e => e.target.select()} />}
+          {manual && image?.link && <textarea aria-label={t("shLink")} readOnly value={caption + "\n" + image.link} onFocus={e => e.target.select()} />}
         </div>
       </div>
     </ReplayDialog>

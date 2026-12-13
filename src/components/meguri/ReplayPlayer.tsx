@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { Film, List, ChevronLeft, ChevronRight, Pause, Play, Image as ImageIcon, X } from "lucide-react";
+import { Film, Link2, List, ChevronLeft, ChevronRight, Pause, Play, Image as ImageIcon, X } from "lucide-react";
 import { replayTranslator } from "./replay-copy";
 import { brand, type LiveRecord, type ReplayEntry } from "./replay-source";
 import { buildMiguriReplay } from "./miguri-replay";
 import { ReplayDialog } from "./ReplayDialog";
-import { type LinkForSnapshot, REPLAY_GROUPS, replayFont, sceneOf } from "./miguri-replay-share";
-import { buildDeck } from "./MiguriReplayPages";
+import { type LinkForSnapshot, type ReplayRamp, REPLAY_GROUPS, replayFont, sceneOf } from "./miguri-replay-share";
+import { buildDeck, type DeckPage } from "./MiguriReplayPages";
 import MiguriReplayShare from "./MiguriReplayShare";
 import MiguriReplayVideo, { canExportReplayVideo } from "./MiguriReplayVideo";
 import "./miguri-replay.css";
@@ -13,21 +13,24 @@ import "./miguri-replay.css";
 // ミーグリ Replay (2026-12-06): full-screen stories over the dashboard. Tap right = next, left 30% = back,
 // hold = pause, arrows / Esc on a keyboard. Every chapter and online member card can be saved.
 type Props = {
+  guest?: { pages: DeckPage[]; ramp: ReplayRamp };
+  startLink?: boolean;
   linkFor?: LinkForSnapshot; entries: ReplayEntry[]; year: number; onClose: () => void; language: "zh" | "en" | "ja";
   photo: (name: string) => string; loadLives: () => Promise<LiveRecord[] | null>;
 };
 type Shown = { index: number; origin: { x: string; y: string } | null; n: number };
 
-export default function ReplayPlayer({ linkFor, entries, year, onClose, language, photo, loadLives }: Props) {
+export default function ReplayPlayer({ guest, startLink, linkFor, entries, year, onClose, language, photo, loadLives }: Props) {
   const [lang, setLang] = useState<"zh" | "ja">(language === "zh" ? "zh" : "ja");
   const t = useMemo(() => replayTranslator(lang), [lang]);
   const [videoOk, setVideoOk] = useState(false);
   const [exporting, setExporting] = useState(false);
   useEffect(() => {
+    if (guest) return;
     let alive = true;
     canExportReplayVideo().then((ok) => { if (alive) setVideoOk(ok); });
     return () => { alive = false; };
-  }, []);
+  }, [guest]);
   const [indexOpen, setIndexOpen] = useState(false);
   const [hide, setHide] = useState(false);
   const [tall, setTall] = useState(false);
@@ -36,6 +39,7 @@ export default function ReplayPlayer({ linkFor, entries, year, onClose, language
   const [shown, setShown] = useState<Shown>({ index: 0, origin: null, n: 0 });
   const [leaving, setLeaving] = useState<Shown | null>(null);
   const [paused, setPaused] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [linkOpen, setLinkOpen] = useState(!!startLink);
   const [sharing, setSharing] = useState<string | null>(null);
   const openCard = useCallback((index: number) => setSharing("online-" + (index + 1)), []);
   const held = useRef(false);
@@ -44,15 +48,16 @@ export default function ReplayPlayer({ linkFor, entries, year, onClose, language
   const stage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (guest) return;
     let alive = true;
     const timer = window.setTimeout(() => { alive = false; setLives({ records: null }); }, 8000);
     loadLives().catch(() => null).then((records) => {
       if (alive) { window.clearTimeout(timer); setLives({ records }); }
     });
     return () => { alive = false; window.clearTimeout(timer); };
-  }, [loadLives]);
+  }, [guest, loadLives]);
   const r = useMemo(() => (lives ? buildMiguriReplay({ entries, year, lives: lives.records }) : null), [entries, year, lives]);
-  const ramp = REPLAY_GROUPS[r?.group ?? "sakurazaka"];
+  const ramp = guest?.ramp ?? REPLAY_GROUPS[r?.group ?? "sakurazaka"];
   const current = useRef(0);
   const show = useCallback((index: number, origin: Shown["origin"] = null) => {
     elapsed.current = 0;
@@ -62,8 +67,8 @@ export default function ReplayPlayer({ linkFor, entries, year, onClose, language
     setShown({ index, origin, n: shown.n + 1 });
   }, [shown]);
   const deck = useMemo(
-    () => (r ? buildDeck({ r, t, locale, ramp, photo, onCard: openCard, onShare: () => setSharing("outro"), onAgain: () => show(0) }) : []),
-    [r, t, locale, ramp, photo, show, openCard],
+    () => guest?.pages ?? (r ? buildDeck({ r, t, locale, ramp, photo, onCard: openCard, onShare: () => setSharing("outro"), onAgain: () => show(0) }) : []),
+    [guest, r, t, locale, ramp, photo, show, openCard],
   );
   const count = deck.length;
   const go = useCallback((step: number, origin: Shown["origin"] = null) => {
@@ -78,7 +83,7 @@ export default function ReplayPlayer({ linkFor, entries, year, onClose, language
     return () => clearTimeout(timer);
   }, [leaving]);
 
-  const modalOpen = exporting || indexOpen || sharing !== null;
+  const modalOpen = linkOpen || exporting || indexOpen || sharing !== null;
   // Only touch the active progress indicator. Paused/finished decks don't poll every frame.
   useEffect(() => {
     if (!count) return;
@@ -110,7 +115,7 @@ export default function ReplayPlayer({ linkFor, entries, year, onClose, language
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [go, modalOpen]);
-  useEffect(() => { stage.current?.focus({ preventScroll: true }); }, [r]);
+  useEffect(() => { stage.current?.focus({ preventScroll: true }); }, [r, guest]);
 
   const press = useRef<{ id: number; x: number; y: number; start: number } | null>(null);
   const onDown = (event: ReactPointerEvent) => {
@@ -157,13 +162,14 @@ export default function ReplayPlayer({ linkFor, entries, year, onClose, language
       <div className="mr-player" lang={locale}>
         <div ref={stage} className="mr-stage" style={vars} tabIndex={0} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={onUp} onLostPointerCapture={onUp} onContextMenu={(e) => e.preventDefault()}
           aria-roledescription="slides" aria-label={`${shown.index + 1} / ${count || 1}`}>
-          {r ? <>{leaving ? renderPage(leaving, false) : null}{renderPage(shown, true)}</> : <p className="mr-note" style={{ position: "absolute", inset: "45% 0 auto", textAlign: "center", color: "#fff" }}>{t("loading")}</p>}
+          {page ? <>{leaving ? renderPage(leaving, false) : null}{renderPage(shown, true)}</> : <p className="mr-note" style={{ position: "absolute", inset: "45% 0 auto", textAlign: "center", color: "#fff" }}>{t("loading")}</p>}
           <div className="mr-chrome">
             <div ref={bars} className="mr-bars">{deck.map((p, i) => <i key={p.key}><b style={{ transform: i < shown.index ? "scaleX(1)" : i === shown.index ? undefined : "scaleX(0)" }} /></i>)}</div>
             <div className="mr-brand">
-              <span>{brand.name} Replay</span>
+              <span>{brand.name} Replay{guest && " · " + year}</span>
               <span className="mr-top-actions">
-                {brand.languageSwitch && <button type="button" className="mr-chip-btn" onClick={() => { elapsed.current = 0; setLang(lang === "zh" ? "ja" : "zh"); }}>{lang === "zh" ? "日本語" : "中文"}</button>}
+                {linkFor && <button type="button" className="mr-chip-btn mr-share-link" disabled={!count} onClick={() => setLinkOpen(true)}><Link2 size={16} />{t("shareLink")}</button>}
+                {!guest && brand.languageSwitch && <button type="button" className="mr-chip-btn" onClick={() => { elapsed.current = 0; setLang(lang === "zh" ? "ja" : "zh"); }}>{lang === "zh" ? "日本語" : "中文"}</button>}
                 <button type="button" className="mr-chip-btn" onClick={onClose} aria-label={t("close")}><X size={18} /></button>
               </span>
             </div>
@@ -174,8 +180,9 @@ export default function ReplayPlayer({ linkFor, entries, year, onClose, language
         <button type="button" className="mr-btn mr-index-btn" disabled={!count} aria-label={t("chapters")} onClick={() => setIndexOpen(true)}><List size={18} />{shown.index + 1}/{count || 1}</button>
         <button type="button" className="mr-btn" onClick={() => go(-1)} disabled={shown.index === 0} aria-label={t("prev")}><ChevronLeft size={20} /></button>
         <button type="button" className="mr-btn" aria-label={paused ? t("play") : t("pause")} onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? <Play size={18} /> : <Pause size={18} />}</button>
-        <button type="button" className="mr-btn" onClick={() => go(1)} disabled={shown.index >= count - 1} aria-label={t("next")}><ChevronRight size={20} /></button>
-        {page && <button type="button" className="mr-btn mr-main" onClick={() => setSharing(page.key)}><ImageIcon size={17} /><span>{t("outroShare")}</span></button>}
+        <button type="button" className="mr-btn" onClick={() => guest && shown.index === count - 1 ? show(0) : go(1)} disabled={!guest && shown.index >= count - 1} aria-label={guest && shown.index === count - 1 ? t("outroAgain") : t("next")}><ChevronRight size={20} /></button>
+        {guest && <a className="mr-btn mr-main" href="/miguri/">{t("shCreate")} ↗</a>}
+        {page && !guest && <button type="button" className="mr-btn mr-main" onClick={() => setSharing(page.key)}><ImageIcon size={17} /><span>{t("outroShare")}</span></button>}
         {videoOk && r && <button type="button" className="mr-btn mr-video" aria-label={t("video")} onClick={() => setExporting(true)}><Film size={17} /><span>{t("video")}</span></button>}
       </div>
       {exporting && r && <MiguriReplayVideo current={shown.index} hide={hide} setHide={setHide} deck={deck} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setExporting(false)} />}
@@ -192,8 +199,8 @@ export default function ReplayPlayer({ linkFor, entries, year, onClose, language
           ))}</div>
         </div>
       </ReplayDialog>}
-      {sharing !== null && r ? (
-        <MiguriReplayShare linkFor={linkFor} hide={hide} setHide={setHide} tall={tall} setTall={setTall} deck={deck} cards={r.onlineCards} initial={sharing} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setSharing(null)} />
+      {(linkOpen || sharing !== null) && r && page ? (
+        <MiguriReplayShare linkFor={linkFor} hide={hide} setHide={setHide} tall={tall} setTall={setTall} deck={deck} cards={r.onlineCards} whole={linkOpen} initial={sharing ?? page.key} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => { if (startLink) onClose(); else { setLinkOpen(false); setSharing(null); } }} />
       ) : null}
     </ReplayDialog>
   );

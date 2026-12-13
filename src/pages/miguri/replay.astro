@@ -21,6 +21,7 @@ const description = '会った日、話した時間、あなたの一年を一�
     <link rel="icon" href="/favicon.svg" />
   </head>
   <body>
+    <div id="viewer"></div>
     <main>
       <section id="intro">
         <div class="art" aria-hidden="true">
@@ -51,8 +52,11 @@ const description = '会った日、話した時間、あなたの一年を一�
       const create = document.querySelector<HTMLAnchorElement>("#create")!;
       const zh = navigator.language.startsWith("zh");
       let request = 0;
+      let dispose: (() => void) | undefined;
       async function showCard() {
         const id = ++request, hash = location.hash;
+        dispose?.();
+        dispose = undefined;
         if (picture.src) URL.revokeObjectURL(picture.src);
         save.removeAttribute("href");
         picture.removeAttribute("src");
@@ -67,6 +71,14 @@ const description = '会った日、話した時間、あなたの一年を一�
           return;
         }
         try {
+          if (/^#[uz]2\./.test(hash)) {
+            const { prepareGuest } = await import("@/components/meguri/ReplayGuest");
+            const mount = await prepareGuest(hash);
+            if (id !== request) return;
+            status.hidden = true;
+            dispose = mount(document.querySelector<HTMLElement>("#viewer")!);
+            return;
+          }
           const { spec, lang, year, ramp, scene, tall } = await decodeSnapshot(hash);
           if (id !== request) return;
           const locale = lang === "zh" ? "zh-CN" : "ja-JP";
@@ -93,8 +105,8 @@ const description = '会った日、話した時間、あなたの一年を一�
           status.hidden = true;
         } catch {
           if (id === request) status.textContent = zh
-            ? "这张图打不开。请检查链接是否完整，或用新版浏览器打开。"
-            : "この画像を表示できません。リンク全体を最新のブラウザで開いてください。";
+            ? "无法打开这个 Replay。请检查链接是否完整，或用新版浏览器打开。"
+            : "この Replay を表示できません。リンク全体を最新のブラウザで開いてください。";
         }
       }
       window.addEventListener("hashchange", showCard);

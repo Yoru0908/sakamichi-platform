@@ -86,11 +86,13 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onCard, onAgain 
   const memberTile = { label: t("members"), value: new Set([...r.online, ...r.real, ...r.talk].map(row => row.name)).size, unit: t("peopleU") };
   const daysTile = { label: t("lMiguri"), value: r.days, unit: t("dayU") };
   const memberCount = memberTile.value > 0 ? [memberTile] : [];
+  const signing = { label: t("lSign"), value: r.signEvents, unit: t("timesU") };
+  const signingOrMembers = brand.sign && r.signEvents ? [signing] : memberCount;
   const tiles = (hide: boolean) => [
     daysTile,
     ...(hide ? [] : [{ label: t("lWon"), value: r.won, unit: t("tixU") }]),
     ...(r.lives === null ? [] : [{ label: t("lLive"), value: r.lives, unit: t("liveU") }]),
-    ...(brand.sign && r.signEvents ? [{ label: t("lSign"), value: r.signEvents, unit: t("timesU") }] : memberCount),
+    ...signingOrMembers,
   ];
   const rate = Math.round((r.rate ?? 0) * 100);
   const talk = r.talkSeconds[0];
@@ -118,7 +120,7 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onCard, onAgain 
   const outroTiles = (hide: boolean) => [
     ...(hide || !r.totalSeconds ? [daysTile] : [{ label: t("lTalk"), value: r.totalSeconds < 60 ? r.totalSeconds : r.totalMinutes, unit: r.totalSeconds < 60 ? t("secU") : t("minU") }]),
     ...(hide ? [] : [{ label: t("lWon"), value: r.won, unit: t("tixU") }]),
-    ...(brand.sign && r.signed.length ? [{ label: t("lSigned"), value: r.signed.length, unit: t("peopleU") }] : memberCount),
+    ...signingOrMembers,
     ...(r.lives === null ? [] : [{ label: t("lLive"), value: r.lives, unit: t("liveU") }]),
   ];
   const hm = (m: number) => (m >= 60 ? t("hours", { h: Math.floor(m / 60), m: m % 60 }) : t("minutes", { m }));
@@ -206,10 +208,10 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onCard, onAgain 
     },
     sign: {
       scene: "mid",
-      body: () => <><Head eyebrow={t("signEyebrow")} /><div className="mr-hero"><Big value={r.signed.length} unit={t("peopleU")} />
+      body: () => <><Head eyebrow={t("signEyebrow")} /><div className="mr-hero"><Big value={signing.value} unit={signing.unit} />
         <div className="mr-sigs">{r.signed.slice(0, 10).map((name, i) => <span key={name} className="mr-sig" style={css({ "--r": `${[-4, 3, -2, 4, -3, 2, -1][i % 7]}deg`, "--d": `${550 + i * 120}ms` })}><Av name={name} /><span>{name}</span></span>)}</div>
-      </div><div className="mr-foot"><Note>{extra(r.signed) || t("signNote", { n: r.signEvents })}</Note></div></>,
-      share: () => ({ eyebrow: t("signEyebrow"), big: { value: r.signed.length, unit: t("peopleU") }, chips: r.signed.slice(0, 10), hand: true, note: extra(r.signed) || t("signNote", { n: r.signEvents }) }),
+      </div>{extra(r.signed) && <div className="mr-foot"><Note>{extra(r.signed)}</Note></div>}</>,
+      share: () => ({ eyebrow: t("signEyebrow"), big: { value: signing.value, unit: signing.unit }, chips: r.signed.slice(0, 10), hand: true, note: extra(r.signed) }),
     },
     first: {
       scene: "light",

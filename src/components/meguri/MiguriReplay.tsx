@@ -6,8 +6,8 @@ import { loadMemberImages, memberPhoto } from "./replay-photos";
 import { linkForSnapshot } from "./replay-link";
 import ReplayPlayer from "./ReplayPlayer";
 import { loadLiveRecords } from "./miguri-lives";
-type Props = { entries: MiguriEntry[]; year: number; onClose: () => void };
-export default function MiguriReplay({ entries, year, onClose }: Props) {
+type Props = { startLink?: boolean; entries: MiguriEntry[]; year: number; onClose: () => void };
+export default function MiguriReplay({ startLink, entries, year, onClose }: Props) {
   const language = useLanguage();
   const [images, setImages] = useState<MemberImagesMap>({});
   useEffect(() => {
@@ -16,5 +16,5 @@ export default function MiguriReplay({ entries, year, onClose }: Props) {
     return () => { alive = false; };
   }, []);
   const photo = useCallback((name: string) => memberPhoto(images, name), [images]);
-  return <ReplayPlayer linkFor={linkForSnapshot} entries={entries} year={year} onClose={onClose} language={language} photo={photo} loadLives={loadLiveRecords} />;
+  return <ReplayPlayer startLink={startLink} linkFor={linkForSnapshot} entries={entries} year={year} onClose={onClose} language={language} photo={photo} loadLives={loadLiveRecords} />;
 }

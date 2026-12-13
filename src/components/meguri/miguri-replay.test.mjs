@@ -146,3 +146,11 @@ test('member cards count distinct online dates, respect held dates and slots and
   assert.deepEqual(replay.onlineCards.map(({ name, value }) => ({ name, value })), replay.online.slice(0, 5));
   assert.deepEqual(buildMiguriReplay({entries: [entries[3]], year: 2026, today: TODAY, lives: null}).onlineCards, []);
 });
+
+test('signing count uses event and date, independently of members and duplicates', () => {
+  const session = entries => buildMiguriReplay({ entries, year: 2026, lives: null, today: TODAY });
+  const same = [sign('1', 'A', TODAY), sign('2', 'B', TODAY), sign('3', 'A', TODAY)];
+  assert.equal(session(same).signEvents, 1);
+  assert.equal(session(same).signed.length, 2);
+  assert.equal(session([...same, sign('4', 'A', '2026-02-02'), sign('5', 'A', TODAY, { eventSlug: 'other' })]).signEvents, 3);
+});

@@ -1,0 +1,19 @@
+.mg-social { display: flex; justify-content: space-evenly; border-bottom: 1px solid var(--border-primary,#ddd); }
+.mg-social button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.mg-social button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
+.mg-social button:disabled { opacity: .45; cursor: default; }
+.mg-social span { font-size: 12px; opacity: .62; }
+.mg-social + textarea { width: 100%; font-size: 16px; }

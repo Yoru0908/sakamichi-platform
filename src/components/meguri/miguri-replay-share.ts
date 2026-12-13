@@ -1,6 +1,7 @@
-// ミーグリ Replay share images: one canvas template for every page (1080×1350 for X, 1080×1920 for stories).
+// ミーグリ Replay share images: one canvas template for every page (1080×1350 for posts, 1080×1920 for stories).
 // A page hands over a spec; blocks are stacked and centred. Official photos come in already loaded (same-origin proxy),
 // so the canvas is never tainted; a photo that failed is drawn as the member's initial.
+import type { ReplayPage } from './miguri-replay.ts';
 import { brand, type MiguriGroupId } from './replay-source.ts';
 
 /** Each group: a soft ramp (low saturation, user request 2026-12-06) plus an ink for text. Only `deep` carries white text. */
@@ -58,8 +59,8 @@ export type ShareSpec = {
 };
 export type LinkForSnapshot = (page: {
   spec: ShareSpec; tall: boolean; scene: SceneName; ramp: ReplayRamp; lang: "zh" | "ja"; year: number;
-}) => Promise<{ url: string; qr: boolean[][] }>;
-export type ShareContext = { qr?: boolean[][]; scene: Scene; ramp: ReplayRamp; lang: string; year: number; hashtag: string; photos: Map<string, HTMLImageElement | null>; locale: string };
+}, chapters?: { key: ReplayPage; scene: SceneName; spec: ShareSpec }[]) => Promise<{ url: string; qr?: boolean[][] }>;
+export type ShareContext = { playback?: boolean; qr?: boolean[][]; scene: Scene; ramp: ReplayRamp; lang: string; year: number; hashtag: string; photos: Map<string, HTMLImageElement | null>; locale: string };
 
 /** Loads each photo once through the given URL mapper; gives up after `ms` so one slow photo can't hold the image. */
 export function loadPhoto(url: string, ms = 5000): Promise<HTMLImageElement | null> {
@@ -166,14 +167,16 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   x.fillRect(0, 0, W, H);
   // Reserve quiet space for the link on stills only. The video keeps its existing footer.
   const qr = c.qr;
-  const cell = qr ? Math.max(1, Math.floor(240 / qr.length)) : 0;
+  const cell = qr ? Math.max(2, Math.floor(240 / qr.length)) : 0;
   const size = qr ? qr.length * cell : 0;
   const bottom = H - (qr ? Math.max(230, size + 76) : 170);
   const drift = (1 - ease(k)) * 60;
   x.fillStyle = s.a; x.beginPath(); x.arc(W * 0.95 + drift, H * 0.1, W * 0.42, 0, 7); x.fill();
   x.fillStyle = s.b; x.beginPath(); x.arc(W * 0.02 - drift, H * 0.96, W * 0.38, 0, 7); x.fill();
-  T(brand.name + ' Replay', PAD, 112, { w: 800, px: 32, f: NUM });
-  T(String(c.year), W - PAD, 112, { w: 800, px: 32, f: NUM, a: 'right' });
+  if (!c.playback) {
+    T(brand.name + ' Replay', PAD, 112, { w: 800, px: 32, f: NUM });
+    T(String(c.year), W - PAD, 112, { w: 800, px: 32, f: NUM, a: 'right' });
+  }
 
   // A single-member print has its own composition. The private variant receives no dates or counts.
   if (spec.card && spec.avatar) {
@@ -200,7 +203,7 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
       x.restore();
       T('ONLINE', PAD, y + 54, { px: 46, f: NUM, w: 900 });
       T('No.', PAD, y + 180, { px: 58, f: NUM, w: 800, c: ramp.deep });
-      T(String(rank).padStart(2, '0'), PAD - 10, y + (qr ? Math.min(395, ph - 208) : 395), { px: qr ? Math.min(270, ph - 400) : 270, w: 900, max: left - PAD - 16, f: NUM });
+      T(String(rank).padStart(2, '0'), PAD - 10, y + (qr ? Math.min(395, ph - 208) : 395), { px: qr ? Math.max(100, Math.min(270, ph - 400)) : 270, w: 900, max: left - PAD - 16, f: NUM });
       const labelWidth = Math.min(IN, 82 + name.length * 100);
       R(PAD, edge - 190, labelWidth, 156, 28, ramp.deep);
       T(name, PAD + 34, edge - 78, { px: 98, w: 900, c: '#fff', max: labelWidth - 68 });
@@ -321,7 +324,7 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   }
   if (spec.note) para(spec.note, 34, 500, 0.85);
 
-  const top = 190, gap = 26;
+  const top = c.playback ? 255 : 190, gap = 26;
   const used = blocks.reduce((sum, b) => sum + b.h, 0) + gap * (blocks.length - 1);
   // Long titles, many signatures and TOP5 can exceed the shorter X canvas.
   // Fit the full composition inside the reserved footer and keep both watermarks fixed.
@@ -356,6 +359,6 @@ export function drawReplayFrame(x: CanvasRenderingContext2D, spec: ShareSpec, ta
   }
   x.fillRect(PAD, H - 128, IN, 2);
   x.globalAlpha = 1;
-  T(brand.url, PAD, H - 72, { px: 32, w: 800, f: NUM });
+  T(c.playback ? brand.url + '/replay' : brand.url, PAD, H - 72, { px: 32, w: 800, f: NUM });
   T(c.hashtag, W - PAD, H - 72, { px: 30, w: 700, a: 'right', al: 0.85 });
 }

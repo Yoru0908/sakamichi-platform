@@ -197,3 +197,11 @@
   .mg-exports { gap: 0 12px; }
   .mg-totals { gap: 8px; }
 }
+.mg-replay { display: inline-flex; align-items: stretch; }
+.mg-replay .mg-play { border-radius: 10px 0 0 10px; padding-inline: 12px; }
+.mg-replay .mg-play.mg-link { border-radius: 0 10px 10px 0; position: relative; }
+.mg-link::before { content: ""; position: absolute; inset: 12px auto 12px 0; width: 1px; background: currentColor; opacity: .24; }
+@media(max-width: 420px) {
+  .mg-controls .mg-replay .mg-play { padding-inline: 9px; }
+  .mg-exports { row-gap: 5px; }
+}

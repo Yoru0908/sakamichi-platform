@@ -7,6 +7,7 @@ import {
   ChevronDown,
   CircleDollarSign,
   Download,
+  Link2,
   LoaderCircle,
   Play,
   Puzzle,
@@ -537,7 +538,7 @@ export default function MiguriDashboard({
       && entryLotteryCounts(entry).won > (entry.lapsedTickets ?? 0))
   )), [entries]);
   const replayYear = period === "all" ? replayYears[0] : replayYears.includes(period) ? period : null;
-  const [replaying, setReplaying] = useState(false);
+  const [replaying, setReplaying] = useState<"play" | "link" | null>(null);
   // 期间 applies before 组合 / 类型: the totals, ranking, trend and share card all count the same year.
   const periodEntries = useMemo(() => inMiguriPeriod(entries, period), [entries, period]);
   const groups = useMemo(
@@ -824,9 +825,14 @@ export default function MiguriDashboard({
               <Share2 size={15} /> {tr("shareOpen")}
             </button>
             {replayYear != null && (
-              <button type="button" className="mg-play" onClick={() => setReplaying(true)}>
-                <Play size={15} fill="currentColor" /> {replayTranslator(language)("open", { year: replayYear })}
-              </button>
+              <div className="mg-replay" role="group" aria-label={replayTranslator(language)("open", { year: replayYear })}>
+                <button type="button" className="mg-play" onClick={() => setReplaying("play")}>
+                  <Play size={15} fill="currentColor" /> {replayTranslator(language)("open", { year: replayYear })}
+                </button>
+                <button type="button" className="mg-play mg-link" onClick={() => setReplaying("link")}>
+                  <Link2 size={16} />{replayTranslator(language)("shareLink")}
+                </button>
+              </div>
             )}
           </div>
         </section>
@@ -1274,7 +1280,7 @@ export default function MiguriDashboard({
       ) : null}
       {replaying && replayYear != null ? (
         <Suspense fallback={null}>
-          <MiguriReplay entries={entries} year={replayYear} onClose={() => setReplaying(false)} />
+          <MiguriReplay entries={entries} year={replayYear} startLink={replaying === "link"} onClose={() => setReplaying(null)} />
         </Suspense>
       ) : null}
     </div>

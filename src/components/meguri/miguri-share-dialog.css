@@ -112,3 +112,9 @@
   .ms-actions svg { display: none; }
   .ms-actions button { font-size: 12px; }
 }
+.ms-studio .ms-actions { justify-content: space-evenly; margin: 0; }
+.ms-studio .mg-social { margin-bottom: 6px; }
+@media(max-width:759px) {
+  .ms-print { height: clamp(174px, 98dvh - 438px, 46dvh); }
+  .ms-print img { max-height: calc(clamp(174px, 98dvh - 438px, 46dvh) - 12px); }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import MiguriSocialActions, { copyImage } from "./MiguriSocialActions";
 import { ReplayDialog } from "./ReplayDialog";
 import "./miguri-share-dialog.css";
 import { Check, Copy, Download, ImageIcon, Share2, Shuffle, X } from "lucide-react";
@@ -38,16 +39,6 @@ function download(blob: Blob, filename: string) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(href), 10_000);
-}
-
-/** Images can't be attached through a web post link, so the PNG goes on the clipboard for pasting into the composer. */
-async function copyImage(blob: Blob): Promise<boolean> {
-  try {
-    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-    return true;
-  } catch {
-    return false;
-  }
 }
 
 /** 'auto' (follows the group with the most wins) is part of the pool, so the default look stays one tap away. */
@@ -116,12 +107,6 @@ export default function MiguriShareDialog({ card, recapEntries, empty, years, pe
   const copyPicture = async () => {
     if (image) setStatus((await copyImage(image.blob)) ? tr("shareImageCopied") : tr("shareImageCopyFailed"));
   };
-  // Open the composer first (needs the click), then put the picture on the clipboard: paste it into the post box.
-  const post = async (url: string) => {
-    window.open(url, "_blank", "noopener,noreferrer");
-    if (image) setStatus((await copyImage(image.blob)) ? tr("sharePasteHint") : tr("shareImageCopyFailed"));
-  };
-
   return (
     <ReplayDialog className="ms-dialog" label={tr("shareTitle")} onClose={onClose}>
       <div className="ms-studio">
@@ -179,9 +164,9 @@ export default function MiguriShareDialog({ card, recapEntries, empty, years, pe
               <ImageIcon size={15} />{tr("shareCopyImage")}
             </button>
             <button type="button" onClick={copy} disabled={unavailable || !text}><Copy size={15} />{tr("shareCopy")}</button>
-            <button type="button" onClick={() => post(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`)} disabled={!image} aria-label={tr("shareX")}>X ↗</button>
-            <button type="button" onClick={() => post(`https://service.weibo.com/share/share.php?title=${encodeURIComponent(text)}`)} disabled={!image} aria-label={tr("shareWeibo")}>Weibo ↗</button>
           </div>
+          <MiguriSocialActions image={image} link="https://46log.com/miguri/"
+            text={text.replace(/\nhttps:\/\/46log\.com\/miguri\/?$/, "")} filename={filename} onStatus={setStatus} />
           <p role="status">{status || tr("shareHint")}</p>
         </div>
       </div>
