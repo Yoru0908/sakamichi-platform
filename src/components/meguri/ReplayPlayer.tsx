@@ -185,7 +185,7 @@ export default function ReplayPlayer({ guest, startLink, linkFor, entries, year,
         {page && !guest && <button type="button" className="mr-btn mr-main" onClick={() => setSharing(page.key)}><ImageIcon size={17} /><span>{t("outroShare")}</span></button>}
         {videoOk && r && <button type="button" className="mr-btn mr-video" aria-label={t("video")} onClick={() => setExporting(true)}><Film size={17} /><span>{t("video")}</span></button>}
       </div>
-      {exporting && r && <MiguriReplayVideo current={shown.index} hide={hide} setHide={setHide} deck={deck} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setExporting(false)} />}
+      {exporting && r && <MiguriReplayVideo group={r.group} current={shown.index} hide={hide} setHide={setHide} deck={deck} ramp={ramp} lang={lang} locale={locale} year={year} t={t} photo={photo} onClose={() => setExporting(false)} />}
       {indexOpen && <ReplayDialog className="mr-sheet" label={t("chapters")} onClose={() => setIndexOpen(false)}>
         <div>
           <div className="mr-sheet-title"><h2>{year} · {t("chapters")}</h2>

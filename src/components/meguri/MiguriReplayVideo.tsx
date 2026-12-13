@@ -3,14 +3,16 @@ import { Download, Film, Share2, X } from "lucide-react";
 import type { ReplayTranslate } from "@/i18n/miguri-replay";
 import { shareOrDownloadImage } from "../seichi/route-share";
 import { loadPhoto, photosOf, sceneOf, type ReplayRamp } from "./miguri-replay-share";
+import type { MiguriGroupId } from "./replay-source";
+import { pickReplaySong } from "./miguri-replay-music";
 import type { VideoPage } from "./miguri-replay-video";
 import { ReplayDialog } from "./ReplayDialog";
 import type { DeckPage } from "./MiguriReplayPages";
 
 // Export one chapter or the whole Replay as one 9:16 MP4 (including the opening page). Made on the device;
 // 枚数を隠す works the same as for the images.
-type Props = { current: number; hide: boolean; setHide: (v: boolean) => void; deck: DeckPage[]; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
-type Phase = { kind: "idle" } | { kind: "making"; done: number } | { kind: "done"; blob: Blob; url: string } | { kind: "failed" };
+type Props = { group: MiguriGroupId; current: number; hide: boolean; setHide: (v: boolean) => void; deck: DeckPage[]; ramp: ReplayRamp; lang: string; locale: string; year: number; t: ReplayTranslate; photo: (name: string) => string; onClose: () => void };
+type Phase = { kind: "idle" } | { kind: "making"; done: number } | { kind: "done"; blob: Blob; url: string; track: string | null } | { kind: "failed" };
 
 const PAGE_S = 3.2, INTRO_S = 2.6, OUTRO_S = 4.5;
 
@@ -31,7 +33,8 @@ function videoPages(deck: DeckPage[], ramp: ReplayRamp, hide: boolean, only: num
   }));
 }
 
-export default function MiguriReplayVideo({ current, hide, setHide, deck, ramp, lang, locale, year, t, photo, onClose }: Props) {
+export default function MiguriReplayVideo({ group, current, hide, setHide, deck, ramp, lang, locale, year, t, photo, onClose }: Props) {
+  const [music, setMusic] = useState(true);
   const [single, setSingle] = useState(false);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [status, setStatus] = useState("");
@@ -47,6 +50,8 @@ export default function MiguriReplayVideo({ current, hide, setHide, deck, ramp, 
   const make = async () => {
     const ctrl = new AbortController();
     abort.current = ctrl;
+    if (url.current) URL.revokeObjectURL(url.current);
+    url.current = "";
     setStatus("");
     setPhase({ kind: "making", done: 0 });
     try {
@@ -54,14 +59,14 @@ export default function MiguriReplayVideo({ current, hide, setHide, deck, ramp, 
       const photos = new Map(await Promise.all(names.map(async (name) => [name, photo(name) ? await loadPhoto(photo(name)) : null] as const)));
       if (ctrl.signal.aborted) return setPhase({ kind: "idle" });
       const { exportReplayVideo } = await import("./miguri-replay-video");
-      const blob = await exportReplayVideo(pages, { ramp, lang, locale, year, hashtag: t("hashtag", { year }), photos }, {
-        signal: ctrl.signal,
+      const song = music ? pickReplaySong(group) : null;
+      const { blob, withMusic } = await exportReplayVideo(pages, { ramp, lang, locale, year, hashtag: t("hashtag", { year }), photos }, {
+        song, signal: ctrl.signal,
         onProgress: (done) => !ctrl.signal.aborted && setPhase({ kind: "making", done }),
       });
       if (ctrl.signal.aborted) return setPhase({ kind: "idle" });
-      if (url.current) URL.revokeObjectURL(url.current);
       url.current = URL.createObjectURL(blob);
-      setPhase({ kind: "done", blob, url: url.current });
+      setPhase({ kind: "done", blob, url: url.current, track: withMusic && song ? song.title : null });
     } catch (error) {
       if (ctrl.signal.aborted) return setPhase({ kind: "idle" });
       console.error("Replay video export failed", error);
@@ -108,8 +113,15 @@ export default function MiguriReplayVideo({ current, hide, setHide, deck, ramp, 
           {t("shHide")}
         </label>
         {hide ? <p style={{ margin: 0, fontSize: 12, opacity: 0.7 }}>{t("shHideNote")}</p> : null}
+        <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 36, fontSize: 14 }}>
+          <input type="checkbox" checked={music} disabled={making} onChange={(event) => { reset(); setMusic(event.currentTarget.checked); }} style={{ width: 18, height: 18 }} />
+          {t("vdMusic")}
+        </label>
+        {phase.kind === "done" && music && <p role="status" style={{ margin: "0 0 6px", fontSize: 13 }}>
+          {phase.track ? "♫ " + phase.track : t("vdSilent")}
+        </p>}
         <div className="mr-preview">
-          {phase.kind === "done" ? <video src={phase.url} controls playsInline muted loop autoPlay />
+          {phase.kind === "done" ? <video src={phase.url} controls playsInline loop autoPlay={!phase.track} muted={!phase.track} />
             : phase.kind === "making" ? <div role="status" style={{ width: "100%", textAlign: "center", fontSize: 14 }}>
                 <p style={{ margin: "0 0 10px" }}>{t("vdMaking", { pct: Math.round(phase.done * 100) })}</p>
                 <progress max={1} value={phase.done} style={{ width: "80%" }} />
@@ -121,6 +133,7 @@ export default function MiguriReplayVideo({ current, hide, setHide, deck, ramp, 
           {phase.kind === "done" ? <>
             <button type="button" className="mr-btn mr-main" onClick={share}><Share2 size={15} />{t("shShare")}</button>
             <button type="button" className="mr-btn" onClick={save}><Download size={15} />{t("vdSave")}</button>
+            {music && <button type="button" className="mr-btn" onClick={make}>{t("vdAgain")}</button>}
           </> : making ? <button type="button" className="mr-btn" onClick={() => abort.current?.abort()}>{t("vdCancel")}</button>
             : <button type="button" className="mr-btn mr-main" onClick={make}><Film size={15} />{t("vdMake")}</button>}
         </div>
