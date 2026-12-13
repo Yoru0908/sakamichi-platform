@@ -1070,6 +1070,19 @@ export default function SeichiMap({
     }
   };
 
+  // Deep links use the same selection and map positioning as a click in the list.
+  const focusedSpot = useRef('');
+  useEffect(() => {
+    if (!data) return;
+    const params = new URLSearchParams(location.search);
+    const key = params.get('spot');
+    if (!key || focusedSpot.current === key || params.has(ROOM_PARAM) || params.has(ROUTE_PARAM)) return;
+    const feature = data.features.find(f => (f.properties.sourceKey || f.properties.id) === key);
+    if (!feature) return;
+    focusedSpot.current = key;
+    handleSelectFeature(feature);
+  }, [data]);
+
   const renderCategoryIcon = (catName: string, size = 14) => {
     switch (catName) {
       case 'MV・楽曲':

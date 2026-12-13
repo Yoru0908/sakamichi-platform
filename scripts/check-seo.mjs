@@ -8,9 +8,19 @@ const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), '
 assert.ok(read('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
 const xml = load(read('sitemap.xml'), { xml: true });
 const urls = xml('urlset > url > loc').toArray().map(el => xml(el).text());
-const pages = new Set(urls);
+// Blog pages are rendered by the Pages route, not files in dist.
+const blogIndex = JSON.parse(readFileSync(new URL('../src/data/blog-index.json',import.meta.url),'utf8'));
+const dynamic = new Set(blogIndex.map(b => {
+  assert.match(b.id,/^(?:sakurazaka|hinatazaka|nogizaka)-[a-zA-Z0-9_-]{1,80}$/);
+  assert.deepEqual(Object.keys(b).sort(),['date','id','member','title']);
+  return origin + '/blog/' + b.id + '/';
+}));
+assert.equal(dynamic.size, blogIndex.length);
+const pages = new Set(urls.filter(url=>!dynamic.has(url)));
 assert.ok(pages.has(origin + '/'));
-assert.equal(pages.size, urls.length, 'repeated sitemap entry');
+assert.equal(pages.size + dynamic.size, urls.length, 'missing or repeated sitemap entry');
+assert.equal(new Set(urls).size,urls.length);
+for (const url of dynamic) assert.ok(urls.includes(url), url);
 
 const titles = new Set();
 const descriptions = new Set();
@@ -44,7 +54,7 @@ for (const url of pages) {
   assert.equal(page.description, description);
   if (pathname.startsWith('/seichi/guide/')) {
     const spots = $('article li');
-    assert.ok(spots.length > 0, url);
+    assert.ok($('article a[href^="/seichi/spot/"]').length, url);
     assert.equal(spots.find('a[href^="http"]').length, spots.length, url + ' missing source link');
   }
   const targets = new Set();
@@ -52,6 +62,7 @@ for (const url of pages) {
     const link = new URL(el.attribs.href, url);
     const target = link.origin + link.pathname;
     assert.ok(!pages.has(target + '/'), url + ' links to redirect ' + target);
+    if (target.startsWith(origin + '/blog/') && target!==origin+'/blog/' && url.includes('/member/')) assert.ok(dynamic.has(target),target);
     if (pages.has(target)) targets.add(target);
   }
   links.set(url, targets);
@@ -67,4 +78,4 @@ for (const file of html) {
   const $ = load(read(file));
   assert.match($('meta[name=robots]').attr('content') || '', /\bnoindex\b/i, file);
 }
-console.log(`SEO checks passed: ${pages.size} reachable URLs, ${html.length - pages.size} excluded HTML pages`);
+console.log(`SEO checks passed: ${pages.size} reachable static URLs, ${dynamic.size} blog paths, ${html.length - pages.size} excluded HTML pages`);

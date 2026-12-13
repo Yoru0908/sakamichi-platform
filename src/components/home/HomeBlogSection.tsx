@@ -277,7 +277,7 @@ export default function HomeBlogSection() {
             return (
               <a
                 key={blog.id}
-                href={`/blog/#blog/${blog.id}`}
+                href={`/blog/${blog.id}/`}
                 data-astro-reload
                 className={`group flex flex-col sm:flex-row transition-opacity duration-700 ${isActive ? 'relative' : 'absolute inset-0'}`}
                 style={{ opacity: isActive ? 1 : 0, pointerEvents: isActive ? 'auto' : 'none' }}

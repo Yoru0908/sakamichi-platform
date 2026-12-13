@@ -145,3 +145,19 @@ export function extractDateParts(dateStr: string): { year: number; month: number
   }
   return null;
 }
+
+// The Pages renderer and the React reader must agree on both new and restored IDs.
+export const isBlogId = (id: string) => /^(?:nogizaka|sakurazaka|hinatazaka)-[a-zA-Z0-9_-]{1,80}$/.test(id);
+export const blogPath = (id: string) => '/blog/' + encodeURIComponent(id) + '/';
+export function blogMeta(b: { id: string; member?: string; title?: string; publish_date?: string }) {
+  const group = getGroupDisplayName(b.id.split('-')[0]);
+  const date = b.publish_date?.slice(0,10) || '';
+  const author = [group, b.member].filter(Boolean).join(' ');
+  const heading = b.title?.trim() || author + ' 的博客';
+  return {
+    url: 'https://46log.com' + blogPath(b.id),
+    heading, author, date,
+    title: [heading, author, date, '46log'].filter(Boolean).join('｜'),
+    description: `${author} ${date} 成员博客《${heading}》。进入 46log 查看中文翻译、日文原文及中日对照。`,
+  };
+}

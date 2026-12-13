@@ -40,7 +40,7 @@ export default function HeroCarousel({ blog }: Props) {
   return (
     <section className="relative overflow-hidden">
       <a
-        href={`/blog/#blog/${blog.id}`}
+        href={`/blog/${blog.id}/`}
         data-astro-reload
         className="block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
       >

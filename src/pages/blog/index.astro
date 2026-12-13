@@ -8,8 +8,8 @@ import GeoPassGate from '@/components/shared/GeoPassGate';
   <GeoPassGate client:load />
   <BlogApp client:only="react">
     <section slot="fallback" class="mx-auto max-w-5xl space-y-4 px-4 py-8">
-      <h1 class="text-2xl font-bold">坂道成员博客中文翻译</h1>
-      <p>选择团体或成员，按日期查找博客。打开文章后，可切换中文翻译、日文原文和中日双语对照。</p>
+      <h1 data-blog-heading class="text-2xl font-bold">坂道成员博客中文翻译</h1>
+      <p data-blog-description>选择团体或成员，按日期查找博客。打开文章后，可切换中文翻译、日文原文和中日双语对照。</p>
       <nav class="flex flex-wrap gap-4 underline">
         <a href="/blog/#nogizaka">乃木坂46 博客</a>
         <a href="/blog/#sakurazaka">櫻坂46 博客</a>

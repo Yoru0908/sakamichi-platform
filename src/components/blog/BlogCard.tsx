@@ -22,6 +22,7 @@ function BlogCard({ blog, index, onNavigate }: Props) {
   const formattedDate = blog.formatted_date || blog.publish_date || '未知日期';
 
   const handleClick = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     onNavigate(`#blog/${blog.id}`);
   };
@@ -36,7 +37,7 @@ function BlogCard({ blog, index, onNavigate }: Props) {
 
   return (
     <a
-      href={`#blog/${blog.id}`}
+      href={`/blog/${blog.id}/`} data-astro-reload
       className="blog-card visible"
       onClick={handleClick}
     >

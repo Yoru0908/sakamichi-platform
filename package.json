@@ -17,7 +17,7 @@
     "miguri:sync": "node ./scripts/sync-miguri.mjs",
     "miguri:sync:dry": "node ./scripts/sync-miguri.mjs --dry-run",
     "check:seo": "node scripts/check-seo.mjs",
-    "sync:directory": "node scripts/sync-public-directory.mjs --profiles --singles"
+    "sync:directory": "node scripts/sync-public-directory.mjs --profiles --singles --blogs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.7",

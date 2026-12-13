@@ -1,4 +1,6 @@
 ---
+import blogs from '@/data/blog-index.json';
+import { blogPath } from '@/components/blog/blog-config';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Portrait from '@/components/directory/Portrait.astro';
 import MemberTile from '@/components/directory/MemberTile.astro';
@@ -11,6 +13,7 @@ export function getStaticPaths() {
 }
 const { m } = Astro.props;
 const group = team(m.group);
+const articles = blogs.filter(b => b.id.startsWith(m.group + '-') && b.member.replace(/\s/g,'') === m.name);
 const peers = members.filter(p => p.group === m.group && p.generation === m.generation && p.slug !== m.slug);
 const history = singles.filter(s => s.group === m.group).flatMap(s => {
   const row = s.rows.find(r => r.name === m.name);
@@ -58,6 +61,19 @@ const facts = [['出生日期', m.birthday.replaceAll('-', '.')], ['出身地',m
         : <p class="note">当前收录的单曲中没有这位成员的个握排期记录。</p>}
       {history.length > 0 && <p class="note mt-3">分母为该成员安排的部数。轮次按首次记录到的结果显示，部分早期轮次缺失。</p>}
     </section>
+    {articles.length > 0 && <section>
+      <div class="heading"><h2>成员博客</h2><a class="text-link" href={blog} data-astro-reload>进入阅读器 →</a></div>
+      <div class="panel px-5">
+        {articles.slice(0,5).map(b => <a class="article-row" href={blogPath(b.id)} data-astro-reload>
+          <small>{b.date}</small><span lang="ja">{b.title || m.name + ' 的博客'}</span><span>→</span>
+        </a>)}
+        {articles.length > 5 && <details class="py-4 text-sm"><summary class="cursor-pointer">更早的文章（{articles.length-5}）</summary>
+          {articles.slice(5).map(b => <a class="article-row" href={blogPath(b.id)} data-astro-reload>
+            <small>{b.date}</small><span lang="ja">{b.title || m.name + ' 的博客'}</span><span>→</span>
+          </a>)}
+        </details>}
+      </div>
+    </section>}
     {peers.length > 0 && <section>
       <div class="heading"><h2>同期成员</h2><a class="text-link" href={`/member/?group=${m.group}`}>{group.name} 全部成员 →</a></div>
       <div class="members">{peers.map(p => <MemberTile member={p}/>)}</div>
@@ -65,6 +81,9 @@ const facts = [['出生日期', m.birthday.replaceAll('-', '.')], ['出身地',m
   </article>
 </BaseLayout>
 <style>
+  .article-row {display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 0;font-size:14px}
+  .article-row:hover {color:var(--ink)}
+  .article-row+.article-row {border-top:1px solid var(--border-primary)}
   .profile {display:grid;grid-template-columns:clamp(165px,21vw,222px) 1fr;gap:18px 40px;align-items:center}
   .photo {grid-row:1/3}
   .intro {align-self:end}

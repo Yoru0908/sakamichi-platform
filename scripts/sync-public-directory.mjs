@@ -1,7 +1,11 @@
-// Public snapshots only. Run explicitly to refresh, so a remote outage cannot break a build.
+// Public snapshots only. Scheduled updates run in an isolated preview checkout.
 import { load } from 'cheerio';
-import { writeFile, readFile } from 'node:fs/promises';
+import { appendFile, writeFile, readFile, rename } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const compact = s => s.replace(/\s+/g, '');
@@ -19,7 +23,9 @@ async function get(url) {
   }
 }
 async function save(name, data) {
-  await writeFile(dataFile(name), JSON.stringify(data, null, 2) + '\n');
+  const temp = dataFile(name + '.next');
+  await writeFile(temp, JSON.stringify(data, null, 2) + '\n');
+  await rename(temp, dataFile(name));
   console.log('Saved', name, data.length);
 }
 
@@ -79,7 +85,7 @@ async function profiles() {
   await save('profiles', members);
 }
 
-if (process.argv.includes('--profiles')) await profiles();
+
 
 async function singles() {
   const base = 'https://api.46log.com/api/miguri';
@@ -92,7 +98,8 @@ async function singles() {
     assert.ok(['sakurazaka', 'hinatazaka', 'nogizaka'].includes(group));
     assert.match(sourceUrl, /^https:\/\/fortunemusic\.jp\//);
     const d = JSON.parse(await get(base + '/soldout?event=' + encodeURIComponent(slug))).data;
-    assert.ok(d.event.slug === slug && d.structureAvailable && d.rounds.length === event.roundCount, slug);
+    assert.ok(d.event.slug === slug && d.rounds.length === event.roundCount, slug);
+    if (!d.structureAvailable) continue;
     const rounds = d.rounds.map(r => r.round).sort((a,b) => a-b);
     const rows = [];
     for (const name of d.members) {
@@ -116,4 +123,102 @@ async function singles() {
   assert.ok(releases.length && new Set(releases.map(e=>e.group + e.number)).size === releases.length);
   await save('singles', releases.sort((a,b)=>b.slug.slice(-6).localeCompare(a.slug.slice(-6))));
 }
-if (process.argv.includes('--singles')) await singles();
+
+
+// Only public index fields enter the archive. The existing reader fetches the body.
+async function blogs(incremental) {
+  const previous = incremental ? JSON.parse(await readFile(dataFile('blog-index'),'utf8').catch(()=>'[]')) : [];
+  const seen = new Map();
+  let offset = 0;
+  for (;;) {
+    const page = JSON.parse(await get('https://api.46log.com/api/blogs?limit=100&offset=' + offset));
+    assert.ok(page.success && page.blogs.length && page.total > 0);
+    for (const { id, title, member, publish_date, status } of page.blogs) {
+      assert.match(id, /^(?:sakurazaka|hinatazaka|nogizaka)-[a-zA-Z0-9_-]{1,80}$/);
+      if (status === 'completed') seen.set(id, { id, title, member, date: (publish_date || '').slice(0,10) });
+    }
+    offset += page.blogs.length;
+    if (offset >= page.total) break;
+    // Refresh the first page when the old head is still present; do a full pass daily.
+    if (offset === page.blogs.length && previous.length && seen.has(previous[0].id)) {
+      const combined = [...seen.values(), ...previous.filter(item=>!seen.has(item.id))];
+      if (combined.length === page.total) return save('blog-index', combined);
+    }
+    assert.ok(offset < 49000);
+  }
+  assert.ok(seen.size > 0);
+  await save('blog-index', [...seen.values()]);
+}
+
+// Run with macOS launchd. Never execute upstream code, push, or deploy to production.
+// Only the public data files are refreshed; the preview code stays on the reviewed commit.
+async function refreshPreview() {
+  const branch = 'preview/member-history-20261213';
+  const project = 'sakamichi-platform';
+  const root = join(homedir(), 'Library/Application Support/46log-preview');
+  const git = (...args) => execFileSync('git',args,{encoding:'utf8',timeout:90000}).trim();
+  assert.equal(process.cwd(),root);
+  assert.equal(git('branch','--show-current'),branch);
+  assert.equal(git('remote','get-url','origin'),'https://github.com/Yoru0908/sakamichi-platform.git');
+  const commit = git('rev-parse','HEAD');
+  const stateFile = '.git/preview-sync.json';
+  const state = JSON.parse(await readFile(stateFile,'utf8').catch(()=>'{}'));
+  const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
+  const full = state.full !== today;
+  const digest = createHash('sha256').update(commit);
+  if (full) await profiles();
+  await singles();
+  await blogs(!full);
+  for (const name of ['profiles','singles','blog-index']) {
+    const file = await readFile(dataFile(name));
+    const count = JSON.parse(file).length;
+    assert.ok(count >= (state[name] || 0) * 0.85, 'unexpected data loss: ' + name);
+    state[name] = count;
+    digest.update(file);
+  }
+
+  // Read the same GeoJSON snapshots as the existing map refresh jobs. The clone is
+  // shallow; fetching the production data ref never checks out or merges that ref.
+  git('fetch','--quiet','--depth=1','--no-tags','origin','refs/heads/sakamichi-platform');
+  const { maps } = await import('../src/data/seichi.ts');
+  for (const file of new Set(Object.values(maps).flatMap(m=>m.files))) {
+    const path = 'public/seichi/' + file;
+    const raw = execFileSync('git',['show','FETCH_HEAD:'+path],{maxBuffer:25*1024*1024});
+    const geo = JSON.parse(raw);
+    assert.ok(geo.type==='FeatureCollection' && geo.features?.length >= Math.max(1,(state[file]||0)*0.85),file);
+    state[file] = geo.features.length;
+    digest.update(raw);
+    if (!raw.equals(await readFile(path))) {
+      await writeFile(path + '.next',raw);
+      await rename(path + '.next',path);
+    }
+  }
+  const hash = digest.digest('hex');
+  if (hash !== state.hash) {
+    const run = (tool,args) => execFileSync(tool,args,{encoding:'utf8',timeout:600000,maxBuffer:16*1024*1024});
+    run('npm',['run','build']);
+    console.log(run('npm',['run','check:seo']).trim());
+    await appendFile('dist/_headers','\n/*\n  X-Robots-Tag: noindex\n');
+    const output = run('node_modules/.bin/wrangler',['pages','deploy','dist','--project-name',project,
+      '--branch',branch,'--commit-hash',commit,'--commit-dirty=true']);
+    const deployed = output.match(/https:\/\/[0-9a-f]+\.sakamichi-platform-test\.pages\.dev/);
+    assert.ok(deployed,'Missing preview URL');
+    state.url = deployed[0];
+    const xml = await get(state.url + '/sitemap.xml');
+    assert.equal(xml,await readFile('dist/sitemap.xml','utf8'));
+    state.hash = hash;
+    state.deployed = new Date().toISOString();
+  }
+  state.full = today;
+  state.checked = new Date().toISOString();
+  await writeFile(stateFile+'.next',JSON.stringify(state,null,2));
+  await rename(stateFile+'.next',stateFile);
+  console.log(state.checked, state.url, state.hash.slice(0,12));
+}
+
+if (process.argv.includes('--preview')) await refreshPreview();
+else {
+  if (process.argv.includes('--profiles')) await profiles();
+  if (process.argv.includes('--singles')) await singles();
+  if (process.argv.includes('--blogs')) await blogs(process.argv.includes('--incremental'));
+}
