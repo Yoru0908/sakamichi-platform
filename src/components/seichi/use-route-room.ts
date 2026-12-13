@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ROUTE_PARAM, rebaseKeys, type ShareMode } from './route-share';
+import { mapPath, ROUTE_PARAM, rebaseKeys, type ShareMode } from './route-share';
 
 // 共同編集ルームのクライアント。ルートの正本は各ページの既存ローカル状態のまま、
 // ルーム中だけ「ローカル ⇄ サーバー」を同期する（5秒ポーリング、楽観ロック + 再適用）。
@@ -50,7 +50,7 @@ export function useRouteRoom(options: Options): RouteRoomApi {
   const joined = useRef(false);
   const probed = useRef(false);
 
-  const storageKey = () => `seichi-room:${location.pathname}`;
+  const storageKey = () => `seichi-room:${mapPath(location.pathname)}`;
   const remember = (id: string | null) => {
     try { id ? localStorage.setItem(storageKey(), id) : localStorage.removeItem(storageKey()); } catch { /* storage may be unavailable */ }
   };
@@ -221,6 +221,6 @@ export function useRouteRoom(options: Options): RouteRoomApi {
 
   const leave = useCallback(() => drop('共同編集を終了しました（ルートはこの端末に残ります）'), []);
 
-  const inviteUrl = roomId && typeof location !== 'undefined' ? `${location.origin}${location.pathname}?${ROOM_PARAM}=${roomId}` : null;
+  const inviteUrl = roomId && typeof location !== 'undefined' ? `${location.origin}${mapPath(location.pathname)}?${ROOM_PARAM}=${roomId}` : null;
   return { available, roomId, status, inviteUrl, start, leave };
 }

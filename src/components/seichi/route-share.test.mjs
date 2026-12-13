@@ -29,6 +29,12 @@ test('non-string / empty / overlong / duplicate keys are dropped and the list is
   assert.equal(decodeRoute(b64({ v: 1, m: 'transit', k: many }), 12).keys.length, 12);
 });
 
+test('a place permalink shares the parent map and no selected place', () => {
+  const url = new URL(buildShareUrl('https://46log.com', '/seichi/spot/yamakawa-ui-6858f42f75d60eb6/', ['a'], 'walking'));
+  assert.equal(url.pathname, '/seichi/yamakawa-ui/');
+  assert.deepEqual(decodeRoute(url.searchParams.get(ROUTE_PARAM)), {keys: ['a'], mode: 'walking'});
+});
+
 test('share URL carries only the route param on the given path', () => {
   const url = new URL(buildShareUrl('https://46log.com', '/seichi/sakurazaka', ['a'], 'transit'));
   assert.equal(url.pathname, '/seichi/sakurazaka');

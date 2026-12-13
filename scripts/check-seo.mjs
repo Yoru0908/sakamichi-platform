@@ -30,7 +30,7 @@ for (const url of pages) {
   assert.equal(url, origin + pathname);
   assert.match(pathname, /\/$/);
   assert.doesNotMatch(pathname, /^\/(?:auth|user|dashboard|messages|instagram|video|gallery|prototypes|events\/(?:history|ranking)|miguri\/replay|repo\/create|photocard\/(?:create|work|user))\//);
-  const $ = load(read(pathname.slice(1) + 'index.html'));
+  const $ = load(read(pathname.slice(1) + 'index.html'), { scriptingEnabled: false });
   $('template').remove(); // Astro serializes an extra copy of fallback slots in inert templates.
   const one = selector => {
     assert.equal($(selector).length, 1, url + ' ' + selector);
@@ -52,10 +52,25 @@ for (const url of pages) {
   assert.equal(page.url, url);
   assert.equal(page.name, title);
   assert.equal(page.description, description);
-  if (pathname.startsWith('/seichi/guide/')) {
-    const spots = $('article li');
-    assert.ok($('article a[href^="/seichi/spot/"]').length, url);
-    assert.equal(spots.find('a[href^="http"]').length, spots.length, url + ' missing source link');
+  assert.ok(!pathname.startsWith('/seichi/guide/'), 'obsolete guide ' + url);
+  if (pathname === '/miguri/' || pathname === '/blog/') {
+    const placeholder = one(pathname === '/miguri/' ? '[data-miguri-loading]' : 'main section[aria-busy]');
+    assert.equal(placeholder.find('p, a, nav').length, 0, 'loading copy flashes on ' + url);
+    assert.equal(placeholder.find('h1.sr-only').length, 1);
+  }
+  if (pathname.startsWith('/seichi/') && pathname !== '/seichi/') {
+    const map = one('[data-seichi-map]');
+    assert.ok(map.find('astro-island[component-url*="SeichiMap"]').length, url);
+    assert.equal(map.find('[data-map-heading].sr-only').length, 1, url);
+    if (pathname.startsWith('/seichi/spot/')) {
+      assert.ok(pathname.startsWith('/seichi/spot/' + map.attr('data-seichi-map') + '-'), url);
+      assert.ok(map.attr('data-spot-key') && title.includes(map.attr('data-spot-name')), url);
+      assert.equal($('main noscript a[href^="http"]').length, 1, 'missing source ' + url);
+    } else {
+      // Ensure the original interactive list has all of the fallback directory's links.
+      const links = new Set(JSON.parse(map.attr('data-place-links')).map(([, href]) => href));
+      for (const a of $('main noscript a[href^="/seichi/spot/"]')) assert.ok(links.has(a.attribs.href), url);
+    }
   }
   const targets = new Set();
   for (const el of $('a[href]')) {

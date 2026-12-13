@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState, useMemo, type ReactNode } from '
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import RouteShareBar from './RouteShareBar';
-import { decodeRoute, ROUTE_PARAM } from './route-share';
+import { decodeRoute, mapPath, ROUTE_PARAM } from './route-share';
 import { useRouteRoom, ROOM_PARAM } from './use-route-room';
 import './seichi-markers.css';
 import { getMarkerKind, MARKER_STYLES, markerHtml } from './marker-style';
@@ -293,6 +293,7 @@ export default function SeichiMap({
   sourceReferences = ['櫻坂チャンネル YouTube / 公式ブログ / 雑誌'],
   locationCredits = 'fumi Diary 2号店 様',
 }: Props) {
+  const [links, setLinks] = useState(new Map<string, string>());
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
@@ -352,7 +353,7 @@ export default function SeichiMap({
   const [sidebarOpen, setSidebarOpen] = useState(true);
   // 移动端视图模式：'map' | 'list'
   const [mobileView, setMobileView] = useState<'map' | 'list'>('map');
-  const [currentMapPath, setCurrentMapPath] = useState('');
+  const currentMapPath = mapPath(location.pathname).replace(/\/$/, '');
   const [baseMapStyle, setBaseMapStyle] = useState<BaseMapStyle>('light');
 
   // 巡礼路线：仅在浏览器本地保存，不上传当前位置或行程。
@@ -388,8 +389,8 @@ export default function SeichiMap({
   );
 
   useEffect(() => {
-    const path = window.location.pathname.replace(/\/$/, '') || '/';
-    setCurrentMapPath(path);
+    const entry = mapContainer.current?.closest<HTMLElement>('[data-seichi-map]');
+    if (entry?.dataset.placeLinks) setLinks(new Map(JSON.parse(entry.dataset.placeLinks)));
     const savedBaseMap = localStorage.getItem('seichi-basemap-style');
     if (BASE_MAP_OPTIONS.some((option) => option.id === savedBaseMap)) {
       setBaseMapStyle(savedBaseMap as BaseMapStyle);
@@ -1076,13 +1077,39 @@ export default function SeichiMap({
   useEffect(() => {
     if (!data) return;
     const params = new URLSearchParams(location.search);
-    const key = params.get('spot');
+    const entry = mapContainer.current?.closest<HTMLElement>('[data-seichi-map]')?.dataset;
+    const key = params.get('spot') || entry?.spotKey;
+    const name = !params.has('spot') && entry?.spotName;
     if (!key || focusedSpot.current === key || params.has(ROOM_PARAM) || params.has(ROUTE_PARAM)) return;
-    const feature = data.features.find(f => (f.properties.sourceKey || f.properties.id) === key);
+    // IDs may change on a later sync. Never focus a different place with a recycled ID.
+    const feature = data.features.find(f => (f.properties.sourceKey || f.properties.id) === key
+      && (!name || f.properties.name.trim() === name))
+      || (name && data.features.find(f => f.properties.name.trim() === name));
     if (!feature) return;
     focusedSpot.current = key;
     handleSelectFeature(feature);
   }, [data]);
+
+  // Keep copy/paste links accurate without reloading the map or adding a history
+  // entry for each tap. Only vetted places get a shareable path.
+  const hadSelection = useRef(false);
+  useEffect(() => {
+    if (!selectedFeature && !hadSelection.current) return;
+    const url = new URL(location.href);
+    if (url.searchParams.has(ROOM_PARAM) || url.searchParams.has(ROUTE_PARAM)) return;
+    const firstSelection = !hadSelection.current;
+    hadSelection.current = !!selectedFeature;
+    if (firstSelection && selectedFeature && (url.pathname.includes('/spot/') || url.searchParams.has('spot'))) return;
+    const placePath = selectedFeature && links.get(selectedFeature.properties.name.trim());
+    const path = placePath || currentMapPath + '/';
+    if (path === url.pathname && !url.searchParams.has('spot')) return;
+    url.pathname = path;
+    url.searchParams.delete('spot');
+    history.replaceState(history.state, '', url);
+    const label = placePath && selectedFeature ? selectedFeature.properties.name + '｜' : '';
+    document.title = label + memberName + ' 聖地巡礼マップ｜46log';
+    document.querySelector('link[rel=canonical]')?.setAttribute('href','https://46log.com' + path);
+  }, [selectedFeature, links, currentMapPath, memberName]);
 
   const renderCategoryIcon = (catName: string, size = 14) => {
     switch (catName) {
@@ -1587,6 +1614,7 @@ export default function SeichiMap({
           {listFeatures.map((f, index) => {
             const fp = f.properties;
             const isSelected = selectedFeature?.properties.id === fp.id;
+            const permalink = links.get(fp.name.trim());
             const hasImg = fp.images && fp.images.length > 0;
             const isInRoute = routeStopKeys.includes(getRouteKey(f));
             const dateInfo = timelineInfo.get(f);
@@ -1645,7 +1673,17 @@ export default function SeichiMap({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
                       <h4 className="min-w-0 text-xs font-bold text-[var(--text-primary)] truncate">
-                        <button type="button" className="max-w-full truncate text-left" onClick={event => { event.stopPropagation(); handleSelectFeature(f); }} aria-label={`${fp.name}の詳細を表示`}>{fp.name}</button>
+                        {permalink ? (
+                          <a href={permalink} className="block truncate text-left" data-astro-reload
+                            onClick={event => {
+                              event.stopPropagation();
+                              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                              event.preventDefault();
+                              handleSelectFeature(f);
+                            }}>{fp.name}</a>
+                        ) : (
+                          <button type="button" className="max-w-full truncate text-left" onClick={event => { event.stopPropagation(); handleSelectFeature(f); }} aria-label={`${fp.name}の詳細を表示`}>{fp.name}</button>
+                        )}
                       </h4>
                       <div className="flex shrink-0 items-center gap-1">
                         <span

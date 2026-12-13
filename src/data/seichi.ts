@@ -1,16 +1,60 @@
-// Public map routes and their build-time data, shared by the catalogue and guides.
+// Public map routes and their build-time data, shared by maps and place links.
 export const maps = {
-  sakurazaka: { name: '櫻坂46', files: ['sakurazaka-all.geojson', 'sakumap-supplement.geojson'] },
-  hinatazaka: { name: '日向坂46', files: ['hinatazaka-all.geojson'] },
-  keyakizaka: { name: '欅坂46', files: ['keyakizaka-all.geojson'] },
-  'keyaki-hiragana': { name: 'けやき坂46', files: ['keyaki-hiragana.geojson'] },
-  'yamakawa-ui': { name: '山川宇衣', files: ['yamakawa-ui.geojson'] },
-  oversea: { name: '櫻坂46 海外', files: ['oversea.geojson'] },
-  tokyo10sha: { name: '東京十社めぐり', files: ['tokyo10sha.geojson'] },
-  'fumi-sakurazaka': { name: '欅坂46・櫻坂46 fumi版', files: ['fumi-sakurazaka.geojson'] },
+  sakurazaka: {
+    name: '櫻坂46', files: ['sakurazaka-all.geojson', 'sakumap-supplement.geojson'],
+    title: '櫻坂46 ロケ地マップ (総合版)',
+    description: '櫻坂46の歴代MV・PV・雑誌・サイン会店舗・テレビ番組・ブログ出演地点を掲載（fumi Diary 2号店様データより整理）。',
+    feed: '/api/seichi-data/sakurazaka',
+    viewer: { sourceReferences: ['fumi Diary 2号店', '番組・Vlogの公開情報', '櫻坂チャンネル / 公式ブログ / 雑誌'], memberName: '櫻坂46 総合' },
+  },
+  hinatazaka: {
+    name: '日向坂46', files: ['hinatazaka-all.geojson'],
+    title: '日向坂46 聖地巡礼マップ',
+    description: '日向坂46（けやき坂46）の聖地巡礼マップ。清水ひなたさん作成のマイマップを自動同期し、MV撮影地・写真集・日向ちゃんねる・ブログ等を網羅。',
+    feed: '/api/seichi-data/hinatazaka',
+    viewer: { memberName: '日向坂46', groupLabel: '日向坂46', groupColor: 'var(--color-brand-hinata-dark)', sourceReferences: ['清水ひなた 日向坂46聖地マイマップ'], locationCredits: '清水ひなた 様' },
+  },
+  keyakizaka: {
+    name: '欅坂46', files: ['keyakizaka-all.geojson'],
+    title: '欅坂46 ロケ地マップ (歴史アーカイブ)',
+    description: '欅坂46（2015〜2020）の歴代全MV（サイレントマジョリティー〜黒い羊）・雑誌・サイン・けやかけ・ブログ・イベント会場アーカイブ。',
+    viewer: { memberName: '欅坂46 歴史アーカイブ' },
+  },
+  'keyaki-hiragana': {
+    name: 'けやき坂46', files: ['keyaki-hiragana.geojson'],
+    title: 'けやき坂46 ロケ地マップ',
+    description: 'けやき坂46（日向坂46前身）のMV・雑誌・特典映像ロケ地マップ。fumi Diary 2号店データより。',
+    viewer: { memberName: 'けやき坂46 ロケ地', groupLabel: 'けやき坂46', groupColor: '#8B5CF6' },
+  },
+  'yamakawa-ui': {
+    name: '山川宇衣', files: ['yamakawa-ui.geojson'],
+    title: '山川宇衣 聖地巡礼マップ',
+    description: '櫻坂46四期生・山川宇衣の聖地巡礼マップ。仙台・松島のデビューVlogや長野の櫻旅をはじめ、MV・個人PV・雑誌・ブログのロケ地を探せます。',
+    feed: '/api/seichi-data/yamakawa-ui',
+    viewer: { memberName: '山川宇衣' },
+  },
+  oversea: {
+    name: '櫻坂46 海外', files: ['oversea.geojson'],
+    title: '櫻坂46 海外聖地巡礼マップ (OVERSEA Map)',
+    description: '櫻坂46の海外活動・聖地巡礼マップ（CybeRiz Seiryuu (Riz) 様制作：パリ・台北・香港・LA・ソウル・マレーシア・シンガポール等）。',
+    feed: '/api/seichi-data/oversea',
+    viewer: { memberName: '櫻坂46 海外活動', sourceReferences: ['FULL of Sakurazaka46 OVERSEA Map'], locationCredits: 'CybeRiz and others' },
+  },
+  tokyo10sha: {
+    name: '東京十社めぐり', files: ['tokyo10sha.geojson'],
+    title: '櫻坂46 的野美青・山下瞳月 東京10社めぐりマップ',
+    description: '櫻坂46 三期生 的野美青、山下瞳月による東京10社めぐり聖地巡礼マップ。',
+    viewer: { memberName: '的野美青・山下瞳月 東京10社' },
+  },
+  'fumi-sakurazaka': {
+    name: '欅坂46・櫻坂46 fumi版', files: ['fumi-sakurazaka.geojson'],
+    title: '欅坂46 & 櫻坂46 ロケ地Map (fumi Diary 2号店)',
+    description: 'fumi Diary 2号店様による欅坂46・櫻坂46の聖地巡礼・ロケ地マップ。MV・雑誌・サイン・テレビ・ブログ出演地を掲載。',
+    viewer: { memberName: '欅坂46 & 櫻坂46' },
+  },
 };
 
-// Static guides and place pages share the approved map snapshots. Do not publish
+// Maps and place pages share the approved map snapshots. Do not publish
 // raw notes, private media, exact coordinates or free-form addresses on place pages.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -42,18 +86,16 @@ function publishedScene(p: Scene, map:string) {
   return {title, work, source:source.href, sourceLabel, key:p.sourceKey || p.id};
 }
 
-const existing = new Map<string,string>();
+const existing = new Set<string>();
 export const catalogues = Object.entries(maps).map(([map,{name,files}]) => {
   const features: {properties:Scene}[] = files.flatMap(file =>
     JSON.parse(readFileSync(`${process.cwd()}/public/seichi/${file}`, 'utf8')).features);
-  const shared = new Map<string,string>();
   const places = new Map<string, NonNullable<ReturnType<typeof publishedScene>>[]>();
   for (const {properties} of features) {
     const scene = publishedScene(properties,map);
     if (!scene) continue;
     const identity = scene.title + '\n' + scene.work;
     if (map === 'fumi-sakurazaka' && existing.has(identity)) {
-      shared.set(scene.title, existing.get(identity)!);
       continue;
     }
     const entries = places.get(scene.title) || [];
@@ -63,8 +105,8 @@ export const catalogues = Object.entries(maps).map(([map,{name,files}]) => {
   const spots = [...places.entries()].map(([title, scenes]) => {
     // Source row IDs can be renumbered on sync. Use the public name, scoped to this map.
     const slug = map + '-' + createHash('sha256').update(title).digest('hex').slice(0,16);
-    for (const scene of scenes) existing.set(title + '\n' + scene.work, '/seichi/spot/' + slug + '/');
+    for (const scene of scenes) existing.add(title + '\n' + scene.work);
     return { title, slug, scenes, href:'/seichi/spot/' + slug + '/' };
   });
-  return {map,name,spots,shared:[...shared],count:features.length};
+  return {map,name,spots,count:features.length};
 });

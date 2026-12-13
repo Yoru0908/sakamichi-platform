@@ -37,7 +37,6 @@ export const onRequest: PagesFunction = async ({ request, params, env }) => {
       .on('link[rel=canonical]',{element:e=>{e.setAttribute('href',meta.url);}})
       .on('script[type="application/ld+json"]',{element:e=>{e.setInnerContent(data,{html:true});}})
       .on('[data-blog-heading]',{element:e=>{e.setInnerContent(meta.heading);}})
-      .on('[data-blog-description]',{element:e=>{e.setInnerContent(meta.author + '　' + meta.date);}});
     for (const [field,value] of Object.entries({
       description:meta.description,'og:description':meta.description,'twitter:description':meta.description,
       'og:title':meta.title,'twitter:title':meta.title,'og:url':meta.url,'og:type':'article',

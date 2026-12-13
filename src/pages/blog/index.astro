@@ -7,15 +7,13 @@ import GeoPassGate from '@/components/shared/GeoPassGate';
 <BlogLayout>
   <GeoPassGate client:load />
   <BlogApp client:only="react">
-    <section slot="fallback" class="mx-auto max-w-5xl space-y-4 px-4 py-8">
-      <h1 data-blog-heading class="text-2xl font-bold">坂道成员博客中文翻译</h1>
-      <p data-blog-description>选择团体或成员，按日期查找博客。打开文章后，可切换中文翻译、日文原文和中日双语对照。</p>
-      <nav class="flex flex-wrap gap-4 underline">
-        <a href="/blog/#nogizaka">乃木坂46 博客</a>
-        <a href="/blog/#sakurazaka">櫻坂46 博客</a>
-        <a href="/blog/#hinatazaka">日向坂46 博客</a>
-      </nav>
-      <noscript>请启用 JavaScript 加载文章列表。</noscript>
+    <section slot="fallback" aria-busy="true" class="mx-auto max-w-[1200px] px-4 py-6">
+      <h1 class="sr-only" data-blog-heading>坂道成员博客中文翻译</h1>
+      <div role="status" class="flex justify-center py-20">
+        <span class="sr-only">正在加载博客</span>
+        <div class="size-7 rounded-full border-2 border-[var(--border-primary)] border-t-[var(--color-brand-nogi)] motion-safe:animate-spin"></div>
+      </div>
     </section>
   </BlogApp>
+  <noscript>请启用 JavaScript 阅读博客。<a href="/member/">成员名鉴</a></noscript>
 </BlogLayout>

@@ -9,5 +9,5 @@ export const publicPages = new Set([
   '/miguri/', '/miguri/history/', '/miguri/queue/', '/miguri-support/', '/repo/',
   '/tools/', '/tools/msg-generator/', '/tools/subtitle-merge/', '/seichi/',
   ...catalogues.flatMap(c => c.spots.map(p => p.href)),
-  ...Object.keys(maps).flatMap(slug => [`/seichi/${slug}/`, `/seichi/guide/${slug}/`]),
+  ...Object.keys(maps).map(slug => `/seichi/${slug}/`),
 ]);

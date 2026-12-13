@@ -217,15 +217,7 @@ const maps = [
       </div>
     </div>
 
-    <section class="mb-10">
-      <h2 class="mb-3 font-bold">ロケ地・出典・巡り方のガイド</h2>
-      <ul class="grid gap-3 text-sm sm:grid-cols-2">
-        {Object.entries(mapData).map(([slug, { name }]) => (
-          <li><a class="underline" href={`/seichi/guide/${slug}/`}>{name} 聖地巡礼ガイド</a></li>
-        ))}
-      </ul>
-      <p class="mt-4 text-sm">関連資料　<a class="underline" href="/seichi/fumi-sakurazaka/">欅坂46・櫻坂46 ロケ地マップ（fumi Diary 2号店）</a></p>
-    </section>
+    <a class="mb-6 inline-block text-xs text-[var(--text-secondary)] underline" href="/seichi/fumi-sakurazaka/">欅坂46・櫻坂46 ロケ地マップ（fumi Diary 2号店）</a>
 
     {/* 特点说明 */}
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[var(--border-primary)]">

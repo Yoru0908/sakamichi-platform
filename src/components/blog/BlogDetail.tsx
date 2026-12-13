@@ -237,11 +237,9 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 mx-auto" style={{ borderColor: 'var(--color-brand-nogi)' }} />
-          <p className="mt-4" style={{ color: 'var(--text-secondary)' }}>加载中...</p>
-        </div>
+      <div role="status" className="flex justify-center py-20">
+        <span className="sr-only">正在加载博客</span>
+        <div className="size-7 rounded-full border-2 border-[var(--border-primary)] border-t-[var(--color-brand-nogi)] motion-safe:animate-spin" />
       </div>
     );
   }

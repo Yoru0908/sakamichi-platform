@@ -161,17 +161,41 @@ async function publishPages() {
   assert.equal(git('remote','get-url','origin'),'https://github.com/Yoru0908/sakamichi-platform.git');
   const xml = await readFile('dist/sitemap.xml','utf8');
   const paths = [...xml.matchAll(/<loc>https:\/\/46log.com(\/[^<]*)<\/loc>/g)].map(m=>m[1])
-    .filter(path => /^\/(?:member(?:\/[a-z-]+)?|seichi(?:\/(?:guide|spot)\/[a-z0-9-]+)?|miguri\/history\/(?:singles|[a-z]+\/\d+[a-z]+))\/$/.test(path));
+    .filter(path => /^\/(?:member(?:\/[a-z-]+)?|seichi(?:\/(?:spot\/)?[a-z0-9-]+)?|miguri\/history\/(?:singles|[a-z]+\/\d+[a-z]+))\/$/.test(path));
   assert.ok(paths.length>100 && paths.length<15000);
   const files = new Set(['sitemap.xml']);
+  // Read the validated build, not the in-process map catalogue from before the sync.
+  const pages = new Map();
+  const directories = new Map();
   for (const path of paths) {
     const $ = load(await readFile('dist'+path+'index.html','utf8'));
     assert.equal($('link[rel=canonical]').attr('href'),'https://46log.com'+path);
-    assert.equal($('main script, main iframe, main object, main embed, main astro-island, main form').length,0);
-    $('main *').each((_,el)=>{
-      for (const key of Object.keys(el.attribs)) if (/^on/i.test(key)) $(el).removeAttr(key);
-    });
-    const page = {path, title:$('title').text(), description:$('meta[name=description]').attr('content'), main:$('main').html()};
+    const page = { path, title: $('title').text(), description: $('meta[name=description]').attr('content') };
+    const entry = $('[data-seichi-map]');
+    if (entry.length) {
+      // Group places by map. Never copy Astro island markup or asset hashes into Git.
+      const parent = '/seichi/' + entry.attr('data-seichi-map') + '/';
+      if (!directories.has(parent)) directories.set(parent, []);
+      const list = directories.get(parent);
+      if (path !== parent) {
+        const key = entry.attr('data-spot-key');
+        const name = entry.attr('data-spot-name');
+        assert.ok(key && name && path.startsWith('/seichi/spot/'));
+        list.push({ ...page, key, name });
+        continue;
+      }
+      page.places = list;
+    } else {
+      assert.equal($('main script, main iframe, main object, main embed, main astro-island, main form').length,0);
+      $('main *').each((_,el)=>{
+        for (const key of Object.keys(el.attribs)) if (/^on/i.test(key)) $(el).removeAttr(key);
+      });
+      page.main = $('main').html();
+    }
+    pages.set(path, page);
+  }
+  for (const parent of directories.keys()) assert.ok(pages.has(parent), parent);
+  for (const [path, page] of pages) {
     const file = path.slice(1,-1)+'.json';
     files.add(file);
     const target = join(published,file);

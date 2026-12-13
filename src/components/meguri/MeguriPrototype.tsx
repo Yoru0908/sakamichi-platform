@@ -762,15 +762,19 @@ export default function MeguriPrototype() {
 
   if (isLoading) {
     return (
-      <section className="mx-auto max-w-[1600px] space-y-3 px-4 py-8 text-sm text-[var(--text-secondary)]">
-        <h1 className="text-2xl font-bold text-[var(--text-primary)]">{tr('title')}</h1>
-        <p>{t('miguri.description', lang)}</p>
-        <nav className="flex flex-wrap gap-4 underline">
-          <a href="/miguri/history/">{mt('historyLink')}</a>
-          <a href="/miguri/queue/">{t('nav.miguri.queue', lang)}</a>
-          <a href="/miguri-support/">46log Miguri Sync</a>
-        </nav>
-        <p role="status">{tr('loading')}</p>
+      <section data-miguri-loading className="mx-auto max-w-[1600px] space-y-6 px-4 py-6 sm:px-6 lg:px-8" aria-busy="true">
+        <h1 className="sr-only">{tr('title')}</h1>
+        <span className="sr-only" role="status">{tr('loading')}</span>
+        <div aria-hidden="true" className="space-y-6 motion-safe:animate-pulse">
+          <div className="flex justify-between gap-4">
+            <div className="h-8 w-36 rounded-lg bg-[var(--bg-tertiary)]" />
+            <div className="h-8 w-24 rounded-lg bg-[var(--bg-tertiary)]" />
+          </div>
+          <div className="h-12 rounded-xl bg-[var(--bg-secondary)]" />
+          <div className="grid gap-4 md:grid-cols-3">
+            {[0, 1, 2].map(i => <div key={i} className="h-32 rounded-2xl bg-[var(--bg-secondary)]" />)}
+          </div>
+        </div>
       </section>
     );
   }
@@ -781,6 +785,7 @@ export default function MeguriPrototype() {
         <div className="flex items-center gap-2">
           <Sparkles size={16} className="text-[var(--text-tertiary)]" />
           <h1 className="text-2xl font-bold text-[var(--text-primary)]">{tr('title')}</h1>
+          <a href="/miguri/history/" className="ml-auto text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
         </div>
         {error ? <p className="text-sm text-rose-600">{error}</p> : null}
         <MiguriDashboard
