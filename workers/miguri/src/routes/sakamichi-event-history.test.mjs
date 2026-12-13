@@ -125,3 +125,24 @@ test('history pagination preserves all records and summary is for the full histo
   assert.equal(last.records.length, 4); assert.equal(last.nextOffset, null);
   assert.equal(new Set([...first.records, ...last.records].map(r => r.id)).size, 104);
 });
+
+test('ticket estimates span all pages, stay private and never overwrite recorded expenses', async () => {
+  const env = setup(), show = '10963_11:2026-04-11';
+  insert(env, 'a', show, '2026-04-11');
+  insert(env, 'a', '11565_14:2026-11-14', '2026-11-14');
+  insert(env, 'b', '10963_12:2026-04-12', '2026-04-12');
+  for (let i = 0; i < 101; i++) insert(env, 'a', i + ':2026-10-18');
+  const history = async () => (await (await handleGetSakamichiHistory(await request('a'), env, now)).json()).data;
+  const first = await history();
+  assert.ok(!first.records.some(r => r.id === show));
+  assert.equal(first.summary.totalYen, 0);
+  assert.equal(first.liveTickets.estimatedYen, 12000);
+  assert.equal(first.liveTickets.estimated, 1);
+  assert.equal((await memo(env, 'a', 'PATCH', { note: '', cost: { ticket: 0, travel: 501 }, expectedUpdatedAt: null }, show)).status, 200);
+  const after = await history();
+  assert.equal(after.summary.totalYen, 501);
+  assert.equal(after.liveTickets.estimatedYen, 0);
+  assert.equal(after.liveTickets.recorded, 1);
+  assert.equal(after.liveTickets.recordedYen, 0);
+  assert.equal(JSON.stringify(await (await ranking(env)).json()).includes('liveTickets'), false);
+});
