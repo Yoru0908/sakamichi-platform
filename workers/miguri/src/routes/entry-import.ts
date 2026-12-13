@@ -44,6 +44,9 @@ export type NormalizedImportRecord = MiguriImportRecord & {
   lapsedTickets: number;
 };
 
+// The extension keeps the original base36 slot hash, followed by a per-account, per-slot SHA-256.
+const SCOPED_MEETS = /^(fortunemeets:[a-z0-9]{2,14}):m2:[0-9a-f]{64}$/;
+const LEGACY_MEETS = /^fortunemeets:[a-z0-9]{2,14}$/;
 const GROUPS: MiguriImportGroup[] = ['nogizaka', 'hinatazaka', 'sakurazaka'];
 const MAX_TEXT_LENGTH = 200;
 const MAX_TICKETS = 999;
@@ -115,6 +118,8 @@ export function normalizeImportRecord(input: unknown): NormalizedImportRecord | 
   const sourceKey = rawSourceKey.startsWith(`${source}:`)
     ? rawSourceKey
     : `${source}:${rawSourceKey}`;
+
+  if (source === 'fortunemeets' && sourceKey.includes(':m2:') && !SCOPED_MEETS.test(sourceKey)) return null;
 
   if (typeof raw.member !== 'string') return null;
   const member = normalizeMemberName(raw.member);
@@ -423,7 +428,13 @@ async function loadImportedEntries(
 const LAPSED_SQL = `excluded.source = 'fortunemusic'
       AND excluded.applied_tickets = miguri_user_entries.applied_tickets
       AND excluded.won_tickets < miguri_user_entries.won_tickets`;
-export const UPSERT_ENTRY_SQL = `
+function upsertEntrySql(legacy: boolean) {
+  // A legacy client racing the first migration must not recreate the unscoped row.
+  const guard = legacy ? `WHERE NOT EXISTS (
+      SELECT 1 FROM miguri_user_entries
+      WHERE user_id = ? AND source_key >= ? AND source_key < ?
+    )` : 'WHERE 1';
+  return `
     INSERT INTO miguri_user_entries (
       id, user_id, event_slug, member_name, event_date, slot_number, tickets, status,
       source, source_key, category, venue, import_title, import_group,
@@ -431,8 +442,9 @@ export const UPSERT_ENTRY_SQL = `
       unit_price_yen, spend_yen, sign_lots, application_round, source_synced_at,
       rescue_tickets, rescue_won_tickets, lapsed_tickets
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+    ${guard}
     ON CONFLICT(user_id, source_key) WHERE source_key IS NOT NULL DO UPDATE SET
       event_slug = excluded.event_slug,
       member_name = excluded.member_name,
@@ -459,6 +471,18 @@ export const UPSERT_ENTRY_SQL = `
       rescue_won_tickets = CASE WHEN excluded.rescue_tickets IS NULL THEN miguri_user_entries.rescue_won_tickets ELSE excluded.rescue_won_tickets END,
       updated_at = datetime('now')
   `;
+}
+export const UPSERT_ENTRY_SQL = upsertEntrySql(false);
+const UPSERT_LEGACY_SQL = upsertEntrySql(true);
+
+// The old row had no owner within Meets. The first re-sync claims it in place so
+// local notes, the row ID and calendar references survive. Later accounts insert their own rows.
+const CLAIM_MEETS_SQL = `
+  UPDATE miguri_user_entries SET source_key = ?
+  WHERE user_id = ? AND source = 'fortunemeets' AND source_key = ?
+    AND NOT EXISTS (SELECT 1 FROM miguri_user_entries WHERE user_id = ? AND source_key = ?)
+`;
+const OLD_CLIENT_ERROR = 'Meets 已启用多账号同步，请更新至扩展 v1.1.24 或以上后重试。';
 
 export async function handleImportMiguriEntries(req: Request, env: Env): Promise<Response> {
   const userId = await getAuthUserId(req, env);
@@ -481,42 +505,70 @@ export async function handleImportMiguriEntries(req: Request, env: Env): Promise
   }
 
   const sourceKeys = records.map((record) => record.sourceKey);
+  const hasLegacy = sourceKeys.some(key => LEGACY_MEETS.test(key));
+  if (hasLegacy) {
+    const upgraded = sourceKeys.some(key => SCOPED_MEETS.test(key)) || await env.MIGURI_DB.prepare(`
+      SELECT 1 FROM miguri_user_entries WHERE user_id = ? AND source_key GLOB 'fortunemeets:*:m2:*' LIMIT 1
+    `).bind(userId).first();
+    if (upgraded) return error(OLD_CLIENT_ERROR, 409);
+  }
   const existingKeys = await findExistingSourceKeys(env, userId, sourceKeys);
   const resolvedEventSlugs = await resolveImportEventSlugs(env, records);
 
-  const statements = records.map((record) => env.MIGURI_DB.prepare(UPSERT_ENTRY_SQL).bind(
-    nanoid(),
-    userId,
-    resolvedEventSlugs.get(record.sourceKey) || '',
-    record.member,
-    record.date,
-    record.slot,
-    record.tickets,
-    record.status,
-    record.source,
-    record.sourceKey,
-    record.category,
-    record.venue,
-    record.title,
-    record.group,
-    record.appliedTickets,
-    record.wonTickets,
-    record.paidTickets,
-    record.unitPriceYen,
-    record.spendYen,
-    record.signLots,
-    record.applicationRound,
-    record.sourceSyncedAt,
-    record.rescueTickets,
-    record.rescueWonTickets,
-    record.lapsedTickets,
-  ));
+  const upsert = (record: NormalizedImportRecord) => {
+    const key = record.sourceKey;
+    const legacy = LEGACY_MEETS.test(key);
+    return env.MIGURI_DB.prepare(legacy ? UPSERT_LEGACY_SQL : UPSERT_ENTRY_SQL).bind(
+      nanoid(),
+      userId,
+      resolvedEventSlugs.get(record.sourceKey) || '',
+      record.member,
+      record.date,
+      record.slot,
+      record.tickets,
+      record.status,
+      record.source,
+      record.sourceKey,
+      record.category,
+      record.venue,
+      record.title,
+      record.group,
+      record.appliedTickets,
+      record.wonTickets,
+      record.paidTickets,
+      record.unitPriceYen,
+      record.spendYen,
+      record.signLots,
+      record.applicationRound,
+      record.sourceSyncedAt,
+      record.rescueTickets,
+      record.rescueWonTickets,
+      record.lapsedTickets,
+      ...(legacy ? [userId, key + ':m2:', key + ':m2;'] : []),
+    );
+  };
 
-  for (const statementChunk of chunk(statements, WRITE_CHUNK_SIZE)) {
-    await env.MIGURI_DB.batch(statementChunk);
+  for (const group of chunk(records, WRITE_CHUNK_SIZE)) {
+    const statements = [];
+    const claims = new Map<number, string>();
+    for (const record of group) {
+      const key = record.sourceKey;
+      const base = SCOPED_MEETS.exec(key)?.[1];
+      if (base && !existingKeys.has(key)) {
+        claims.set(statements.length, key);
+        statements.push(env.MIGURI_DB.prepare(CLAIM_MEETS_SQL).bind(key, userId, base, userId, key));
+      }
+      statements.push(upsert(record));
+    }
+    // Each claim and its upsert must be in the same D1 transaction.
+    const results = await env.MIGURI_DB.batch(statements);
+    for (const [index, key] of claims) {
+      if (results[index].meta.changes) existingKeys.add(key);
+    }
   }
 
   const entries = await loadImportedEntries(env, userId, sourceKeys);
+  if (hasLegacy && entries.length !== records.length) return error(OLD_CLIENT_ERROR, 409);
   const affectedIds = entries.map((entry: any) => entry.id);
   try {
     await syncMiguriEntriesToGoogleCalendar(env, userId, affectedIds);
