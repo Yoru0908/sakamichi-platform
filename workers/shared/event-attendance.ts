@@ -9,7 +9,7 @@ export interface EventHistoryRecord extends EventMemoData {
 }
 export interface EventPublicProfile { public: boolean; name: string }
 export interface AttendanceSummary { records: number; attendedDays: number; attendedEvents: number; plannedDays: number; plannedEvents: number; costRecorded: number; totalYen: number }
-export interface EventHistoryPayload { records: EventHistoryRecord[]; summary: AttendanceSummary; nextOffset: number | null }
+export interface EventHistoryPayload { liveTickets?: import('./live-tickets.ts').LiveTicketSummary; records: EventHistoryRecord[]; summary: AttendanceSummary; nextOffset: number | null }
 export interface EventRankingEntry { rank: number; name: string; days: number; events: number }
 export const attendanceToday = (now = new Date()) => new Date(now.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
 export const attendanceStatus = (date: string, today = attendanceToday()) => date > today ? 'planned' as const : 'attended' as const;

@@ -3,6 +3,7 @@
 // year through the SAKA46LOG service binding with a read-only token and caches it at the edge. Fields are listed explicitly:
 // 坂ログ's attendee counts are its own users' data. Marks are 46log accounts' (miguri D1 sakamichi_event_marks, migration 014).
 
+import { summarizeLiveTickets } from '../../../shared/live-tickets.ts';
 import { attendanceToday, summarizeAttendance, validateEventMemo, validateEventProfile, type EventMemoData } from '../../../shared/event-attendance.ts';
 import type { Env } from '../types.ts';
 import { error, json } from '../utils/response.ts';
@@ -153,12 +154,18 @@ export async function handleGetSakamichiHistory(req: Request, env: Env, now = ne
   const rows = await env.MIGURI_DB.prepare(`SELECT m.event_id,m.grp,m.date,m.title,m.created_at,n.note,n.cost,n.updated_at
     FROM sakamichi_event_marks m LEFT JOIN sakamichi_event_memos n ON n.user_id=m.user_id AND n.event_id=m.event_id
     WHERE m.user_id=? ORDER BY m.date DESC,m.event_id LIMIT 101 OFFSET ?`).bind(userId, offset).all<Row>();
-  const summaryRows = await env.MIGURI_DB.prepare(`SELECT m.event_id,m.date,n.cost FROM sakamichi_event_marks m
+  const summaryRows = await env.MIGURI_DB.prepare(`SELECT m.event_id,m.grp,m.date,m.title,n.cost FROM sakamichi_event_marks m
     LEFT JOIN sakamichi_event_memos n ON n.user_id=m.user_id AND n.event_id=m.event_id WHERE m.user_id=?`)
-    .bind(userId).all<{ event_id: string; date: string; cost: string | null }>();
+    .bind(userId).all<Pick<Row, 'event_id' | 'grp' | 'date' | 'title' | 'cost'>>();
+  const today = attendanceToday(now);
+  const marks = summaryRows.results.map(r => ({
+    id: r.event_id, grp: r.grp, date: r.date, title: r.title,
+    cost: readMemo({ note: '', cost: r.cost, updated_at: null }).cost,
+  }));
   return json({ success: true, data: {
     records: rows.results.slice(0, 100).map(r => ({ id: r.event_id, grp: r.grp, date: r.date, title: r.title, markedAt: r.created_at, updatedAt: r.updated_at, sourceStatus: 'saved-snapshot', ...readMemo(r) })),
-    summary: summarizeAttendance(summaryRows.results.map(r => ({ id: r.event_id, date: r.date, cost: readMemo({ note: '', cost: r.cost, updated_at: null }).cost })), attendanceToday(now)),
+    summary: summarizeAttendance(marks, today),
+    liveTickets: summarizeLiveTickets(marks, today),
     nextOffset: rows.results.length > 100 ? offset + 100 : null,
   } }, 200, privateHeaders);
 }

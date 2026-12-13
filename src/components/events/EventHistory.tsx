@@ -5,9 +5,30 @@ import { useLanguage } from '@/i18n/use-language';
 import { historyTranslator } from '@/i18n/events-history';
 import { getSakamichiHistory, setSakamichiEventMark } from '@/utils/auth-api';
 import { attendanceStatus, attendanceToday, eventCostTotal, type EventHistoryPayload, type EventMemoData } from '../../../workers/shared/event-attendance';
+import { liveTicket, updateLiveTickets, type LiveTicketSummary } from '../../../workers/shared/live-tickets';
 import EventMemo from './EventMemo';
 import EventRanking from './EventRanking';
 import './events-history.css';
+
+type Translate = ReturnType<typeof historyTranslator>;
+
+function ConcertSpend({ total, tr }: { total: LiveTicketSummary; tr: Translate }) {
+  const { recorded, recordedYen, estimated, estimatedYen, unknown } = total;
+  if (!(recorded || estimated || unknown)) return null;
+  return <section className="event-live-spend" aria-label={tr('liveTickets')}>
+    <h2>{tr('liveTickets')} <strong>{recorded || estimated ? `${estimated ? '≈ ' : ''}¥${(recordedYen + estimatedYen).toLocaleString()}` : '—'}</strong></h2>
+    <p className="text-sm">{tr('liveBreakdown', { a: recorded, paid: recordedYen.toLocaleString(), b: estimated, estimate: estimatedYen.toLocaleString(), c: unknown })}</p>
+    <p className="event-history-hint">{tr('ticketBasis')}</p>
+  </section>;
+}
+
+function TicketLine({ ticket, tr }: { ticket: ReturnType<typeof liveTicket>; tr: Translate }) {
+  if (!ticket) return null;
+  return <p className="event-history-hint mt-2">
+    {ticket.kind === 'unknown' ? tr('ticketMissing') : tr(ticket.kind === 'estimate' ? 'ticketEstimate' : 'ticketRecorded', { yen: ticket.yen.toLocaleString() })}
+    {ticket.kind === 'estimate' && <> · <a className="underline" href={ticket.url} rel="noreferrer" target="_blank">{tr('ticketSource')}</a></>}
+  </p>;
+}
 
 type View = 'records' | 'ranking';
 const viewFromUrl = (): View => new URLSearchParams(window.location.search).get('view') === 'ranking' ? 'ranking' : 'records';
@@ -47,7 +68,9 @@ export default function EventHistory() {
     if (!prev) return prev;
     const old = prev.records.find(r => r.id === id);
     if (!old) return prev;
-    return { ...prev, records: prev.records.map(r => r.id === id ? { ...r, ...memo } : r), summary: { ...prev.summary,
+    return { ...prev,
+      liveTickets: prev.liveTickets && updateLiveTickets(prev.liveTickets, old, { ...old, ...memo }),
+      records: prev.records.map(r => r.id === id ? { ...r, ...memo } : r), summary: { ...prev.summary,
       totalYen: prev.summary.totalYen + eventCostTotal(memo.cost) - eventCostTotal(old.cost),
       costRecorded: prev.summary.costRecorded + Number(Object.keys(memo.cost).length > 0) - Number(Object.keys(old.cost).length > 0) } };
   });
@@ -80,11 +103,13 @@ export default function EventHistory() {
           <div><span className="event-history-hint">{tr('recordedCosts')}</span><strong>{payload.summary.costRecorded ? `¥${payload.summary.totalYen.toLocaleString()}` : '—'}</strong></div>
         </div>
         <p className="event-history-hint">{tr('dayDefinition')}</p><p className="event-history-hint">{tr('costCoverage', { n: payload.summary.costRecorded })}</p>
+        {payload.liveTickets && <ConcertSpend total={payload.liveTickets} tr={tr} />}
         <p className="event-history-hint mt-2">{tr('snapshot')}</p>
         {!payload.records.length && <p className="my-8">{tr('empty')}</p>}
         {payload.records.map(record => <article key={record.id} className="event-history-ticket" data-history-record={record.id}>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]"><time dateTime={record.date}>{record.date}</time><span>{record.grp === 'nogizaka' ? '乃木坂46' : record.grp === 'sakurazaka' ? '櫻坂46' : '日向坂46'} · {tr(attendanceStatus(record.date, attendanceToday()))}</span></div>
           <h2 className="mt-2 font-bold">{record.title}</h2>
+          {payload.liveTickets && <TicketLine ticket={liveTicket(record, payload.liveTickets.asOf)} tr={tr} />}
           <div className="mt-3 flex flex-wrap items-center gap-4 text-xs"><a className="underline" href={`/events?event=${encodeURIComponent(record.id)}`}>{tr('detail')}</a><button type="button" className="event-history-button" onClick={() => void remove(record.id)} disabled={busy}>{tr('remove')}</button></div>
           <details onToggle={event => { if (event.currentTarget.open) setOpened(prev => new Set([...prev, record.id])); }}><summary>{tr('memo')}{Object.keys(record.cost).length ? ` · ¥${eventCostTotal(record.cost).toLocaleString()}` : ''}</summary>{opened.has(record.id) && <EventMemo eventId={record.id} marked onSaved={memo => saved(record.id, memo)} />}</details>
         </article>)}

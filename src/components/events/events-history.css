@@ -22,3 +22,6 @@
 .event-history-table td,.event-history-table th { text-align:left; padding:.75rem .35rem; border-bottom:1px solid var(--border-primary); overflow-wrap:anywhere; }
 .event-history-table td:nth-child(2) { max-width:12rem; }
 @media(min-width:640px) { .event-cost-grid { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+.event-live-spend { display:grid; gap:.35rem; border-block:1px solid var(--border-primary); padding-block:1rem; margin-block:1rem; font-variant-numeric:tabular-nums; text-wrap:pretty; }
+.event-live-spend h2 { display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem 1rem; font-size:.95rem; font-weight:600; }
+.event-live-spend strong { font-size:1.4rem; letter-spacing:-.025em; }

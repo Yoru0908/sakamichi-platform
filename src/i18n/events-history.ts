@@ -1,6 +1,9 @@
 import type { Language } from '@/stores/language';
 export const eventsHistoryMessages = {
   zh: {
+    liveTickets: 'LIVE 门票', liveBreakdown: '已填 {a} 场 ¥{paid}　·　估算 {b} 场 ¥{estimate}　·　缺票价 {c} 场',
+    ticketBasis: '每条已参加的演出记录按一张普通票估算，不含手续费。填写门票实付后会替换估算，含 0 日元。上方已记录费用只统计手填金额。',
+    ticketEstimate: '普通票估算 ¥{yen}', ticketRecorded: '门票已填 ¥{yen}', ticketMissing: '缺票价，未计入门票金额', ticketSource: '官方票价',
     history: '我的活动履历', ranking: '参与排名', events: '活动一览', description: '记录计划、参与经历与属于自己的感想。',
     login: '登录后查看自己的活动记录。', signIn: '登录', loading: '读取中…', retry: '重试', loadError: '暂时无法读取，请重试。',
     empty: '还没有活动记录。可从活动一览添加计划或参与记录。', planned: '计划参加', attended: '已参与',
@@ -22,6 +25,9 @@ export const eventsHistoryMessages = {
     nameInvalid: '公开时请填写 1–40 字显示名。', noCosts: '未记录费用',
   },
   ja: {
+    liveTickets: 'ライブのチケット代', liveBreakdown: '入力済み {a} 件 ¥{paid}　·　推定 {b} 件 ¥{estimate}　·　料金不明 {c} 件',
+    ticketBasis: '参加済みの公演記録ごとに通常券1枚で推定します。手数料は含みません。0円を含め、入力したチケット代を優先します。上の記録済み費用には推定額を含みません。',
+    ticketEstimate: '通常券の推定額 ¥{yen}', ticketRecorded: 'チケット代入力済み ¥{yen}', ticketMissing: '料金不明のため集計対象外', ticketSource: '公式料金',
     history: '自分の参加履歴', ranking: '参加ランキング', events: 'イベント一覧', description: '参加予定、思い出、自分だけの感想を残せます。',
     login: 'ログインして自分の記録を確認できます。', signIn: 'ログイン', loading: '読み込み中…', retry: '再試行', loadError: '読み込めませんでした。再試行してください。',
     empty: '参加記録はまだありません。イベント一覧から予定や参加した日を追加できます。', planned: '行く予定', attended: '参加した',
@@ -43,6 +49,9 @@ export const eventsHistoryMessages = {
     nameInvalid: '公開する場合は1〜40文字の表示名を入力してください。', noCosts: '費用未記録',
   },
   en: {
+    liveTickets: 'Concert tickets', liveBreakdown: 'Entered {a} · ¥{paid}　/　Estimated {b} · ¥{estimate}　/　Unpriced {c}',
+    ticketBasis: 'One standard ticket per attended concert record, excluding fees. Your entry, including ¥0, replaces the estimate. Recorded costs above only include your entries.',
+    ticketEstimate: 'Standard ticket estimate ¥{yen}', ticketRecorded: 'Ticket entered ¥{yen}', ticketMissing: 'Price unknown, excluded from ticket total', ticketSource: 'Official prices',
     history: 'My event history', ranking: 'Attendance ranking', events: 'Events', description: 'Keep your plans, memories and private notes together.',
     login: 'Sign in to view your own event records.', signIn: 'Sign in', loading: 'Loading…', retry: 'Retry', loadError: 'Could not load this data. Please retry.',
     empty: 'No event records yet. Add plans or attendance from the event list.', planned: 'Planned', attended: 'Attended',
