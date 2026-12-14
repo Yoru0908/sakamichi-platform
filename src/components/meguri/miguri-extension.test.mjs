@@ -608,11 +608,11 @@ test("Meets API accepts three-group campaign discovery from the official tab", a
 });
 
 test("Dashboard presents extension sync and removes legacy compatibility import", () => {
-  assert.match(dashboardSource, /修复版 ZIP · v1\.1\.25/);
-  assert.match(dashboardSource, /MIN_RECOMMENDED_EXTENSION_VERSION = \[1, 1, 24\]/);
+  assert.match(dashboardSource, /修复版 ZIP · v1\.1\.29\.3/);
+  assert.match(dashboardSource, /MIN_RECOMMENDED_EXTENSION_VERSION = \[1, 1, 29, 3\]/);
   assert.match(dashboardSource, /安装最新版同步扩展/);
   assert.match(dashboardSource, /当前版本需要更新/);
-  assert.match(dashboardSource, /v1\.1\.25 支持多个 Meets 账号/);
+  assert.match(dashboardSource, /v1\.1\.29\.3 支持多个 Meets 账号/);
   assert.match(dashboardSource, /extensionNeedsUpdate/);
   assert.match(dashboardSource, /startShop\(shop, lang\)/);
   assert.match(dashboardSource, /櫻坂46 GOODS · Plus Member/);
@@ -620,15 +620,15 @@ test("Dashboard presents extension sync and removes legacy compatibility import"
   assert.match(dashboardSource, /同步周边与 FC/);
   assert.match(dashboardSource, /kdfpdlijajcjianjpffgnmodnmigckdh/);
   assert.match(dashboardSource, /从 Chrome Web Store 安装/);
-  assert.match(dashboardSource, /下载 v1\.1\.25 ZIP/);
+  assert.match(dashboardSource, /下载 v1\.1\.29\.3 ZIP/);
   assert.match(dashboardSource, /单轮超过 10/);
   assert.match(dashboardSource, /downloads\/46log-miguri-sync\.zip/);
-  assert.match(supportSource, /修复版 ZIP · v1\.1\.25/);
+  assert.match(supportSource, /修复版 ZIP · v1\.1\.29\.3/);
   assert.match(supportSource, /App Pay 可选同步与 Meets 多账号同步/);
   assert.match(supportSource, /若 Chrome Web Store 版本低于/);
-  assert.match(supportSource, /下载 v1\.1\.25 ZIP/);
+  assert.match(supportSource, /下载 v1\.1\.29\.3 ZIP/);
   assert.match(supportSource, /加载已解压的扩展程序/);
-  assert.match(supportSource, /zip\?v=1\.1\.25/);
+  assert.match(supportSource, /zip\?v=1\.1\.29\.3/);
   assert.match(supportSource, /kdfpdlijajcjianjpffgnmodnmigckdh/);
   assert.doesNotMatch(supportSource, /等待更新/);
   assert.match(dashboardSource, /一键同步 Music \+ Meets/);

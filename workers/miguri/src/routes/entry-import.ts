@@ -487,7 +487,9 @@ function upsertEntrySql(legacy: boolean, checked = false) {
     -- Never let a legacy extension / missing page erase evidence from a successful check.
     ${checked ? '' : `WHERE excluded.source <> 'fortunemusic'
       OR excluded.lapsed_tickets > 0 OR excluded.paid_tickets > 0
-      OR (miguri_user_entries.paid_tickets = 0 AND miguri_user_entries.lapsed_tickets = 0)`}
+      OR (miguri_user_entries.paid_tickets = 0 AND miguri_user_entries.lapsed_tickets = 0
+          AND (miguri_user_entries.spend_yen = 0 OR excluded.won_tickets <> miguri_user_entries.won_tickets
+             OR excluded.applied_tickets <> miguri_user_entries.applied_tickets))`}
   `;
 }
 export const UPSERT_CHECKED_MUSIC_SQL = upsertEntrySql(false, true);

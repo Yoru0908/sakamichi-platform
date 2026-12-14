@@ -109,3 +109,13 @@ test('personal calendar uses the reconciled quantity, including partial cancella
   save(db,music({musicChecked:true,musicCancelledTickets:3}));
   assert.equal(check(),0);
 });
+
+test('missing evidence preserves a legacy estimate until a verified date shows zero actual holdings',()=>{
+ const db=database();
+ save(db,music());
+ db.exec('UPDATE miguri_user_entries SET spend_yen=3600');
+ assert.equal(save(db,music()).spend,3600);
+ const absent=save(db,music({musicChecked:true}));
+ assert.deepEqual({...absent},{won:3,lapsed:0,status:'won',spend:0});
+ assert.equal(save(db,music({musicChecked:true,paidTickets:3})).spend,3600);
+});

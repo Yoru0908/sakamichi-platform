@@ -35,6 +35,7 @@ test('an old win with a forecast and no verified payment is neither paid nor can
   const dashboard=aggregateMiguriDashboard([row('legacy',1,4,0)]);
   assert.equal(dashboard.totalHeld,0);
   assert.equal(dashboard.unverifiedMusic,4);
+  assert.equal(dashboard.legacyMusic,4);
   assert.equal(dashboard.totalLapsed,0);
   assert.equal(dashboard.winRate,4/5);
   assert.equal(dashboard.totalPaidSpendYen,0);

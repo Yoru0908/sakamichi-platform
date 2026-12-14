@@ -572,6 +572,8 @@ export function aggregateMiguriDashboard(
   const totalHeld = eligibleResults.reduce((sum, entry) => sum + heldOf(entry), 0);
   const unverifiedMusic = eligibleResults.reduce((sum, entry) => entry.source === 'fortunemusic'
     ? sum + Math.max(0, lotteryResultCounts(entry).won - (entry.lapsedTickets || 0) - heldOf(entry)) : sum, 0);
+  const legacyMusic = eligibleResults.reduce((n, e) => e.source === 'fortunemusic' &&
+    !e.paidTickets && (e.spendYen ?? 0) > 0 ? n + Math.max(0, lotteryResultCounts(e).won - (e.lapsedTickets || 0)) : n, 0);
   const totalPaidSpendYen = Array.from(categorySpend.values()).reduce((sum, value) => sum + value, 0);
   const memberBreakdown = buildBreakdown(memberTickets, memberSpend);
   const categoryBreakdown = buildBreakdown(categoryTickets, categorySpend);
@@ -607,7 +609,7 @@ export function aggregateMiguriDashboard(
     totalApplied,
     totalWon,
     totalHeld,
-    unverifiedMusic,
+    unverifiedMusic, legacyMusic,
     memberTickets,
     totalLapsed,
     winRate: totalApplied > 0 ? totalWon / totalApplied : 0,
