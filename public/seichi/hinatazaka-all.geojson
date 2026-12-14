@@ -154384,6 +154384,61 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.702743,
+          35.6452901
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:cff602e31dac5d2c7303",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:cff602e31dac5d2c7303",
+        "name": "目黒家発祥の地北側の斜面上",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "目黒家発祥の地北側の斜面上",
+        "sceneNote": "2017.03.09発売「BOMB」2017年4月号の加藤史帆、齊藤京子、佐々木美玲のグラビア撮影場所。（崖下からの撮影のため、背景のデジタルゲートビルの上層階のみが確認できる。）",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiAfTsBQuqjV2aj2IVPDEV5RAmg9uGHIhKEHOLqn9o9xRDwqo0K6k4NyaZSjiPCasJ1x2IOvi4-popNArfuQ8GASM2phZpyb4nyHzZlarFAZmFpT0GhIGrx9XOl8lcTeFhgmRJGD2esN4RTEeolOlrF5H-MYaWNj2H_uX1KY465vpf1EkdJ_DlN7LY2CKh23O2wgtCv06MedvPMMeP91fUVYs5qeAzUXPayRKl_dRTAkZRSHfdilGcO_9M%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "目黒家発祥の地北側の斜面上",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.6763,
           35.6691
         ]
@@ -178701,6 +178756,71 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "足利織姫神社",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.711873,
+          35.5621337
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:4179027c14dc88f8815a",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:4179027c14dc88f8815a",
+        "name": "東京蒲田文化会館",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "東京蒲田文化会館",
+        "sceneNote": "2025.07.31発売「グラビアチャンピオン」vol.9宮地すみれソログラビア撮影場所 （かつてあった映画館は撮影当時すでに閉館していた。）",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhiUMe4krDh4EBC5kKhLmE3_32r93l28NfOcQm_Mq6tbdyXQNtOi1mqUhazhavxB4g8toUa4YIYLeT4P7xfIMjoHsXDlIJkn029P4IeePwto_DRAn7DRTlnKKhiJAVWgKX8YvvKFb0KlpNAatFiwgdKFFOcoe1lz7d5g-bSEWL6qQBHDdrOW8QhxlcpBMYO9WS8CcvTuM7L2nQ9G-7NBJW_gYEk2YCg3D87SIE144JB5og0DD_0BwlOey4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjNTUe2bp_9Cb1sXS3mPShjJD9-ggHn58lciB1ZDWMy9vg0BAwfCDWb1S9UG-nWNwrVOXJhXa1XJTlzTUK25u5_eIIBXhkll9oaTvVff43fnzoYrp_Vaa4oyrddE2KhAgh1BywPrqLoGL8XIehq4Gguuc7awexAUCp8cCcCVKREtTGyLzkuGW8ocghrcNvTI32o6KIh7yrRfhSg4t8i1ADSVoMSOn8u5XwIkDuFdcaYrlOPXnp4akZ0_LQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjxPUuZPQOEn7gDaEaNWb2vUS8E7jcl5rkLgTT9hDyz78uy7cgJrLOst2gdmYU2gYP4U0-B2ZPD1awwrEQ8pnHjRTQS3F9jdWT8AgWi0Z41oXUVFP1R67bJpoi7Z-YBBrMYkNNXGyNU88ODmjxNdZwiBP3KOv6VrUg0jyvHSsfkjpQFDTMzvYKibZDKugzzxEL3yXG6dqTDslWsBvaRk0BtvDzRNoGkwg6Ho8Li9z8QZlSYpVNvxZfEFBY%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgBun8eW5U3ZTauvgMw9at4Sb2oGoxI9dMS8vLlKC5SnlfJUI21UYrRvqWLlYkTHnAReEUySl5Sn9-973ZEY21y3S83QzRXkOpzTXgslcnfJHNuiwc6uqokJwPQ9UQacttP0Njp-0Spyig9yKCAjoZE6-zXK7peNVOVj0NHO_M2RWJEfZymoft_nCYYEgGTi21-Duc-7XW1GwlGLrjKuqm_oVJulcDrszuPrPLKoszY8ExGNtZPSdCQ1Bs%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhq_c6ippEqWb13xDdVYY14mnCJ2-L4YrnGfeUSZ5MmhJ8WpiunugzFhKxg6DThXAXWoazQqNERWxGxEVBM2-dCkvxGAkMqurtKFR3gmjshUgHtZw-wLoq2LlsBp1TYa82rxKe3-zDeGrLs5_wgPhpBlBw4FOtjtC8IVGz_En7WT3vDKetnNQ1z4A0eGHcXjggxvRtRa1T2HSWDmVJ-1Z0D6G5lJXOPZ5whWvqaupiJTkgaQcN6_B-CxbI%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhHGhziwvYu_rejGYcaAm8GZINCy4kxc-obbLMjVguwGfiYYriq1FjAV7JFXJVXTrfM1J3BUXh3_tEvoEKZbzspkPBXCub9vBJZJz9ku8MRdxYmfFsv4q40XnfAP1tHWtzIxDE_hN765tBV0mM0vGelL9KXq-UePy6AGMJA4VwRf0d-oaeCA6bjhk9AjrJ2lasFXA7rRVglNf6B0R3pX2JWH-wAv_aKC92Ft6KsaYHR4eskXtRHQRFrCdg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg_z2MUau3yQijj-H0C2Gvkz5eD98YLDGt5kH8Wg98mFvWx9I3-ulvWL31XQRQJxl_Evo9gEezuk_ZIrgFb3tFVGDQTT69_unpyJN_5Pl5msv8NORt08PYryNmr6pNGRzTeS3SwbEGo9H1_Rpk8WdwO_u_gGufb-gX-vh18CSyOExvnF3vrDtPxpEzuutTwITfedcMTmACg3bodf_bqb_cFSmrkeZihlEqE3xEQ5XaqOhMuoZNHabBWWAQ%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiVIVz3LN4bcwUJAxsVazq0z2z7EkB07A1fVOL3qzYU0589KEStdVmg0BINDgk4b7d6saZFRR70GhOq18os80sCKhQtPdjRRpsybOgpAlt6G8_qnZtFRznCVO0FLdu_HpCGw8xfOcYx-nvSs0hH26usxapmjadcX-aMFIYmgYDK2bK5yxvkKEMjpC3sm5B_hPhk7iinnpxJLjpLRjTRiaBAHaYx8brfBR1ln5tmbrdM1b3wc-udZNENJUA%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjtyVNLS6rjDOvMI7qKPGscWZ8iGQLC7l3Wp2aui33Ij5o4c2qaYbz0O0IaIziJXgRYUT62zoeGytdA3M3PnkW4KqHxVca8qT3oIbOezqpfd4bp1Yj398z1V5v-A_qwnPapOv5YMdbI5BG1tUVYAp-GqtvlVYf8tnX09HZ3DNEdPQr-K9GnElZXak7pZjVGoj4tAR4rSZ8kU6_tl4_DGbWbW_fLjpCIOyB-nSBj1pZ3Km9GC9QNescIXbU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZicNrkHgqPMQY-PydJh4t4l18pbu8acJ_MrXh_DIrRP42zbw_i9L-XucydjkdUfG61R6ZB3-nyYqD4jPQU9sr2msunwJMuUbRgptcdz-d3ze2OpdW2sNWORNjfbnCTT1ooDSCH6ep2LoNfePq9UllMjcX1AwTgLP9Mo03NXe0gnT8NQDyG0xhNYJUGpfmhHV0ewg4tcZ-mCnIh8BcAC7Bi0SAcHs4ufGfQC0n5xWFcCjyz_6lZLz76HptM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZj0vx0287kw-DMRHdjinAAx4nSGAIT8y4mMdhJ9EKgn8VrLd_ea147wmZxkvpTHLEQTZkI7-a-FBHHkSfRs6b8yABknt2D4RBpeSb5dpkj_8wZawo_hV3QTuAF0OPaN4eaUUmoSjudptXO0-oWMBzeBtBgKcv0XRIoIph0jvkH2HJAa7tBehrsxSzE_6lyFPyNxO1FHTi5bshgrOa7uAzotidsSUAYaqhWmHkiNcJi_vssFdT-Zq1sipPI%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "東京蒲田文化会館",
           "group": "日向坂46"
         },
         "classification": {
@@ -217606,6 +217726,61 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "(株)Smolt",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7115406,
+          35.5623557
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c4193b4b130a40003e16",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c4193b4b130a40003e16",
+        "name": "コインパーク 蒲田第６付近",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "コインパーク 蒲田第６付近",
+        "sceneNote": "2025.07.31発売「グラビアチャンピオン」vol.9宮地すみれソログラビア撮影場所",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZitbFSBD9QWdmmIMBQA5ya8oHjkjfaEjAW7tYYz1m32mAIp_tjk4OYod5zIbGTONmyFk0mXM4FwSBufkzYMFVS9WKvS4oDG75ighvRiO79iriDfcGDzm1tD_2mUjViIVd9SQG-oZELHs38T10IQprAyo4XLczRgQa2agRaA7GrYxT52eQMMTNwzUGp78oFOfJMQh_Mg7r6g6a4QcDusXW_DIyBTyjvdjbBiLNfa45rYJcvXa-0HX7ayEks%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "コインパーク 蒲田第６付近",
           "group": "日向坂46"
         },
         "classification": {
@@ -260680,126 +260855,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.711873,
-          35.5621337
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:4179027c14dc88f8815a",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:4179027c14dc88f8815a",
-        "name": "東京蒲田文化会館",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "東京蒲田文化会館",
-        "sceneNote": "「グラビアチャンピオン」vol.9宮地すみれソログラビア撮影場所 （かつてあった映画館は撮影当時すでに閉館していた。）",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhiUMe4krDh4EBC5kKhLmE3_32r93l28NfOcQm_Mq6tbdyXQNtOi1mqUhazhavxB4g8toUa4YIYLeT4P7xfIMjoHsXDlIJkn029P4IeePwto_DRAn7DRTlnKKhiJAVWgKX8YvvKFb0KlpNAatFiwgdKFFOcoe1lz7d5g-bSEWL6qQBHDdrOW8QhxlcpBMYO9WS8CcvTuM7L2nQ9G-7NBJW_gYEk2YCg3D87SIE144JB5og0DD_0BwlOey4%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjNTUe2bp_9Cb1sXS3mPShjJD9-ggHn58lciB1ZDWMy9vg0BAwfCDWb1S9UG-nWNwrVOXJhXa1XJTlzTUK25u5_eIIBXhkll9oaTvVff43fnzoYrp_Vaa4oyrddE2KhAgh1BywPrqLoGL8XIehq4Gguuc7awexAUCp8cCcCVKREtTGyLzkuGW8ocghrcNvTI32o6KIh7yrRfhSg4t8i1ADSVoMSOn8u5XwIkDuFdcaYrlOPXnp4akZ0_LQ%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjxPUuZPQOEn7gDaEaNWb2vUS8E7jcl5rkLgTT9hDyz78uy7cgJrLOst2gdmYU2gYP4U0-B2ZPD1awwrEQ8pnHjRTQS3F9jdWT8AgWi0Z41oXUVFP1R67bJpoi7Z-YBBrMYkNNXGyNU88ODmjxNdZwiBP3KOv6VrUg0jyvHSsfkjpQFDTMzvYKibZDKugzzxEL3yXG6dqTDslWsBvaRk0BtvDzRNoGkwg6Ho8Li9z8QZlSYpVNvxZfEFBY%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgBun8eW5U3ZTauvgMw9at4Sb2oGoxI9dMS8vLlKC5SnlfJUI21UYrRvqWLlYkTHnAReEUySl5Sn9-973ZEY21y3S83QzRXkOpzTXgslcnfJHNuiwc6uqokJwPQ9UQacttP0Njp-0Spyig9yKCAjoZE6-zXK7peNVOVj0NHO_M2RWJEfZymoft_nCYYEgGTi21-Duc-7XW1GwlGLrjKuqm_oVJulcDrszuPrPLKoszY8ExGNtZPSdCQ1Bs%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhq_c6ippEqWb13xDdVYY14mnCJ2-L4YrnGfeUSZ5MmhJ8WpiunugzFhKxg6DThXAXWoazQqNERWxGxEVBM2-dCkvxGAkMqurtKFR3gmjshUgHtZw-wLoq2LlsBp1TYa82rxKe3-zDeGrLs5_wgPhpBlBw4FOtjtC8IVGz_En7WT3vDKetnNQ1z4A0eGHcXjggxvRtRa1T2HSWDmVJ-1Z0D6G5lJXOPZ5whWvqaupiJTkgaQcN6_B-CxbI%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhHGhziwvYu_rejGYcaAm8GZINCy4kxc-obbLMjVguwGfiYYriq1FjAV7JFXJVXTrfM1J3BUXh3_tEvoEKZbzspkPBXCub9vBJZJz9ku8MRdxYmfFsv4q40XnfAP1tHWtzIxDE_hN765tBV0mM0vGelL9KXq-UePy6AGMJA4VwRf0d-oaeCA6bjhk9AjrJ2lasFXA7rRVglNf6B0R3pX2JWH-wAv_aKC92Ft6KsaYHR4eskXtRHQRFrCdg%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZg_z2MUau3yQijj-H0C2Gvkz5eD98YLDGt5kH8Wg98mFvWx9I3-ulvWL31XQRQJxl_Evo9gEezuk_ZIrgFb3tFVGDQTT69_unpyJN_5Pl5msv8NORt08PYryNmr6pNGRzTeS3SwbEGo9H1_Rpk8WdwO_u_gGufb-gX-vh18CSyOExvnF3vrDtPxpEzuutTwITfedcMTmACg3bodf_bqb_cFSmrkeZihlEqE3xEQ5XaqOhMuoZNHabBWWAQ%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiVIVz3LN4bcwUJAxsVazq0z2z7EkB07A1fVOL3qzYU0589KEStdVmg0BINDgk4b7d6saZFRR70GhOq18os80sCKhQtPdjRRpsybOgpAlt6G8_qnZtFRznCVO0FLdu_HpCGw8xfOcYx-nvSs0hH26usxapmjadcX-aMFIYmgYDK2bK5yxvkKEMjpC3sm5B_hPhk7iinnpxJLjpLRjTRiaBAHaYx8brfBR1ln5tmbrdM1b3wc-udZNENJUA%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjtyVNLS6rjDOvMI7qKPGscWZ8iGQLC7l3Wp2aui33Ij5o4c2qaYbz0O0IaIziJXgRYUT62zoeGytdA3M3PnkW4KqHxVca8qT3oIbOezqpfd4bp1Yj398z1V5v-A_qwnPapOv5YMdbI5BG1tUVYAp-GqtvlVYf8tnX09HZ3DNEdPQr-K9GnElZXak7pZjVGoj4tAR4rSZ8kU6_tl4_DGbWbW_fLjpCIOyB-nSBj1pZ3Km9GC9QNescIXbU%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZicNrkHgqPMQY-PydJh4t4l18pbu8acJ_MrXh_DIrRP42zbw_i9L-XucydjkdUfG61R6ZB3-nyYqD4jPQU9sr2msunwJMuUbRgptcdz-d3ze2OpdW2sNWORNjfbnCTT1ooDSCH6ep2LoNfePq9UllMjcX1AwTgLP9Mo03NXe0gnT8NQDyG0xhNYJUGpfmhHV0ewg4tcZ-mCnIh8BcAC7Bi0SAcHs4ufGfQC0n5xWFcCjyz_6lZLz76HptM%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZj0vx0287kw-DMRHdjinAAx4nSGAIT8y4mMdhJ9EKgn8VrLd_ea147wmZxkvpTHLEQTZkI7-a-FBHHkSfRs6b8yABknt2D4RBpeSb5dpkj_8wZawo_hV3QTuAF0OPaN4eaUUmoSjudptXO0-oWMBzeBtBgKcv0XRIoIph0jvkH2HJAa7tBehrsxSzE_6lyFPyNxO1FHTi5bshgrOa7uAzotidsSUAYaqhWmHkiNcJi_vssFdT-Zq1sipPI%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "東京蒲田文化会館",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.7115406,
-          35.5623557
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c4193b4b130a40003e16",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:c4193b4b130a40003e16",
-        "name": "コインパーク 蒲田第６付近",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "コインパーク 蒲田第６付近",
-        "sceneNote": "「グラビアチャンピオン」vol.9宮地すみれソログラビア撮影場所",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZitbFSBD9QWdmmIMBQA5ya8oHjkjfaEjAW7tYYz1m32mAIp_tjk4OYod5zIbGTONmyFk0mXM4FwSBufkzYMFVS9WKvS4oDG75ighvRiO79iriDfcGDzm1tD_2mUjViIVd9SQG-oZELHs38T10IQprAyo4XLczRgQa2agRaA7GrYxT52eQMMTNwzUGp78oFOfJMQh_Mg7r6g6a4QcDusXW_DIyBTyjvdjbBiLNfa45rYJcvXa-0HX7ayEks%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "コインパーク 蒲田第６付近",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.7060175,
           35.6899999
         ]
@@ -261055,61 +261110,6 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "Whask (ワスク)",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.702743,
-          35.6452901
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:cff602e31dac5d2c7303",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:cff602e31dac5d2c7303",
-        "name": "目黒家発祥の地北側の斜面上",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "目黒家発祥の地北側の斜面上",
-        "sceneNote": "2017.03.09発売「BOMB」2017年4月号の加藤史帆、齊藤京子、佐々木美玲のグラビア撮影場所。（崖下からの撮影のため、背景のデジタルゲートビルの上層階のみが確認できる。）",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiAfTsBQuqjV2aj2IVPDEV5RAmg9uGHIhKEHOLqn9o9xRDwqo0K6k4NyaZSjiPCasJ1x2IOvi4-popNArfuQ8GASM2phZpyb4nyHzZlarFAZmFpT0GhIGrx9XOl8lcTeFhgmRJGD2esN4RTEeolOlrF5H-MYaWNj2H_uX1KY465vpf1EkdJ_DlN7LY2CKh23O2wgtCv06MedvPMMeP91fUVYs5qeAzUXPayRKl_dRTAkZRSHfdilGcO_9M%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "目黒家発祥の地北側の斜面上",
           "group": "日向坂46"
         },
         "classification": {
