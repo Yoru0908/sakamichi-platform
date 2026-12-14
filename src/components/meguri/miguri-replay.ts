@@ -1,8 +1,8 @@
 // ミーグリ Replay (2026-12-06): the year as a deck of pages, one finding each. Pure data, no DOM.
-// Same rules as the 振り返り card: talk time and "会った" count only held tickets (won − 失効) up to today;
+// Same rules as the 振り返り card: talk time and "会った" count only held tickets (verified for Music) up to today;
 // 当選 / 応募 cover the whole year. A page whose data is empty is left out, never shown as 0.
 import {
-  entryLotteryCounts, isMiguriLotteryResult, laneMembers, lotteryResultCounts, attendedLives, SIGN_MINUTES,
+  heldOf, entryLotteryCounts, isMiguriLotteryResult, laneMembers, lotteryResultCounts, attendedLives, SIGN_MINUTES,
   talkSecondsPerTicket, yearOf, type LiveRecord, type MiguriGroupId, type ReplayEntry,
 } from './replay-source.ts';
 export type { ReplayEntry } from './replay-source.ts';
@@ -18,6 +18,7 @@ export type MiguriReplay = {
   firstDay: string | null;
   lastDay: string | null;
   won: number;
+  held: number;
   applied: number;
   rate: number | null;
   lives: number | null;
@@ -53,9 +54,6 @@ const add = (map: Map<string, number>, key: string, value: number) => map.set(ke
 const ranked = (map: Map<string, number>): Ranked[] =>
   [...map].map(([name, value]) => ({ name, value })).filter((row) => row.value > 0)
     .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name, 'ja'));
-/** Tickets you could attend: the lottery result minus 失効 (never paid). */
-const heldOf = (entry: ReplayEntry) => Math.max(0, lotteryResultCounts(entry).won - (entry.lapsedTickets || 0));
-
 function typeOf(heldBySlot: Map<string, number>, members: Ranked[], held: number): MiguriReplay['type'] {
   if (held < 5 || heldBySlot.size < 2 || !members.length) return null;
   // Morning / day / night from the 部 you went to most, so 「第5部」 and 「夜」 never disagree on one page.
@@ -190,6 +188,7 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
     group: (ranked(groupHeld)[0]?.name as MiguriGroupId | undefined) ?? 'sakurazaka',
     days: days.size,
     won,
+    held: results.reduce((sum,entry) => sum + heldOf(entry), 0),
     applied,
     rate: applied > 0 ? won / applied : null,
     lives: attended ? attended.length : null,

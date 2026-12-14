@@ -6,7 +6,7 @@ import { buildMiguriReplay, replayPages, topMemberStreak } from './miguri-replay
 const TODAY = '2026-11-30';
 const row = (id, member, date, applied, won, extra = {}) => ({
   id, member, date, slot: 1, tickets: won || applied, status: won ? 'won' : 'lost', source: 'fortunemusic', category: '個別ミーグリ',
-  group: 'sakurazaka', eventSlug: 'e14', eventTitle: '14th 個別', appliedTickets: applied, wonTickets: won, ...extra,
+  group: 'sakurazaka', eventSlug: 'e14', eventTitle: '14th 個別', appliedTickets: applied, wonTickets: won, paidTickets: won, ...extra,
 });
 const real = (id, member, date, venue, applied, won, extra = {}) => row(id, member, date, applied, won, { source: 'fortunemeets', category: 'リアミ', venue, eventSlug: 'r1', eventTitle: '13th リアミ', ...extra });
 const sign = (id, member, date, extra = {}) => row(id, member, date, 0, 0, { category: 'サイン会', signLots: 1, status: 'won', tickets: 1, eventSlug: 's1', eventTitle: 'サイン会', ...extra });

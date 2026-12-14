@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { UPSERT_ENTRY_SQL, normalizeImportRecord } from './entry-import.ts';
+import { UPSERT_CHECKED_MUSIC_SQL, UPSERT_ENTRY_SQL, normalizeImportRecord } from './entry-import.ts';
 
 const MIGRATIONS = ['005_miguri.sql', '010_miguri_entry_import.sql', '011_miguri_entry_analytics.sql', '012_miguri_entry_lapsed.sql', '016_miguri_entry_rescue.sql'];
 function database() {
@@ -19,7 +19,7 @@ const music = (overrides = {}) => ({
 });
 function save(db, raw) {
   const r = normalizeImportRecord(raw);
-  db.prepare(UPSERT_ENTRY_SQL).run('id-' + Math.random(), 'user-1', '', r.member, r.date, r.slot, r.tickets, r.status, r.source, r.sourceKey,
+  db.prepare(r.musicChecked ? UPSERT_CHECKED_MUSIC_SQL : UPSERT_ENTRY_SQL).run('id-' + Math.random(), 'user-1', '', r.member, r.date, r.slot, r.tickets, r.status, r.source, r.sourceKey,
     r.category, r.venue, r.title, r.group, r.appliedTickets, r.wonTickets, r.paidTickets, r.unitPriceYen, r.spendYen, r.signLots, r.applicationRound, r.sourceSyncedAt,
     r.rescueTickets, r.rescueWonTickets, r.lapsedTickets);
   return db.prepare('SELECT won_tickets AS won, lapsed_tickets AS lapsed, status, spend_yen AS spend FROM miguri_user_entries').get();
@@ -38,19 +38,19 @@ test('first import of a 失効 application stores the lottery result with every 
 });
 test('an application imported as held and later seen as 失効 becomes lapsed', () => {
   const db = database();
-  assert.deepEqual({ ...save(db, music()) }, { won: 3, lapsed: 0, status: 'won', spend: 3600 });
+  assert.deepEqual({ ...save(db, music()) }, { won: 3, lapsed: 0, status: 'won', spend: 0 });
   const lapsed = music({ wonTickets: 0, spendYen: 0, resultStatus: 'lost', lotteryWon: 3, lotteryReviewRequired: true });
   assert.deepEqual({ ...save(db, lapsed) }, { won: 3, lapsed: 3, status: 'won', spend: 0 });
 });
 test('a reduced count on a normal page still records the gap as lapsed', () => {
   const db = database();
   save(db, music());
-  assert.deepEqual({ ...save(db, music({ wonTickets: 2, lotteryWon: 2, spendYen: 2400 })) }, { won: 3, lapsed: 1, status: 'won', spend: 2400 });
+  assert.deepEqual({ ...save(db, music({ wonTickets: 2, lotteryWon: 2, spendYen: 2400 })) }, { won: 3, lapsed: 1, status: 'won', spend: 0 });
 });
 test('a different applied count is taken as read', () => {
   const db = database();
   save(db, music());
-  assert.deepEqual({ ...save(db, music({ appliedTickets: 6, lotteryApplied: 6, wonTickets: 2, spendYen: 2400 })) }, { won: 2, lapsed: 0, status: 'won', spend: 2400 });
+  assert.deepEqual({ ...save(db, music({ appliedTickets: 6, lotteryApplied: 6, wonTickets: 2, spendYen: 2400 })) }, { won: 2, lapsed: 0, status: 'won', spend: 0 });
 });
 
 // Meets 保障 (R serials): 15th 全国 第3部 had 3 bought + 14 保障 applications (4 保障 wins).
@@ -82,7 +82,30 @@ import { readFileSync as readSource } from 'node:fs';
 test('personal calendar queries drop 失効 tickets and show the held count', () => {
   for (const file of ['calendar-subscriptions.ts', 'miguri.ts']) {
     const source = readSource(new URL(`./${file}`, import.meta.url), 'utf8');
-    assert.match(source, /e\.tickets - COALESCE\(e\.lapsed_tickets, 0\) AS tickets/, file);
-    assert.match(source, /AND e\.tickets - COALESCE\(e\.lapsed_tickets, 0\) > 0/, file);
+    assert.ok(source.includes('${HELD_TICKETS_SQL} AS tickets'), file);
+    assert.ok(source.includes('AND ${HELD_TICKETS_SQL} > 0'), file);
   }
+});
+
+test('Music: paid, lapsed and lottery wins stay separate over re-syncs and legacy imports', () => {
+  const db = database();
+  const checked = music({ musicChecked:true, paidTickets:2, musicCancelledTickets:1 });
+  assert.deepEqual({...save(db, checked)}, {won:3,lapsed:1,status:'paid',spend:2400});
+  assert.deepEqual({...save(db, music())}, {won:3,lapsed:1,status:'paid',spend:2400});
+  assert.deepEqual({...save(db, music({musicChecked:true,musicCancelledTickets:3}))}, {won:3,lapsed:3,status:'won',spend:0});
+  assert.deepEqual({...save(db, checked)}, {won:3,lapsed:1,status:'paid',spend:2400});
+  assert.equal(normalizeImportRecord({...checked,paidTickets:3}),null);
+  assert.equal(normalizeImportRecord({...checked,musicCancelledTickets:-1}),null);
+});
+
+import { HELD_TICKETS_SQL } from '../../../shared/miguri-held.ts';
+test('personal calendar uses the reconciled quantity, including partial cancellations', () => {
+  const db = database();
+  const check = () => db.prepare(`SELECT ${HELD_TICKETS_SQL} AS held FROM miguri_user_entries e`).get().held;
+  save(db,music());
+  assert.equal(check(),0);
+  save(db,music({musicChecked:true,paidTickets:2,musicCancelledTickets:1}));
+  assert.equal(check(),2);
+  save(db,music({musicChecked:true,musicCancelledTickets:3}));
+  assert.equal(check(),0);
 });

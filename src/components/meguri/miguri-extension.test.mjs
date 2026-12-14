@@ -653,7 +653,7 @@ test("Dashboard presents extension sync and removes legacy compatibility import"
   assert.match(dashboardSource, /リアミ／全国每次用自己买的碟应募按 1 张碟计费，中没中都算进支付合计/);
   assert.match(dashboardSource, /<span>\{tr\("rescue"\)\}<\/span>/);
   assert.match(dashboardSource, /rescue: "保障应募"/);
-  assert.match(dashboardSource, /Music 只算中签张数（落选、失效不用付款）；Meets 用自己买的碟应募的中没中都算，保障应募不重复计费/);
+  assert.match(dashboardSource, /Music 只统计已核实付款或保有的券；Meets 用自己买的碟应募的中没中都算，保障应募不重复计费/);
   assert.match(dashboardSource, /没收录的单曲用同步时官方页面的販売価格/);
   assert.match(dashboardSource, /落选金额计入支付合计及成员排行/);
   assert.match(dashboardSource, /支付金额/);

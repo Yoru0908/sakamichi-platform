@@ -90,7 +90,7 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onCard, onAgain 
   const signingOrMembers = brand.sign && r.signEvents ? [signing] : memberCount;
   const tiles = (hide: boolean) => [
     daysTile,
-    ...(hide ? [] : [{ label: t("lWon"), value: r.won, unit: t("tixU") }]),
+    ...(hide ? [] : [{ label: t("lHeld"), value: r.held, unit: t("tixU") }]),
     ...(r.lives === null ? [] : [{ label: t("lLive"), value: r.lives, unit: t("liveU") }]),
     ...signingOrMembers,
   ];
@@ -119,7 +119,7 @@ export function buildDeck({ r, t, locale, ramp, photo, onShare, onCard, onAgain 
   const crushNote = r.crush?.rescued ? t("crushRescue", { rate: crushRate, n: r.crush.rescued }) : t("crushNote", { rate: crushRate });
   const outroTiles = (hide: boolean) => [
     ...(hide || !r.totalSeconds ? [daysTile] : [{ label: t("lTalk"), value: r.totalSeconds < 60 ? r.totalSeconds : r.totalMinutes, unit: r.totalSeconds < 60 ? t("secU") : t("minU") }]),
-    ...(hide ? [] : [{ label: t("lWon"), value: r.won, unit: t("tixU") }]),
+    ...(hide ? [] : [{ label: t("lHeld"), value: r.held, unit: t("tixU") }]),
     ...signingOrMembers,
     ...(r.lives === null ? [] : [{ label: t("lLive"), value: r.lives, unit: t("liveU") }]),
   ];

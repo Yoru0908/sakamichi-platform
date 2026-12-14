@@ -291,6 +291,14 @@ function meetsDiscountMultiplier(value: number) {
   return 1 - discountPct / 100;
 }
 
+/** Music: a positive paid count is order/holding evidence. An unchecked legacy win is
+ * still a draw result, but it is not a confirmed purchase. Never subtract a lapse twice. */
+export function heldOf(entry: DashboardEntryLike) {
+  const available = Math.max(0, entryLotteryCounts(entry).won - (entry.lapsedTickets || 0));
+  if (entry.source !== 'fortunemusic') return available;
+  return Math.min(available, Math.max(0, entry.paidTickets ?? 0));
+}
+
 export function resolveMiguriEntrySpend(
   entry: DashboardEntryLike,
   meetsDiscountPct = 0,
@@ -305,11 +313,8 @@ export function resolveMiguriEntrySpend(
           : 0
       ),
   );
-  // 失効的券没有付款，不计入金额。
-  const countedTickets = entry.source === 'fortunemeets'
-    ? wonTickets
-    : Math.max(0, (entry.paidTickets || wonTickets) - (entry.lapsedTickets || 0));
   if (entry.source === 'fortunemusic') {
+    const countedTickets = heldOf(entry);
     return {
       spendYen: countedTickets * 1200,
       unitPriceYen: 1200,
@@ -358,6 +363,7 @@ export function resolveMiguriEntrySpend(
       unpricedTickets: meetsTickets > 0 && priceYen === 0 ? meetsTickets : 0,
     };
   }
+  const countedTickets = Math.max(0, (entry.paidTickets || wonTickets) - (entry.lapsedTickets || 0));
   if ((entry.spendYen || 0) > 0) {
     return {
       spendYen: entry.spendYen || 0,
@@ -454,7 +460,8 @@ export function aggregateMiguriDashboard(
 ) {
   // 失効 tickets were never paid for, so they are not a session you will attend: schedule what is still held.
   const scheduleEntries = entries.map((entry) => (
-    entry.lapsedTickets ? { ...entry, tickets: Math.max(0, entry.tickets - entry.lapsedTickets) } : entry
+    entry.source === 'fortunemusic' ? { ...entry, tickets: heldOf(entry) }
+    : entry.lapsedTickets ? { ...entry, tickets: Math.max(0, entry.tickets - entry.lapsedTickets) } : entry
   )).filter((entry) => (
     entry.tickets > 0
     && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
@@ -562,6 +569,9 @@ export function aggregateMiguriDashboard(
   const totalApplied = eligibleResults.reduce((sum, entry) => sum + lotteryResultCounts(entry).applied, 0);
   const totalWon = eligibleResults.reduce((sum, entry) => sum + lotteryResultCounts(entry).won, 0);
   const totalLapsed = eligibleResults.reduce((sum, entry) => sum + Math.max(0, entry.lapsedTickets || 0), 0);
+  const totalHeld = eligibleResults.reduce((sum, entry) => sum + heldOf(entry), 0);
+  const unverifiedMusic = eligibleResults.reduce((sum, entry) => entry.source === 'fortunemusic'
+    ? sum + Math.max(0, lotteryResultCounts(entry).won - (entry.lapsedTickets || 0) - heldOf(entry)) : sum, 0);
   const totalPaidSpendYen = Array.from(categorySpend.values()).reduce((sum, value) => sum + value, 0);
   const memberBreakdown = buildBreakdown(memberTickets, memberSpend);
   const categoryBreakdown = buildBreakdown(categoryTickets, categorySpend);
@@ -596,9 +606,12 @@ export function aggregateMiguriDashboard(
     unpricedWonTickets,
     totalApplied,
     totalWon,
+    totalHeld,
+    unverifiedMusic,
+    memberTickets,
     totalLapsed,
     winRate: totalApplied > 0 ? totalWon / totalApplied : 0,
-    costPerWinYen: totalWon > 0 ? wonSpendYen / totalWon : 0,
+    costPerWinYen: totalHeld > 0 ? wonSpendYen / totalHeld : 0,
     topMember: topMember
       ? {
           name: topMember.label,
@@ -636,7 +649,7 @@ export function groupEntriesByDateAndSlot<T extends EntryLike>(entries: T[]) {
 
 type ReconciliableEntry = EntryLike & Partial<Pick<
   MiguriEntry,
-  'eventSlug' | 'source' | 'wonTickets' | 'lapsedTickets'
+  'eventSlug' | 'source' | 'wonTickets' | 'lapsedTickets' | 'paidTickets'
 >>;
 
 function reconciliationKey(entry: ReconciliableEntry) {
@@ -659,7 +672,7 @@ export function preferOfficialMusicEntries<T extends ReconciliableEntry>(entries
 export function prepareEntriesForCalendar<T extends ReconciliableEntry>(entries: T[]) {
   return preferOfficialMusicEntries(entries).flatMap((entry) => {
     if (entry.source !== 'fortunemusic') return [entry];
-    const heldTickets = Math.max(0, Number(entry.wonTickets || 0) - Number(entry.lapsedTickets || 0));
+    const heldTickets = heldOf(entry);
     if (heldTickets === 0) return [];
     return [{ ...entry, tickets: heldTickets } as T];
   });

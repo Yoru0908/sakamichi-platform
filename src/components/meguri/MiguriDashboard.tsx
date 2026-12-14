@@ -740,49 +740,49 @@ export default function MiguriDashboard({
   };
 
   const memberRanking = useMemo(() => {
-    return [...dashboard.memberResults].sort((left, right) => {
+    return dashboard.memberResults.map(item => ({ ...item, held: dashboard.memberTickets.get(item.member) ?? 0 })).sort((left, right) => {
       const leftValue =
         rankMetric === "spend"
           ? left.spend
           : rankMetric === "won"
-            ? left.won
+            ? left.held
             : rankMetric === "rate"
               ? left.applied > 0
                 ? left.won / left.applied
                 : 0
-              : left.won > 0
-                ? left.spend / left.won
+              : left.held > 0
+                ? left.spend / left.held
                 : 0;
       const rightValue =
         rankMetric === "spend"
           ? right.spend
           : rankMetric === "won"
-            ? right.won
+            ? right.held
             : rankMetric === "rate"
               ? right.applied > 0
                 ? right.won / right.applied
                 : 0
-              : right.won > 0
-                ? right.spend / right.won
+              : right.held > 0
+                ? right.spend / right.held
                 : 0;
       return (
         rightValue - leftValue || left.member.localeCompare(right.member, "ja")
       );
     });
-  }, [dashboard.memberResults, rankMetric]);
+  }, [dashboard.memberResults, dashboard.memberTickets, rankMetric]);
   const maxRankValue = Math.max(
     1,
     ...memberRanking.map((item) =>
       rankMetric === "spend"
         ? item.spend
         : rankMetric === "won"
-          ? item.won
+          ? item.held
           : rankMetric === "rate"
             ? item.applied > 0
               ? item.won / item.applied
               : 0
-            : item.won > 0
-              ? item.spend / item.won
+            : item.held > 0
+              ? item.spend / item.held
               : 0,
     ),
   );
@@ -946,11 +946,16 @@ export default function MiguriDashboard({
               </div>
               <div>
                 <div className="text-xs leading-5 text-[var(--text-secondary)]">
-                  {tr("won")}
+                  {tr("held")}
                 </div>
                 <div className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                  {dashboard.totalWon}
+                  {dashboard.totalHeld}
                 </div>
+                {dashboard.totalWon !== dashboard.totalHeld && (
+                  <div className="mt-1 text-xs text-[var(--text-secondary)]">
+                    {tr("won")} {dashboard.totalWon}
+                  </div>
+                )}
                 {dashboard.totalLapsed > 0 && (
                   <div className="mt-1 text-xs text-[var(--text-secondary)]">
                     {tr("lapsed", { n: dashboard.totalLapsed })}
@@ -958,6 +963,11 @@ export default function MiguriDashboard({
                 )}
               </div>
             </div>
+            {dashboard.unverifiedMusic > 0 && (
+              <p className="text-xs leading-5 text-[var(--text-secondary)]">
+                {tr("musicUnverified", { n: dashboard.unverifiedMusic })}
+              </p>
+            )}
             {hasMeetsEntries ? (
               <div className="block border-t border-[var(--border-primary)] pt-4">
                 <span className="flex items-center justify-between gap-4 text-sm font-bold text-[var(--text-primary)]">
@@ -1223,13 +1233,13 @@ export default function MiguriDashboard({
                 rankMetric === "spend"
                   ? item.spend
                   : rankMetric === "won"
-                    ? item.won
+                    ? item.held
                     : rankMetric === "rate"
                       ? item.applied > 0
                         ? item.won / item.applied
                         : 0
-                      : item.won > 0
-                        ? item.spend / item.won
+                      : item.held > 0
+                        ? item.spend / item.held
                         : 0;
               const label =
                 rankMetric === "spend" || rankMetric === "cost"

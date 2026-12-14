@@ -40,7 +40,8 @@ export type NormalizedImportRecord = MiguriImportRecord & {
   tickets: number;
   status: 'planned' | 'won' | 'lost' | 'paid';
   resultStatus: 'pending' | 'won' | 'lost' | 'paid';
-  /** Won tickets that were never paid for: a 失効 application is void as a whole. */
+  musicChecked?: boolean;
+  /** Explicitly cancelled or lapsed. A missing holding alone does not prove cancellation. */
   lapsedTickets: number;
 };
 
@@ -160,6 +161,18 @@ export function normalizeImportRecord(input: unknown): NormalizedImportRecord | 
     }
   }
 
+  if (source === 'fortunemusic') {
+    if (raw.musicCancelledTickets !== undefined) {
+      const cancelled = normalizeCount(raw.musicCancelledTickets);
+      if (cancelled === null || raw.musicChecked !== true) return null;
+      lapsedTickets = Math.max(lapsedTickets, cancelled);
+    }
+    if (paidTickets + lapsedTickets > wonTickets || (raw.resultStatus === 'pending' && paidTickets)) return null;
+    // The pre-1.1.29 client sent a forecast for every win. Never persist it as money paid.
+    spendYen = paidTickets * 1200;
+    if (paidTickets) raw = { ...raw, resultStatus: 'paid' };
+  }
+
   const category = MIGURI_IMPORT_CATEGORIES.includes(raw.category as MiguriImportCategory)
     ? (raw.category as MiguriImportCategory)
     : 'その他';
@@ -229,6 +242,7 @@ export function normalizeImportRecord(input: unknown): NormalizedImportRecord | 
     rescueTickets: rescue,
     rescueWonTickets: rescueWon !== null && rescue !== null && rescueWon <= Math.min(rescue, wonTickets) ? rescueWon : null,
     lapsedTickets,
+    ...(source === 'fortunemusic' && raw.musicChecked === true ? {musicChecked:true} : {}),
   };
 }
 
@@ -428,7 +442,7 @@ async function loadImportedEntries(
 const LAPSED_SQL = `excluded.source = 'fortunemusic'
       AND excluded.applied_tickets = miguri_user_entries.applied_tickets
       AND excluded.won_tickets < miguri_user_entries.won_tickets`;
-function upsertEntrySql(legacy: boolean) {
+function upsertEntrySql(legacy: boolean, checked = false) {
   // A legacy client racing the first migration must not recreate the unscoped row.
   const guard = legacy ? `WHERE NOT EXISTS (
       SELECT 1 FROM miguri_user_entries
@@ -459,7 +473,7 @@ function upsertEntrySql(legacy: boolean) {
       import_group = excluded.import_group,
       applied_tickets = excluded.applied_tickets,
       won_tickets = CASE WHEN ${LAPSED_SQL} THEN miguri_user_entries.won_tickets ELSE excluded.won_tickets END,
-      lapsed_tickets = CASE WHEN excluded.lapsed_tickets > 0 THEN excluded.lapsed_tickets WHEN ${LAPSED_SQL} THEN miguri_user_entries.won_tickets - excluded.won_tickets ELSE 0 END,
+      lapsed_tickets = CASE WHEN ${LAPSED_SQL} THEN miguri_user_entries.won_tickets - excluded.won_tickets + excluded.lapsed_tickets ELSE excluded.lapsed_tickets END,
       paid_tickets = excluded.paid_tickets,
       unit_price_yen = excluded.unit_price_yen,
       spend_yen = excluded.spend_yen,
@@ -470,8 +484,13 @@ function upsertEntrySql(legacy: boolean) {
       rescue_tickets = CASE WHEN excluded.rescue_tickets IS NULL THEN miguri_user_entries.rescue_tickets ELSE excluded.rescue_tickets END,
       rescue_won_tickets = CASE WHEN excluded.rescue_tickets IS NULL THEN miguri_user_entries.rescue_won_tickets ELSE excluded.rescue_won_tickets END,
       updated_at = datetime('now')
+    -- Never let a legacy extension / missing page erase evidence from a successful check.
+    ${checked ? '' : `WHERE excluded.source <> 'fortunemusic'
+      OR excluded.lapsed_tickets > 0 OR excluded.paid_tickets > 0
+      OR (miguri_user_entries.paid_tickets = 0 AND miguri_user_entries.lapsed_tickets = 0)`}
   `;
 }
+export const UPSERT_CHECKED_MUSIC_SQL = upsertEntrySql(false, true);
 export const UPSERT_ENTRY_SQL = upsertEntrySql(false);
 const UPSERT_LEGACY_SQL = upsertEntrySql(true);
 
@@ -518,7 +537,7 @@ export async function handleImportMiguriEntries(req: Request, env: Env): Promise
   const upsert = (record: NormalizedImportRecord) => {
     const key = record.sourceKey;
     const legacy = LEGACY_MEETS.test(key);
-    return env.MIGURI_DB.prepare(legacy ? UPSERT_LEGACY_SQL : UPSERT_ENTRY_SQL).bind(
+    return env.MIGURI_DB.prepare(legacy ? UPSERT_LEGACY_SQL : record.musicChecked ? UPSERT_CHECKED_MUSIC_SQL : UPSERT_ENTRY_SQL).bind(
       nanoid(),
       userId,
       resolvedEventSlugs.get(record.sourceKey) || '',

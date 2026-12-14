@@ -100,7 +100,7 @@ export interface MiguriEntry {
   appliedTickets: number;
   wonTickets: number;
   paidTickets: number;
-  /** 失効：未付款而失効的中签张数；实际持有 = wonTickets - lapsedTickets */
+  /** 失効：未付款而失効的中签张数；Music 保有还须以 paidTickets 为上限 */
   lapsedTickets?: number;
   /** Meets 保障：用 1 次落选后发的 R 序列号应募的张数（那张碟已在落选时算过）。null = 旧扩展同步，不知道 */
   rescueTickets?: number | null;
@@ -177,7 +177,7 @@ export interface MiguriImportRecord {
   appliedTickets: number;
   wonTickets: number;
   paidTickets: number;
-  /** 失効：未付款而失效的中签张数；实际持有 = wonTickets - lapsedTickets */
+  /** 失効：未付款而失效的中签张数；Music 保有还须以 paidTickets 为上限 */
   lapsedTickets?: number;
   unitPriceYen: number;
   spendYen: number;
