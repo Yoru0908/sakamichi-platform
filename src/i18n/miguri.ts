@@ -135,6 +135,7 @@ const zh = {
   rankRate: "中签率",
   rankCost: "单张成本",
   rankingEmpty: "同步后会显示成员排行。",
+  sharedLaneNote: "多人列的申请枚数、中签枚数和预计通话时间按每位成员全额计入。费用平分，总枚数只计一次。",
   rankingNote: "成员排行的“支付金额”和“单张成本”包含该成员落选申请对应的 CD 费用；上方当选与分类金额不包含落选金额。",
   footnote: "forTUNE music 的中签 CD 统一按每张 ¥1,200 计算；Meets 按参考站发行价格表计算，可用“限定盘折扣”调整渠道实付；价格未知的活动不计入。落选金额计入支付合计及成员排行。",
 
@@ -339,6 +340,7 @@ const ja: Record<MiguriText, string> = {
   rankRate: "当選率",
   rankCost: "1枚あたり",
   rankingEmpty: "同期するとメンバー別ランキングが表示されます。",
+  sharedLaneNote: "複数人レーンでは応募・当選枚数と推定トーク時間を各メンバーに全て計上します。支払額は均等に分け、合計枚数は重複なく数えます。",
   rankingNote: "ランキングの「支払額」と「1枚あたり」には、そのメンバーの落選した申込の CD 代も含みます。上の当選分と種類別の金額には落選分を含みません。",
   footnote: "forTUNE music の当選 CD は一律 1枚 ¥1,200 で計算します。Meets は参考サイトの価格表で計算し、「限定盤の割引」で購入先ごとの実際の支払額に合わせられます。価格不明のイベントは計算に入れません。落選分は支払合計とメンバー別ランキングに含めます。",
 
@@ -541,6 +543,7 @@ const en: Record<MiguriText, string> = {
   rankRate: "Win rate",
   rankCost: "Per ticket",
   rankingEmpty: "The member ranking appears after syncing.",
+  sharedLaneNote: "Shared lanes count the full applications, wins and estimated talk time for each member. Costs are split evenly and tickets count once in the overall total.",
   rankingNote: "“Paid” and “Per ticket” in the member ranking include the CDs behind that member's lost entries; the won and per-type amounts above do not include lost amounts.",
   footnote: "forTUNE music winning CDs are counted at ¥1,200 each; Meets uses the reference site's release price list, and the limited-edition discount adjusts for what you actually paid. Events without a known price are not counted. Lost amounts are included in total paid and the member ranking.",
 

@@ -740,33 +740,7 @@ export default function MiguriDashboard({
   };
 
   const memberRanking = useMemo(() => {
-    const ranking = new Map<
-      string,
-      {
-        member: string;
-        applied: number;
-        won: number;
-        spend: number;
-      }
-    >();
-    filteredEntries.forEach((entry) => {
-      const current = ranking.get(entry.member) || {
-        member: entry.member,
-        applied: 0,
-        won: 0,
-        spend: 0,
-      };
-      const { applied, won } = entryLotteryCounts(entry);
-      current.applied += applied;
-      current.won += won;
-      current.spend += resolveMiguriEntrySpend(
-        entry,
-        meetsDiscountPct,
-        true,
-      ).spendYen;
-      ranking.set(entry.member, current);
-    });
-    return Array.from(ranking.values()).sort((left, right) => {
+    return [...dashboard.memberResults].sort((left, right) => {
       const leftValue =
         rankMetric === "spend"
           ? left.spend
@@ -795,7 +769,7 @@ export default function MiguriDashboard({
         rightValue - leftValue || left.member.localeCompare(right.member, "ja")
       );
     });
-  }, [filteredEntries, meetsDiscountPct, rankMetric]);
+  }, [dashboard.memberResults, rankMetric]);
   const maxRankValue = Math.max(
     1,
     ...memberRanking.map((item) =>
@@ -1294,6 +1268,7 @@ export default function MiguriDashboard({
           {memberRanking.length > 0 ? (
             <p className="mt-5 text-xs leading-5 text-[var(--text-tertiary)]">
               {tr("rankingNote")}
+              {dashboard.hasSharedLanes && <span className="block">{tr("sharedLaneNote")}</span>}
             </p>
           ) : null}
         </section>

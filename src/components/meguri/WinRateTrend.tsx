@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { TrendingUp } from "lucide-react";
-import { pivotWinRate, type WinRatePoint, type WinRateTrend as Trend } from "./meguri-helpers";
+import { pivotWinRate, type WinRateCell, type WinRatePoint, type WinRateTrend as Trend } from "./meguri-helpers";
 import { useLanguage } from "@/i18n/use-language";
 import { miguriTranslator, type MiguriTranslate } from "@/i18n/miguri";
+
+const membersOf = (cell: WinRateCell) => cell.members ?? [cell.member];
 
 type Cut = "member" | "slot";
 type Tab = "releases" | "members" | "schedule";
@@ -347,15 +349,17 @@ export default function WinRateTrend({ trend }: { trend: Trend }) {
   // One member filter for the whole card: chart lines (按部 = that member's 部), 单曲一览, 成员×部 and 全日程.
   const members = useMemo(() => {
     const applied = new Map<string, number>();
-    for (const cell of sectionCells) applied.set(cell.member, (applied.get(cell.member) ?? 0) + cell.applied);
+    for (const cell of sectionCells) {
+      for (const name of membersOf(cell)) applied.set(name, (applied.get(name) ?? 0) + cell.applied);
+    }
     return Array.from(applied.keys()).sort((left, right) => (applied.get(right) ?? 0) - (applied.get(left) ?? 0) || left.localeCompare(right, "ja"));
   }, [sectionCells]);
   const member = members.includes(memberFilter) ? memberFilter : "";
-  const cells = useMemo(() => (member ? sectionCells.filter((cell) => cell.member === member) : sectionCells), [sectionCells, member]);
+  const cells = useMemo(() => (member ? sectionCells.filter((cell) => membersOf(cell).includes(member)) : sectionCells), [sectionCells, member]);
   const overallName = member ? tr("total") : tr("all");
   const byRelease = useMemo(
-    () => pivotWinRate(cells, (cell) => (cut === "member" ? cell.member : String(cell.slot)), (cell) => cell.release),
-    [cells, cut],
+    () => pivotWinRate(cells, (cell) => (cut === "member" ? member || membersOf(cell) : String(cell.slot)), (cell) => cell.release),
+    [cells, cut, member],
   );
   const releases = trend.releases.filter((release) => byRelease.columns.includes(release.key));
   const selectedIndex = releases.findIndex((item) => item.key === releaseKey);
@@ -412,7 +416,8 @@ export default function WinRateTrend({ trend }: { trend: Trend }) {
     }
     if (tab === "members") {
       // One block per point: a real-meet venue is its own block, so 京都 and 東京 部 stay apart.
-      const grid = pivotWinRate(cells, (cell) => `${cell.release}\u0000${cell.member}`, (cell) => cell.slot);
+      const grid = pivotWinRate(cells, (cell) =>
+        (member ? [member] : membersOf(cell)).map((name) => `${cell.release}\u0000${name}`), (cell) => cell.slot);
       const totals = pivotWinRate(cells, (cell) => cell.member, (cell) => cell.slot);
       const rows: Row[] = newest.flatMap((item) => {
         const names = members

@@ -2,7 +2,7 @@
 // The card text is always Japanese, whatever the UI language. It never carries future dates, venues or account info.
 // Period, card data and post text are pure (tested); the canvas drawing below is thin.
 import type { MiguriEntry, MiguriGroupId } from '@/utils/auth-api';
-import { entryLotteryCounts, isMiguriLotteryResult, lotteryResultCounts, type aggregateMiguriDashboard } from './meguri-helpers.ts';
+import { entryLotteryCounts, isMiguriLotteryResult, laneMembers, lotteryResultCounts, type aggregateMiguriDashboard } from './meguri-helpers.ts';
 import { miguriTranslator } from '../../i18n/miguri.ts';
 
 export type MiguriPeriod = 'all' | number;
@@ -83,7 +83,9 @@ export function buildMiguriShareCard({ entries, dashboard, period, group, catego
   const won = new Map<string, number>();
   for (const entry of entries.filter(isMiguriLotteryResult)) {
     const counts = lotteryResultCounts(entry);
-    if (counts.won > 0) won.set(entry.member, (won.get(entry.member) ?? 0) + counts.won);
+    if (counts.won > 0) {
+      for (const name of laneMembers(entry)) won.set(name, (won.get(name) ?? 0) + counts.won);
+    }
   }
   const wonByGroup = new Map<MiguriGroupId, number>();
   for (const entry of entries.filter(isMiguriLotteryResult)) {

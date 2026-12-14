@@ -2,7 +2,7 @@
 // Same rules as the 振り返り card: talk time and "会った" count only held tickets (won − 失効) up to today;
 // 当選 / 応募 cover the whole year. A page whose data is empty is left out, never shown as 0.
 import {
-  entryLotteryCounts, isMiguriLotteryResult, lotteryResultCounts, attendedLives, SIGN_MINUTES,
+  entryLotteryCounts, isMiguriLotteryResult, laneMembers, lotteryResultCounts, attendedLives, SIGN_MINUTES,
   talkSecondsPerTicket, yearOf, type LiveRecord, type MiguriGroupId, type ReplayEntry,
 } from './replay-source.ts';
 export type { ReplayEntry } from './replay-source.ts';
@@ -96,30 +96,39 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
   const onlineDates = new Map<string, Set<string>>();
   const events = new Map<string, { days: Set<string>; tickets: number }>();
   const venues = new Map<string, { days: Set<string>; tickets: number }>();
+  const monthHeld = Array<number>(12).fill(0);
   const monthMember = Array.from({ length: 12 }, () => new Map<string, number>());
   for (const entry of results) {
     const counts = lotteryResultCounts(entry);
     applied += counts.applied;
     won += counts.won;
-    add(memberApplied, entry.member, counts.applied);
-    add(memberWon, entry.member, counts.won);
-    if (entry.rescueWonTickets != null) add(rescued, entry.member, entry.rescueWonTickets);
+    const names = laneMembers(entry);
+    for (const name of names) {
+      add(memberApplied, name, counts.applied);
+      add(memberWon, name, counts.won);
+      if (entry.rescueWonTickets != null) add(rescued, name, entry.rescueWonTickets);
+    }
     const held = heldOf(entry);
     if (held === 0 || entry.date > today) continue;
     const kind = kindOf(entry);
+    const month = Number(entry.date.slice(5, 7)) - 1;
+    const duration = held * talkSecondsPerTicket(entry);
     days.add(entry.date);
-    if (kind === 'online') {
-      const dates = onlineDates.get(entry.member) ?? new Set<string>();
-      dates.add(entry.date);
-      onlineDates.set(entry.member, dates);
+    monthHeld[month] += held;
+    for (const name of names) {
+      if (kind === 'online') {
+        const dates = onlineDates.get(name) ?? new Set<string>();
+        dates.add(entry.date);
+        onlineDates.set(name, dates);
+      }
+      add(kind === 'real' ? real : online, name, held);
+      add(all, name, held);
+      add(monthMember[month], name, held);
+      add(talk, name, duration);
+      seconds += duration;
     }
-    add(kind === 'real' ? real : online, entry.member, held);
-    add(all, entry.member, held);
-    add(talk, entry.member, held * talkSecondsPerTicket(entry));
-    seconds += held * talkSecondsPerTicket(entry);
     if (entry.group) add(groupHeld, entry.group, held);
     if (entry.slot > 0) add(slotHeld, String(entry.slot), held);
-    add(monthMember[Number(entry.date.slice(5, 7)) - 1], entry.member, held);
     const title = entry.eventTitle || entry.eventSlug || '';
     if (title) {
       const event = events.get(title) ?? { days: new Set(), tickets: 0 };
@@ -149,7 +158,7 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
   }
   const signEvents = signingDates.size;
   const earlier = valid.filter((entry) => (yearOf(entry.date) ?? year) < year && (isMiguriLotteryResult(entry) || signedTicket(entry)));
-  const metBefore = new Set(earlier.filter((entry) => signedTicket(entry) || heldOf(entry) > 0).map((entry) => entry.member));
+  const metBefore = new Set(earlier.filter((entry) => signedTicket(entry) || heldOf(entry) > 0).flatMap(laneMembers));
   const met = [...new Set([...ranked(all).map((row) => row.name), ...signed])];
   const firsts = earlier.length ? met.filter((name) => !metBefore.has(name)) : [];
 
@@ -164,7 +173,7 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
     .map(([name, value]) => ({ name, applied: value, won: memberWon.get(name) ?? 0, rescued: rescued.has(name) ? rescued.get(name)! : null }))
     .sort((a, b) => a.won / a.applied - b.won / b.applied || b.applied - a.applied || a.name.localeCompare(b.name, 'ja'))[0] ?? null;
   const members = ranked(all);
-  const heldTotal = members.reduce((sum, row) => sum + row.value, 0);
+  const heldTotal = monthHeld.reduce((sum, value) => sum + value, 0);
 
   const dates = [...days].sort();
   const talkSeconds = ranked(talk);
@@ -197,7 +206,7 @@ export function buildMiguriReplay({ entries, year, lives, today = new Date().toL
       .sort((a, b) => b.days - a.days || b.tickets - a.tickets || a.name.localeCompare(b.name, 'ja')),
     signed,
     firsts,
-    months: monthMember.map((map) => ({ won: [...map.values()].reduce((a, b) => a + b, 0), top: ranked(map)[0]?.name ?? null })),
+    months: monthMember.map((map, index) => ({ won: monthHeld[index], top: ranked(map)[0]?.name ?? null })),
     slots: [...slotHeld].map(([slot, value]) => ({ name: slot, value })).sort((a, b) => Number(a.name) - Number(b.name)),
     crush,
     type: typeOf(slotHeld, members, heldTotal),

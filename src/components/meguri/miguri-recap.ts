@@ -1,7 +1,7 @@
 // 年間振り返り (2026-10-27): one year of 握手会 / ライブ / サイン会 as a 1080×1350 card, in the same styles as the まとめ card.
 // Only what happened up to today counts, so a recap posted in December never shows a January date. Money is not on this card.
 import type { MiguriGroupId } from '@/utils/auth-api';
-import { isMiguriLotteryResult, lotteryResultCounts, entryLotteryCounts } from './meguri-helpers.ts';
+import { isMiguriLotteryResult, laneMembers, lotteryResultCounts, entryLotteryCounts } from './meguri-helpers.ts';
 import { box, draw, drawStrip, H, INNER, PAD, pct, rule, themeOf, W, yearOf, type CardEntry, type MiguriShareStyle, type TextOptions } from './miguri-share.ts';
 
 /** Seconds of talk per ticket, as the person gave them: online 9s; in person Tokyo about 6s, Kyoto about 8s. Estimates, shown as 約. */
@@ -71,14 +71,14 @@ export function buildMiguriRecapCard({ entries, year, lives, today = new Date().
     won += counts.won;
     if (counts.won > 0 && entry.date <= today) monthWon[Number(entry.date.slice(5, 7)) - 1] += counts.won;
     if (counts.won > 0) {
-      memberWon.set(entry.member, (memberWon.get(entry.member) ?? 0) + counts.won);
+      for (const name of laneMembers(entry)) memberWon.set(name, (memberWon.get(name) ?? 0) + counts.won);
       if (entry.group) groupWon.set(entry.group, (groupWon.get(entry.group) ?? 0) + counts.won);
     }
     // 失効 (won but never paid) was not a session you could attend: it counts as a 当選, not as talk time or a day.
     const held = Math.max(0, counts.won - (entry.lapsedTickets || 0));
     if (held > 0 && entry.date <= today) {
       days[kindOf(entry) === 'real' ? 'real' : 'online'].add(entry.date);
-      seconds += held * talkSecondsPerTicket(entry);
+      seconds += held * talkSecondsPerTicket(entry) * laneMembers(entry).length;
     }
   }
   const signed = own.filter((entry) => kindOf(entry) === 'sign' && entry.date <= today && entryLotteryCounts(entry).won > 0);
