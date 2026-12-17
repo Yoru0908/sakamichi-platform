@@ -141,7 +141,7 @@ export default function LatestMiguri() {
           <h2 className="text-xs font-semibold uppercase tracking-wider">咪咕力受付</h2>
         </div>
         <a
-          href="/miguri"
+          href="/miguri/"
           className="flex items-center gap-1 text-xs font-medium text-[var(--color-brand-hinata)] hover:underline"
         >
           查看全部 <ArrowRight size={12} />
@@ -171,7 +171,7 @@ export default function LatestMiguri() {
             return (
               <a
                 key={card.slug}
-                href="/miguri"
+                href="/miguri/"
                 className="group rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] overflow-hidden hover:shadow-md transition-shadow"
               >
                 <div className="h-0.5" style={{ backgroundColor: color }} />

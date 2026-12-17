@@ -204,7 +204,7 @@ export default function BlogGrid({ group, memberFilter, searchQuery: externalSea
     const newHash = member
       ? `#${group}?member=${encodeURIComponent(member)}`
       : `#${group}`;
-    window.history.pushState(null, '', newHash);
+    window.history.pushState({ ...window.history.state, blogScroll: 0 }, '', newHash);
   }, [group]);
 
   // Today count

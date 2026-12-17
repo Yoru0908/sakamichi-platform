@@ -1,3 +1,4 @@
+import { HELD_TICKETS_SQL } from './miguri-held.ts';
 import { getAuthUserId } from './auth-helpers.ts';
 import { error, success } from './response.ts';
 
@@ -224,7 +225,7 @@ async function loadSyncableMiguriEntry(env: Env, userId: string, entryId: string
   if (!env.MIGURI_DB) return null;
 
   return await env.MIGURI_DB.prepare(`
-    SELECT e.id, e.event_slug, e.member_name, e.event_date, e.slot_number, e.tickets, e.status, e.source,
+    SELECT e.id, e.event_slug, e.member_name, e.event_date, e.slot_number, ${HELD_TICKETS_SQL} AS tickets, e.status, e.source,
            e.category, e.venue,
            COALESCE(m.title, e.import_title) AS event_title,
            COALESCE(m.group_id, e.import_group) AS group_id,
@@ -562,6 +563,7 @@ export async function syncMiguriEntryToGoogleCalendar(
   if (
     !entry
     || !entry.group_id
+    || (entry.source === 'fortunemusic' && !entry.tickets)
     || (entry.source !== 'manual' && entry.status !== 'won' && entry.status !== 'paid')
   ) {
     return {

@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState, useMemo, type ReactNode } from '
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import RouteShareBar from './RouteShareBar';
-import { decodeRoute, ROUTE_PARAM } from './route-share';
+import { decodeRoute, mapPath, ROUTE_PARAM } from './route-share';
 import { useRouteRoom, ROOM_PARAM } from './use-route-room';
 import './seichi-markers.css';
 import { getMarkerKind, MARKER_STYLES, markerHtml } from './marker-style';
@@ -293,6 +293,7 @@ export default function SeichiMap({
   sourceReferences = ['櫻坂チャンネル YouTube / 公式ブログ / 雑誌'],
   locationCredits = 'fumi Diary 2号店 様',
 }: Props) {
+  const [links, setLinks] = useState(new Map<string, string>());
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
@@ -336,6 +337,7 @@ export default function SeichiMap({
   const [facetsCollapsed, setFacetsCollapsed] = useState(false);
   const [selectedWork, setSelectedWork] = useState('ALL');
   const locationListRef = useRef<HTMLDivElement>(null);
+  const facetsRef = useRef<HTMLDivElement>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('ALL');
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
   const [facetSearch, setFacetSearch] = useState('');
@@ -351,11 +353,12 @@ export default function SeichiMap({
   const [sidebarOpen, setSidebarOpen] = useState(true);
   // 移动端视图模式：'map' | 'list'
   const [mobileView, setMobileView] = useState<'map' | 'list'>('map');
-  const [currentMapPath, setCurrentMapPath] = useState('');
+  const currentMapPath = mapPath(location.pathname).replace(/\/$/, '');
   const [baseMapStyle, setBaseMapStyle] = useState<BaseMapStyle>('light');
 
   // 巡礼路线：仅在浏览器本地保存，不上传当前位置或行程。
-  const routeStorageKey = `seichi-route:${geojsonUrl}`;
+  // Preserve routes saved before the Yamakawa map joined the live feed.
+  const routeStorageKey = `seichi-route:${geojsonUrl === '/api/seichi-data/yamakawa-ui' ? '/seichi/yamakawa-ui.geojson' : geojsonUrl}`;
   const [routeOpen, setRouteOpen] = useState(false);
   const [routeStopKeys, setRouteStopKeys] = useState<string[]>([]);
   const [routeTravelMode, setRouteTravelMode] = useState<RouteTravelMode>('transit');
@@ -386,8 +389,8 @@ export default function SeichiMap({
   );
 
   useEffect(() => {
-    const path = window.location.pathname.replace(/\/$/, '') || '/';
-    setCurrentMapPath(path);
+    const entry = mapContainer.current?.closest<HTMLElement>('[data-seichi-map]');
+    if (entry?.dataset.placeLinks) setLinks(new Map(JSON.parse(entry.dataset.placeLinks)));
     const savedBaseMap = localStorage.getItem('seichi-basemap-style');
     if (BASE_MAP_OPTIONS.some((option) => option.id === savedBaseMap)) {
       setBaseMapStyle(savedBaseMap as BaseMapStyle);
@@ -1069,6 +1072,45 @@ export default function SeichiMap({
     }
   };
 
+  // Deep links use the same selection and map positioning as a click in the list.
+  const focusedSpot = useRef('');
+  useEffect(() => {
+    if (!data) return;
+    const params = new URLSearchParams(location.search);
+    const entry = mapContainer.current?.closest<HTMLElement>('[data-seichi-map]')?.dataset;
+    const key = params.get('spot') || entry?.spotKey;
+    const name = !params.has('spot') && entry?.spotName;
+    if (!key || focusedSpot.current === key || params.has(ROOM_PARAM) || params.has(ROUTE_PARAM)) return;
+    // IDs may change on a later sync. Never focus a different place with a recycled ID.
+    const feature = data.features.find(f => (f.properties.sourceKey || f.properties.id) === key
+      && (!name || f.properties.name.trim() === name))
+      || (name && data.features.find(f => f.properties.name.trim() === name));
+    if (!feature) return;
+    focusedSpot.current = key;
+    handleSelectFeature(feature);
+  }, [data]);
+
+  // Keep copy/paste links accurate without reloading the map or adding a history
+  // entry for each tap. Only vetted places get a shareable path.
+  const hadSelection = useRef(false);
+  useEffect(() => {
+    if (!selectedFeature && !hadSelection.current) return;
+    const url = new URL(location.href);
+    if (url.searchParams.has(ROOM_PARAM) || url.searchParams.has(ROUTE_PARAM)) return;
+    const firstSelection = !hadSelection.current;
+    hadSelection.current = !!selectedFeature;
+    if (firstSelection && selectedFeature && (url.pathname.includes('/spot/') || url.searchParams.has('spot'))) return;
+    const placePath = selectedFeature && links.get(selectedFeature.properties.name.trim());
+    const path = placePath || currentMapPath + '/';
+    if (path === url.pathname && !url.searchParams.has('spot')) return;
+    url.pathname = path;
+    url.searchParams.delete('spot');
+    history.replaceState(history.state, '', url);
+    const label = placePath && selectedFeature ? selectedFeature.properties.name + '｜' : '';
+    document.title = label + memberName + ' 聖地巡礼マップ｜46log';
+    document.querySelector('link[rel=canonical]')?.setAttribute('href','https://46log.com' + path);
+  }, [selectedFeature, links, currentMapPath, memberName]);
+
   const renderCategoryIcon = (catName: string, size = 14) => {
     switch (catName) {
       case 'MV・楽曲':
@@ -1176,6 +1218,23 @@ export default function SeichiMap({
             </select>
             <ChevronDown size={12} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
           </div>
+          {tagOptions.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setFacetsCollapsed(false);
+                setMobileView('list');
+                // Scroll only the sidebar (scrollIntoView would also scroll the page and hide the header).
+                setTimeout(() => { const el = facetsRef.current; el?.closest('aside')?.scrollTo({ top: el.offsetTop - 8 }); }, 50);
+              }}
+              className={`flex min-h-10 max-w-[200px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-lg ${
+                selectedTag === 'ALL' ? 'border-[var(--border-primary)]' : 'border-2 border-[var(--color-brand-sakura)]'
+              } bg-[var(--bg-primary)] text-[var(--text-primary)]`}
+            >
+              <Tag size={13} className="shrink-0" />
+              <span className="truncate">{selectedTag === 'ALL' ? 'メンバー・作品で絞り込む' : `絞り込み：${selectedTag}`}</span>
+            </button>
+          )}
         </div>
       )}
 
@@ -1193,7 +1252,7 @@ export default function SeichiMap({
         `}
       >
         {/* 顶部标题与搜索栏 */}
-        <div className="p-3.5 sm:p-4 border-b border-[var(--border-primary)]">
+        <div className="shrink-0 md:shrink p-3.5 sm:p-4 border-b border-[var(--border-primary)]">
           <div className="mb-2 flex items-center justify-between pr-28 md:pr-0">
             <div>
               <h1 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight">
@@ -1289,7 +1348,7 @@ export default function SeichiMap({
         </div>
 
         {/* 大层级 Tab 栏（支持横向滑动） */}
-        <div className="border-b border-[var(--border-primary)] bg-[var(--bg-secondary)] px-3 py-2 overflow-x-auto no-scrollbar">
+        <div className="shrink-0 md:shrink border-b border-[var(--border-primary)] bg-[var(--bg-secondary)] px-3 py-2 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5 px-0.5">
             <Layers size={11} />
             <span>大分類</span>
@@ -1338,7 +1397,7 @@ export default function SeichiMap({
 
         {/* 小层级 (Subcategory) Chips */}
         {subcategories.length > 0 && (
-          <div className="border-b border-[var(--border-primary)] bg-[var(--bg-primary)] px-3 py-2 overflow-x-auto no-scrollbar">
+          <div className="shrink-0 md:shrink border-b border-[var(--border-primary)] bg-[var(--bg-primary)] px-3 py-2 overflow-x-auto no-scrollbar">
             <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5 px-0.5">
               <Sparkles size={11} />
               <span>企画・作品</span>
@@ -1380,7 +1439,7 @@ export default function SeichiMap({
         )}
 
         {tagOptions.length > 0 && (
-          <div className="border-b border-[var(--border-primary)] bg-[var(--bg-secondary)] px-3 py-2">
+          <div ref={facetsRef} className="shrink-0 md:shrink border-b border-[var(--border-primary)] bg-[var(--bg-secondary)] px-3 py-2">
             <div className="flex items-center justify-between gap-2 mb-1.5 px-0.5">
               <button type="button" aria-expanded={!facetsCollapsed} aria-label="メンバー・作品フィルターを開閉" onClick={() => setFacetsCollapsed(value => !value)} className="flex min-h-7 items-center gap-1 text-[10px] font-semibold text-[var(--text-tertiary)]">
                 <Tag size={11} /><span>メンバー・作品</span><ChevronDown size={12} className={facetsCollapsed ? '-rotate-90' : ''} />
@@ -1555,6 +1614,7 @@ export default function SeichiMap({
           {listFeatures.map((f, index) => {
             const fp = f.properties;
             const isSelected = selectedFeature?.properties.id === fp.id;
+            const permalink = links.get(fp.name.trim());
             const hasImg = fp.images && fp.images.length > 0;
             const isInRoute = routeStopKeys.includes(getRouteKey(f));
             const dateInfo = timelineInfo.get(f);
@@ -1613,7 +1673,17 @@ export default function SeichiMap({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
                       <h4 className="min-w-0 text-xs font-bold text-[var(--text-primary)] truncate">
-                        <button type="button" className="max-w-full truncate text-left" onClick={event => { event.stopPropagation(); handleSelectFeature(f); }} aria-label={`${fp.name}の詳細を表示`}>{fp.name}</button>
+                        {permalink ? (
+                          <a href={permalink} className="block truncate text-left" data-astro-reload
+                            onClick={event => {
+                              event.stopPropagation();
+                              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                              event.preventDefault();
+                              handleSelectFeature(f);
+                            }}>{fp.name}</a>
+                        ) : (
+                          <button type="button" className="max-w-full truncate text-left" onClick={event => { event.stopPropagation(); handleSelectFeature(f); }} aria-label={`${fp.name}の詳細を表示`}>{fp.name}</button>
+                        )}
                       </h4>
                       <div className="flex shrink-0 items-center gap-1">
                         <span
@@ -1706,7 +1776,7 @@ export default function SeichiMap({
           </div>
         )}
 
-        <details className="absolute left-3 top-28 z-[999] max-w-[220px] md:top-14 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)]/95 px-3 py-2 text-[10px] text-[var(--text-primary)] shadow-sm">
+        <details className="absolute left-3 top-40 z-[999] max-w-[220px] md:top-14 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)]/95 px-3 py-2 text-[10px] text-[var(--text-primary)] shadow-sm">
           <summary className="cursor-pointer font-semibold">アイコンの見方</summary>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {Object.entries(MARKER_STYLES).map(([kind, style]) => <span key={kind} className="flex items-center gap-1.5"><span style={{ color: style.color }} dangerouslySetInnerHTML={{ __html: style.svg }} />{style.label}</span>)}

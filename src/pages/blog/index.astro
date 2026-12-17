@@ -4,7 +4,16 @@ import BlogApp from '@/components/blog/BlogApp';
 import GeoPassGate from '@/components/shared/GeoPassGate';
 ---
 
-<BlogLayout title="坂道博客翻译 - Sakamichi Tools">
+<BlogLayout>
   <GeoPassGate client:load />
-  <BlogApp client:only="react" />
+  <BlogApp client:only="react">
+    <section slot="fallback" aria-busy="true" class="mx-auto max-w-[1200px] px-4 py-6">
+      <h1 class="sr-only" data-blog-heading>坂道成员博客中文翻译</h1>
+      <div role="status" class="flex justify-center py-20">
+        <span class="sr-only">正在加载博客</span>
+        <div class="size-7 rounded-full border-2 border-[var(--border-primary)] border-t-[var(--color-brand-nogi)] motion-safe:animate-spin"></div>
+      </div>
+    </section>
+  </BlogApp>
+  <noscript>请启用 JavaScript 阅读博客。<a href="/member/">成员名鉴</a></noscript>
 </BlogLayout>

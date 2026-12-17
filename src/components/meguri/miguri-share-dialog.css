@@ -1,0 +1,120 @@
+/* Summary / annual print composer. The preview and settings share a single native dialog. */
+.ms-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(920px, 95vw);
+  max-width: none;
+  max-height: 95dvh;
+  border: 0;
+  border-radius: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  padding: 0;
+  --ms-accent: var(--color-brand-nogi);
+}
+.dark .ms-dialog { --ms-accent: #e3a7eb; }
+.ms-dialog::backdrop { background: #1a11278a; }
+.ms-studio {
+  display: grid;
+  grid-template-columns: 1.18fr minmax(346px, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 12px 28px;
+  padding: 24px;
+}
+.ms-studio header, .ms-theme, .ms-actions, .ms-modes, .ms-primary, .ms-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.ms-studio h2 { font-size: 21px; font-weight: 800; }
+.ms-studio select {
+  font-size: 16px;
+  background: var(--bg-primary);
+  color: inherit;
+  font-weight: 650;
+  margin-left: auto;
+  border: none;
+  padding: 0 6px;
+  height: 44px;
+  cursor: pointer;
+}
+.ms-studio :is(button,label) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ms-studio select:focus-visible { outline: 2px solid var(--ms-accent); outline-offset: -2px; border-radius: 6px; }
+.ms-studio button:disabled { opacity: .4; cursor: default; }
+.ms-studio button:not(:disabled):hover { color: var(--ms-accent); }
+.ms-studio header button { width: 44px; margin-right: -8px; }
+.ms-studio p, .ms-studio details { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+.ms-studio summary { padding: 10px 0; cursor: pointer; }
+.ms-print {
+  display: grid;
+  place-items: center;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  padding: 16px;
+  height: clamp(444px, 75dvh, 600px);
+}
+.ms-print img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(clamp(444px, 75dvh, 600px) - 32px);
+  border-radius: 7px;
+  box-shadow: 0 4px 20px #21172b14;
+}
+.ms-modes { justify-content: flex-start; gap: 24px; border-bottom: 1px solid var(--border-primary); }
+.ms-modes button { color: var(--text-secondary); }
+.ms-modes button[aria-pressed=true] { color: var(--ms-accent); box-shadow: 0 2px var(--ms-accent); }
+.ms-theme { margin-top: 16px; font-size: 14px; }
+.ms-theme strong { text-transform: capitalize; }
+.ms-theme button { color: var(--text-secondary); font-size: 13px; }
+.ms-swatches { gap: 0; margin: 0 -3px 10px; }
+.ms-swatches button { flex: 1; }
+.ms-swatches span { display: grid; place-items: center; width: clamp(20px, 6vw, 26px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px #8884; }
+.ms-swatches button[aria-pressed=true] span { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.ms-settings label { gap: 9px; }
+.ms-settings input { width: 18px; height: 18px; accent-color: var(--color-brand-nogi); }
+.ms-primary { gap: 10px; }
+.ms-primary button { border-radius: 10px; background: var(--bg-secondary); flex: 1; }
+.ms-primary button:first-child { background: var(--text-primary); color: var(--bg-primary); }
+.ms-primary button:first-child:not(:disabled):hover { background: var(--ms-accent); color: var(--bg-primary); }
+.ms-actions { flex-wrap: wrap; margin: 5px 0 10px; border-bottom: 1px solid var(--border-primary); }
+.ms-actions button { font-size: 13px; }
+@media(max-width: 759px) {
+  .ms-dialog { width: min(480px, 100%); max-height: 98dvh; margin: auto auto 0; border-radius: 20px 20px 0 0; }
+  .ms-studio { display: flex; flex-direction: column; gap: 6px; padding: 10px 18px max(14px, env(safe-area-inset-bottom)); }
+  .ms-studio h2 { font-size: 18px; }
+  .ms-studio p { font-size: 12px; }
+  .ms-print { height: clamp(182px, 98dvh - 402px, 48dvh); padding: 6px; }
+  .ms-print img { max-height: calc(clamp(182px, 98dvh - 402px, 48dvh) - 12px); }
+  .ms-theme, .ms-swatches { margin-block: 0; }
+  .ms-settings > p { margin-top: 6px; }
+  .ms-actions { margin-block: 2px 7px; }
+}
+@media(max-width: 380px) {
+  .ms-actions svg { display: none; }
+  .ms-actions button { font-size: 12px; }
+}
+.ms-studio .ms-actions { justify-content: space-evenly; margin: 0; }
+.ms-studio .mg-social { margin-bottom: 6px; }
+@media(max-width:759px) {
+  .ms-print { height: clamp(174px, 98dvh - 438px, 46dvh); }
+  .ms-print img { max-height: calc(clamp(174px, 98dvh - 438px, 46dvh) - 12px); }
+}

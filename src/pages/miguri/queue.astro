@@ -6,14 +6,14 @@ const queueUrl = 'https://meets.46log.com/';
 ---
 
 <BaseLayout
-  title="咪咕力排队监控 - Sakamichi Tools"
+  title="forTUNE meets 咪咕力排队人数与等待时间｜46log"
   description="三坂 forTUNE meets 排队监控：实时人数与等待、全员趋势、历史场次回顾及模型参考。"
   hideFooter
 >
   <section class="queue-section" aria-label="咪咕力排队监控">
     <header class="queue-toolbar">
       <div>
-        <a href="/miguri" class="queue-back"><ArrowLeft size={13} /> 咪咕力管理</a>
+        <a href="/miguri/" class="queue-back"><ArrowLeft size={13} /> 咪咕力管理</a>
         <h1>排队监控 <span>forTUNE meets</span></h1>
       </div>
       <a id="queue-standalone" href={queueUrl} target="_blank" rel="noopener noreferrer" class="queue-open">
@@ -24,6 +24,7 @@ const queueUrl = 'https://meets.46log.com/';
     <iframe
       id="queue-frame"
       src={queueUrl}
+      allow="fullscreen"
       title="forTUNE meets 三坂排队监控与历史档案"
       referrerpolicy="strict-origin-when-cross-origin"
       sandbox="allow-scripts allow-same-origin allow-downloads"

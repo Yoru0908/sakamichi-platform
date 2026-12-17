@@ -6,7 +6,7 @@ import SharePanel from '@/components/shared/SharePanel';
 import { proxyImageUrl } from '@/utils/proxy-image';
 import { fetchBlogById, fetchMemberBlogs, fetchMemberImages, type BlogItem } from './blog-api';
 import {
-  getGroupDisplayName, getGroupColor, withArchivedImages,
+  blogMeta, getGroupDisplayName, getGroupColor, withArchivedImages,
   extractDateParts, mapGroupName,
 } from './blog-config';
 
@@ -132,14 +132,23 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
   useEffect(() => {
     setLoading(true);
     setBlog(null);
+    let active = true;
     fetchBlogById(blogId)
-      .then(data => {
-        if (data) setBlog(data);
-        else onNavigate('#all');
-      })
-      .catch(() => onNavigate('#all'))
-      .finally(() => setLoading(false));
-  }, [blogId, onNavigate]);
+      .then(data => { if (active) setBlog(data); })
+      .catch(() => { if (active) setBlog(null); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [blogId]);
+
+  useEffect(() => {
+    if (!blog || blog.id !== blogId) return;
+    const meta = blogMeta(blog);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!;
+    const before = { title: document.title, url: canonical.href };
+    document.title = meta.title;
+    canonical.href = meta.url;
+    return () => { document.title = before.title; canonical.href = before.url; };
+  }, [blog, blogId]);
 
   // Load member blogs + avatar when blog is loaded
   useEffect(() => {
@@ -157,6 +166,11 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [blogId]);
 
+  const handleBack = useCallback(() => {
+    if (history.state?.fromBlog || document.referrer.startsWith(location.origin + '/')) history.back();
+    else onNavigate('#all');
+  }, [onNavigate]);
+
   // Left-swipe back gesture (mobile)
   useEffect(() => {
     let startX = 0;
@@ -168,7 +182,7 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
     const onTouchEnd = (e: TouchEvent) => {
       const dx = e.changedTouches[0].clientX - startX;
       const dy = Math.abs(e.changedTouches[0].clientY - startY);
-      if (dx > 80 && startX < 30 && dy < 100) window.history.back();
+      if (dx > 80 && startX < 30 && dy < 100) handleBack();
     };
     document.addEventListener('touchstart', onTouchStart, { passive: true });
     document.addEventListener('touchend', onTouchEnd, { passive: true });
@@ -176,11 +190,7 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
       document.removeEventListener('touchstart', onTouchStart);
       document.removeEventListener('touchend', onTouchEnd);
     };
-  }, []);
-
-  const handleBack = useCallback(() => {
-    window.history.back();
-  }, []);
+  }, [handleBack]);
 
   const handleDownloadImages = useCallback(async () => {
     if (!blog) return;
@@ -227,16 +237,16 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 mx-auto" style={{ borderColor: 'var(--color-brand-nogi)' }} />
-          <p className="mt-4" style={{ color: 'var(--text-secondary)' }}>加载中...</p>
-        </div>
+      <div role="status" className="flex justify-center py-20">
+        <span className="sr-only">正在加载博客</span>
+        <div className="size-7 rounded-full border-2 border-[var(--border-primary)] border-t-[var(--color-brand-nogi)] motion-safe:animate-spin" />
       </div>
     );
   }
 
-  if (!blog) return null;
+  if (!blog) return <div role="alert" className="py-8 text-center">
+    暂时无法加载这篇博客。<a className="underline" href="/blog/" data-astro-reload>返回博客列表</a>
+  </div>;
 
   const groupKey = mapGroupName(blog.group_name || '');
   const groupName = getGroupDisplayName(blog.group_name || '');
@@ -288,9 +298,9 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
           返回
         </button>
         <div className="text-sm" style={{ color: 'var(--text-tertiary)' }}>
-          <a href={`#${groupKey}`} onClick={e => { e.preventDefault(); onNavigate(`#${groupKey}`); }} style={{ color: 'inherit' }}>{groupName}</a>
+          <a href={`/blog/#${groupKey}`} onClick={e => { e.preventDefault(); onNavigate(`#${groupKey}`); }} style={{ color: 'inherit' }}>{groupName}</a>
           <span> / </span>
-          <a href={`#${groupKey}/member/${encodeURIComponent(blog.member)}`} onClick={e => { e.preventDefault(); onNavigate(`#${groupKey}/member/${encodeURIComponent(blog.member)}`); }} style={{ color: 'inherit' }}>{blog.member}</a>
+          <a href={`/blog/#${groupKey}/member/${encodeURIComponent(blog.member)}`} onClick={e => { e.preventDefault(); onNavigate(`#${groupKey}/member/${encodeURIComponent(blog.member)}`); }} style={{ color: 'inherit' }}>{blog.member}</a>
         </div>
       </div>
 
@@ -299,7 +309,7 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
         {/* Article */}
         <article style={{ background: 'var(--bg-primary)', padding: 32, borderRadius: 8 }}>
           <header className="mb-8 pb-6" style={{ borderBottom: '1px solid var(--border-primary)' }}>
-            <h1 className="text-3xl font-bold mb-3 text-center md:text-left" lang="ja" style={{ color: 'var(--text-primary)' }}>{blog.title}</h1>
+            <h1 className="text-3xl font-bold mb-3 text-center md:text-left" lang="ja" style={{ color: 'var(--text-primary)' }}>{blogMeta(blog).heading}</h1>
             {/* Meta row */}
             <div className="flex items-center justify-center md:justify-start gap-4 text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
               <span className="font-medium" lang="ja">{blog.member}</span>
@@ -347,7 +357,7 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
                 <SharePanel
                   config={{
                     url: typeof window !== 'undefined' ? window.location.href : '',
-                    title: blog.title,
+                    title: blogMeta(blog).heading,
                   }}
                   className="text-xs"
                 />
@@ -507,7 +517,7 @@ export default function BlogDetail({ blogId, onNavigate }: Props) {
             {memberBlogs.length > 10 && (
               <div style={{ marginTop: 16 }}>
                 <a
-                  href={`#${groupKey}/member/${encodeURIComponent(blog.member)}`}
+                  href={`/blog/#${groupKey}/member/${encodeURIComponent(blog.member)}`}
                   onClick={e => { e.preventDefault(); onNavigate(`#${groupKey}/member/${encodeURIComponent(blog.member)}`); }}
                   style={{
                     display: 'block', color: '#fff', background: '#9dccb5',

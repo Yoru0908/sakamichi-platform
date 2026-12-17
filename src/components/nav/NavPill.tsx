@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { NAV_ITEMS, isNavItemActive } from '@/utils/navigation';
+import { pageHref, NAV_ITEMS, isNavItemActive } from '@/utils/navigation';
 import { useLanguage } from '@/i18n/use-language';
 import { t } from '@/i18n';
 import ToolsDropdown from './ToolsDropdown';
@@ -97,7 +97,7 @@ export default function NavPill({ currentPath }: Props) {
           <a
             key={item.href}
             ref={(el) => { itemRefs.current[idx] = el; }}
-            href={item.href}
+            href={pageHref(item.href)}
             {...(RELOAD_HREFS.has(item.href) ? { 'data-astro-reload': true } : {})}
             className="relative z-10 px-3 py-1.5 text-xs font-medium rounded-full transition-colors"
             style={{

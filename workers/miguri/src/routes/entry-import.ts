@@ -40,10 +40,14 @@ export type NormalizedImportRecord = MiguriImportRecord & {
   tickets: number;
   status: 'planned' | 'won' | 'lost' | 'paid';
   resultStatus: 'pending' | 'won' | 'lost' | 'paid';
-  /** Won tickets that were never paid for: a 失効 application is void as a whole. */
+  musicChecked?: boolean;
+  /** Explicitly cancelled or lapsed. A missing holding alone does not prove cancellation. */
   lapsedTickets: number;
 };
 
+// The extension keeps the original base36 slot hash, followed by a per-account, per-slot SHA-256.
+const SCOPED_MEETS = /^(fortunemeets:[a-z0-9]{2,14}):m2:[0-9a-f]{64}$/;
+const LEGACY_MEETS = /^fortunemeets:[a-z0-9]{2,14}$/;
 const GROUPS: MiguriImportGroup[] = ['nogizaka', 'hinatazaka', 'sakurazaka'];
 const MAX_TEXT_LENGTH = 200;
 const MAX_TICKETS = 999;
@@ -116,6 +120,8 @@ export function normalizeImportRecord(input: unknown): NormalizedImportRecord | 
     ? rawSourceKey
     : `${source}:${rawSourceKey}`;
 
+  if (source === 'fortunemeets' && sourceKey.includes(':m2:') && !SCOPED_MEETS.test(sourceKey)) return null;
+
   if (typeof raw.member !== 'string') return null;
   const member = normalizeMemberName(raw.member);
   if (!member || member.length > 60) return null;
@@ -153,6 +159,18 @@ export function normalizeImportRecord(input: unknown): NormalizedImportRecord | 
       spendYen = 0;
       raw = { ...raw, resultStatus: shown > 0 ? 'won' : 'lost' };
     }
+  }
+
+  if (source === 'fortunemusic') {
+    if (raw.musicCancelledTickets !== undefined) {
+      const cancelled = normalizeCount(raw.musicCancelledTickets);
+      if (cancelled === null || raw.musicChecked !== true) return null;
+      lapsedTickets = Math.max(lapsedTickets, cancelled);
+    }
+    if (paidTickets + lapsedTickets > wonTickets || (raw.resultStatus === 'pending' && paidTickets)) return null;
+    // The pre-1.1.29 client sent a forecast for every win. Never persist it as money paid.
+    spendYen = paidTickets * 1200;
+    if (paidTickets) raw = { ...raw, resultStatus: 'paid' };
   }
 
   const category = MIGURI_IMPORT_CATEGORIES.includes(raw.category as MiguriImportCategory)
@@ -224,6 +242,7 @@ export function normalizeImportRecord(input: unknown): NormalizedImportRecord | 
     rescueTickets: rescue,
     rescueWonTickets: rescueWon !== null && rescue !== null && rescueWon <= Math.min(rescue, wonTickets) ? rescueWon : null,
     lapsedTickets,
+    ...(source === 'fortunemusic' && raw.musicChecked === true ? {musicChecked:true} : {}),
   };
 }
 
@@ -423,7 +442,13 @@ async function loadImportedEntries(
 const LAPSED_SQL = `excluded.source = 'fortunemusic'
       AND excluded.applied_tickets = miguri_user_entries.applied_tickets
       AND excluded.won_tickets < miguri_user_entries.won_tickets`;
-export const UPSERT_ENTRY_SQL = `
+function upsertEntrySql(legacy: boolean, checked = false) {
+  // A legacy client racing the first migration must not recreate the unscoped row.
+  const guard = legacy ? `WHERE NOT EXISTS (
+      SELECT 1 FROM miguri_user_entries
+      WHERE user_id = ? AND source_key >= ? AND source_key < ?
+    )` : 'WHERE 1';
+  return `
     INSERT INTO miguri_user_entries (
       id, user_id, event_slug, member_name, event_date, slot_number, tickets, status,
       source, source_key, category, venue, import_title, import_group,
@@ -431,8 +456,9 @@ export const UPSERT_ENTRY_SQL = `
       unit_price_yen, spend_yen, sign_lots, application_round, source_synced_at,
       rescue_tickets, rescue_won_tickets, lapsed_tickets
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+    ${guard}
     ON CONFLICT(user_id, source_key) WHERE source_key IS NOT NULL DO UPDATE SET
       event_slug = excluded.event_slug,
       member_name = excluded.member_name,
@@ -447,7 +473,7 @@ export const UPSERT_ENTRY_SQL = `
       import_group = excluded.import_group,
       applied_tickets = excluded.applied_tickets,
       won_tickets = CASE WHEN ${LAPSED_SQL} THEN miguri_user_entries.won_tickets ELSE excluded.won_tickets END,
-      lapsed_tickets = CASE WHEN excluded.lapsed_tickets > 0 THEN excluded.lapsed_tickets WHEN ${LAPSED_SQL} THEN miguri_user_entries.won_tickets - excluded.won_tickets ELSE 0 END,
+      lapsed_tickets = CASE WHEN ${LAPSED_SQL} THEN miguri_user_entries.won_tickets - excluded.won_tickets + excluded.lapsed_tickets ELSE excluded.lapsed_tickets END,
       paid_tickets = excluded.paid_tickets,
       unit_price_yen = excluded.unit_price_yen,
       spend_yen = excluded.spend_yen,
@@ -458,7 +484,26 @@ export const UPSERT_ENTRY_SQL = `
       rescue_tickets = CASE WHEN excluded.rescue_tickets IS NULL THEN miguri_user_entries.rescue_tickets ELSE excluded.rescue_tickets END,
       rescue_won_tickets = CASE WHEN excluded.rescue_tickets IS NULL THEN miguri_user_entries.rescue_won_tickets ELSE excluded.rescue_won_tickets END,
       updated_at = datetime('now')
+    -- Never let a legacy extension / missing page erase evidence from a successful check.
+    ${checked ? '' : `WHERE excluded.source <> 'fortunemusic'
+      OR excluded.lapsed_tickets > 0 OR excluded.paid_tickets > 0
+      OR (miguri_user_entries.paid_tickets = 0 AND miguri_user_entries.lapsed_tickets = 0
+          AND (miguri_user_entries.spend_yen = 0 OR excluded.won_tickets <> miguri_user_entries.won_tickets
+             OR excluded.applied_tickets <> miguri_user_entries.applied_tickets))`}
   `;
+}
+export const UPSERT_CHECKED_MUSIC_SQL = upsertEntrySql(false, true);
+export const UPSERT_ENTRY_SQL = upsertEntrySql(false);
+const UPSERT_LEGACY_SQL = upsertEntrySql(true);
+
+// The old row had no owner within Meets. The first re-sync claims it in place so
+// local notes, the row ID and calendar references survive. Later accounts insert their own rows.
+const CLAIM_MEETS_SQL = `
+  UPDATE miguri_user_entries SET source_key = ?
+  WHERE user_id = ? AND source = 'fortunemeets' AND source_key = ?
+    AND NOT EXISTS (SELECT 1 FROM miguri_user_entries WHERE user_id = ? AND source_key = ?)
+`;
+const OLD_CLIENT_ERROR = 'Meets 已启用多账号同步，请更新至扩展 v1.1.24 或以上后重试。';
 
 export async function handleImportMiguriEntries(req: Request, env: Env): Promise<Response> {
   const userId = await getAuthUserId(req, env);
@@ -481,42 +526,70 @@ export async function handleImportMiguriEntries(req: Request, env: Env): Promise
   }
 
   const sourceKeys = records.map((record) => record.sourceKey);
+  const hasLegacy = sourceKeys.some(key => LEGACY_MEETS.test(key));
+  if (hasLegacy) {
+    const upgraded = sourceKeys.some(key => SCOPED_MEETS.test(key)) || await env.MIGURI_DB.prepare(`
+      SELECT 1 FROM miguri_user_entries WHERE user_id = ? AND source_key GLOB 'fortunemeets:*:m2:*' LIMIT 1
+    `).bind(userId).first();
+    if (upgraded) return error(OLD_CLIENT_ERROR, 409);
+  }
   const existingKeys = await findExistingSourceKeys(env, userId, sourceKeys);
   const resolvedEventSlugs = await resolveImportEventSlugs(env, records);
 
-  const statements = records.map((record) => env.MIGURI_DB.prepare(UPSERT_ENTRY_SQL).bind(
-    nanoid(),
-    userId,
-    resolvedEventSlugs.get(record.sourceKey) || '',
-    record.member,
-    record.date,
-    record.slot,
-    record.tickets,
-    record.status,
-    record.source,
-    record.sourceKey,
-    record.category,
-    record.venue,
-    record.title,
-    record.group,
-    record.appliedTickets,
-    record.wonTickets,
-    record.paidTickets,
-    record.unitPriceYen,
-    record.spendYen,
-    record.signLots,
-    record.applicationRound,
-    record.sourceSyncedAt,
-    record.rescueTickets,
-    record.rescueWonTickets,
-    record.lapsedTickets,
-  ));
+  const upsert = (record: NormalizedImportRecord) => {
+    const key = record.sourceKey;
+    const legacy = LEGACY_MEETS.test(key);
+    return env.MIGURI_DB.prepare(legacy ? UPSERT_LEGACY_SQL : record.musicChecked ? UPSERT_CHECKED_MUSIC_SQL : UPSERT_ENTRY_SQL).bind(
+      nanoid(),
+      userId,
+      resolvedEventSlugs.get(record.sourceKey) || '',
+      record.member,
+      record.date,
+      record.slot,
+      record.tickets,
+      record.status,
+      record.source,
+      record.sourceKey,
+      record.category,
+      record.venue,
+      record.title,
+      record.group,
+      record.appliedTickets,
+      record.wonTickets,
+      record.paidTickets,
+      record.unitPriceYen,
+      record.spendYen,
+      record.signLots,
+      record.applicationRound,
+      record.sourceSyncedAt,
+      record.rescueTickets,
+      record.rescueWonTickets,
+      record.lapsedTickets,
+      ...(legacy ? [userId, key + ':m2:', key + ':m2;'] : []),
+    );
+  };
 
-  for (const statementChunk of chunk(statements, WRITE_CHUNK_SIZE)) {
-    await env.MIGURI_DB.batch(statementChunk);
+  for (const group of chunk(records, WRITE_CHUNK_SIZE)) {
+    const statements = [];
+    const claims = new Map<number, string>();
+    for (const record of group) {
+      const key = record.sourceKey;
+      const base = SCOPED_MEETS.exec(key)?.[1];
+      if (base && !existingKeys.has(key)) {
+        claims.set(statements.length, key);
+        statements.push(env.MIGURI_DB.prepare(CLAIM_MEETS_SQL).bind(key, userId, base, userId, key));
+      }
+      statements.push(upsert(record));
+    }
+    // Each claim and its upsert must be in the same D1 transaction.
+    const results = await env.MIGURI_DB.batch(statements);
+    for (const [index, key] of claims) {
+      if (results[index].meta.changes) existingKeys.add(key);
+    }
   }
 
   const entries = await loadImportedEntries(env, userId, sourceKeys);
+  if (hasLegacy && entries.length !== records.length) return error(OLD_CLIENT_ERROR, 409);
   const affectedIds = entries.map((entry: any) => entry.id);
   try {
     await syncMiguriEntriesToGoogleCalendar(env, userId, affectedIds);

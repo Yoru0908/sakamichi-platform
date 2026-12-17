@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*", "/data/member-images.json", "/messages", "/messages/*", "/blog/*",
+    "/member/*", "/miguri/history/*", "/sitemap.xml",
+    "/seichi/", "/seichi/spot/*", "/seichi/sakurazaka/", "/seichi/hinatazaka/",
+    "/seichi/oversea/", "/seichi/yamakawa-ui/"
+  ],
+  "exclude": []
+}

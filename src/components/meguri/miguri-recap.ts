@@ -1,7 +1,7 @@
 // 年間振り返り (2026-10-27): one year of 握手会 / ライブ / サイン会 as a 1080×1350 card, in the same styles as the まとめ card.
 // Only what happened up to today counts, so a recap posted in December never shows a January date. Money is not on this card.
 import type { MiguriGroupId } from '@/utils/auth-api';
-import { isMiguriLotteryResult, lotteryResultCounts, entryLotteryCounts } from './meguri-helpers.ts';
+import { heldOf, isMiguriLotteryResult, laneMembers, lotteryResultCounts, entryLotteryCounts } from './meguri-helpers.ts';
 import { box, draw, drawStrip, H, INNER, PAD, pct, rule, themeOf, W, yearOf, type CardEntry, type MiguriShareStyle, type TextOptions } from './miguri-share.ts';
 
 /** Seconds of talk per ticket, as the person gave them: online 9s; in person Tokyo about 6s, Kyoto about 8s. Estimates, shown as 約. */
@@ -17,12 +17,13 @@ export type MiguriRecapCard = {
   realDays: number;
   signEvents: number;
   won: number;
+  held: number;
   applied: number;
   rate: number | null;
   minutes: number;
   topMember: { name: string; won: number } | null;
   topGroup: MiguriGroupId | null;
-  /** January to December: 当選枚数 up to today and the lives marked that month (null when the log is unavailable). */
+  /** January to December: 保有枚数 up to today and the lives marked that month (null when the log is unavailable). */
   months: Array<{ label: string; won: number; live: number | null }>;
 };
 
@@ -69,16 +70,15 @@ export function buildMiguriRecapCard({ entries, year, lives, today = new Date().
     const counts = lotteryResultCounts(entry);
     applied += counts.applied;
     won += counts.won;
-    if (counts.won > 0 && entry.date <= today) monthWon[Number(entry.date.slice(5, 7)) - 1] += counts.won;
-    if (counts.won > 0) {
-      memberWon.set(entry.member, (memberWon.get(entry.member) ?? 0) + counts.won);
-      if (entry.group) groupWon.set(entry.group, (groupWon.get(entry.group) ?? 0) + counts.won);
+    const held = heldOf(entry);
+    if (held > 0 && entry.date <= today) monthWon[Number(entry.date.slice(5, 7)) - 1] += held;
+    if (held > 0) {
+      for (const name of laneMembers(entry)) memberWon.set(name, (memberWon.get(name) ?? 0) + held);
+      if (entry.group) groupWon.set(entry.group, (groupWon.get(entry.group) ?? 0) + held);
     }
-    // 失効 (won but never paid) was not a session you could attend: it counts as a 当選, not as talk time or a day.
-    const held = Math.max(0, counts.won - (entry.lapsedTickets || 0));
     if (held > 0 && entry.date <= today) {
       days[kindOf(entry) === 'real' ? 'real' : 'online'].add(entry.date);
-      seconds += held * talkSecondsPerTicket(entry);
+      seconds += held * talkSecondsPerTicket(entry) * laneMembers(entry).length;
     }
   }
   const signed = own.filter((entry) => kindOf(entry) === 'sign' && entry.date <= today && entryLotteryCounts(entry).won > 0);
@@ -93,6 +93,7 @@ export function buildMiguriRecapCard({ entries, year, lives, today = new Date().
     realDays: days.real.size,
     signEvents,
     won,
+    held: results.reduce((sum, entry) => sum + heldOf(entry), 0),
     applied,
     rate: applied > 0 ? won / applied : null,
     minutes: Math.round(seconds / 60 + signings * SIGN_MINUTES),
@@ -110,10 +111,10 @@ export function miguriRecapText(card: MiguriRecapCard): string {
     `${card.year}年の推し活 振り返り`,
     '',
     card.live === null ? null : `ライブ ${card.live}本`,
-    `ミーグリ ${days}日 / 当選 ${card.won.toLocaleString('ja-JP')}枚`,
+    `ミーグリ ${days}日 / 保有 ${card.held.toLocaleString('ja-JP')}枚`,
     card.signEvents ? `サイン会 ${card.signEvents}回` : null,
     `推しと話した時間 約${hoursOf(card.minutes)}`,
-    card.topMember ? `いちばん当たったのは ${card.topMember.name}（${card.topMember.won.toLocaleString('ja-JP')}枚）` : null,
+    card.topMember ? `保有枚数トップは ${card.topMember.name}（${card.topMember.won.toLocaleString('ja-JP')}枚）` : null,
     '',
     `#${card.year}年ミーグリ振り返り #ミーグリ`,
     'https://46log.com/miguri',
@@ -168,26 +169,26 @@ export async function renderMiguriRecapImage(card: MiguriRecapCard, style: Migur
     { label: 'ミーグリ', value: String(card.onlineDays + card.realDays), unit: '日' },
     { label: '当選率', value: card.rate === null ? '—' : pct(card.rate).replace('%', ''), unit: card.rate === null ? '' : '%' },
   ];
-  const tileGap = 14, tileW = (INNER - tileGap * 3) / 4, tileY = 424, tileH = 116;
+  const tileGap = 14, tileW = (INNER - tileGap * 3) / 4, tileY = 430;
   tiles.forEach(({ label, value, unit }, index) => {
     const x = PAD + index * (tileW + tileGap);
-    box(ctx, x, tileY, tileW, tileH, theme.radius * 0.7);
-    fill();
-    text(label, x + 22, tileY + 38, { size: 22, color: theme.muted, weight: 700, max: tileW - 36 });
-    text(value, x + 22, tileY + 94, { size: 56, weight: 800, family: theme.num, max: tileW - 36 - (unit ? 30 : 0) });
+    text(label, x + 14, tileY + 38, { size: 26, color: theme.muted, weight: 700, max: tileW - 36 });
+    text(value, x + 14, tileY + 94, { size: 56, weight: 800, family: theme.num, max: tileW - 36 - (unit ? 30 : 0) });
     if (unit) {
       ctx.font = `800 56px ${theme.num}`;
       const width = Math.min(ctx.measureText(value).width, tileW - 66);
-      text(unit, x + 26 + width, tileY + 94, { size: 24, weight: 800, color: theme.muted });
+      text(unit, x + 18 + width, tileY + 94, { size: 24, weight: 800, color: theme.muted });
     }
   });
 
-  // 月ごとの当選枚数 (●= ライブ)
+  rule(ctx, theme, 559);
+
+  // 月ごとの保有枚数 (●= ライブ)
   const hasLive = card.months.some((month) => month.live !== null);
-  text('月ごとの当選枚数', PAD, 608, { size: 30, weight: 900 });
+  text('月ごとの保有枚数', PAD, 608, { size: 30, weight: 900 });
   if (hasLive) {
     ctx.font = `900 30px ${theme.body}`;
-    text('（●=ライブ、5本以上は ×N）', PAD + ctx.measureText('月ごとの当選枚数').width + 16, 608, { size: 22, weight: 500, color: theme.muted });
+    text('（●=ライブ、5本以上は ×N）', PAD + ctx.measureText('月ごとの保有枚数').width + 16, 608, { size: 22, weight: 500, color: theme.muted });
   }
   const top = Math.max(1, ...card.months.map((month) => month.won));
   const gap = 12, barWidth = (INNER - gap * 11) / 12, floor = 1080, maxHeight = 380;
@@ -218,10 +219,10 @@ export async function renderMiguriRecapImage(card: MiguriRecapCard, style: Migur
     text(month.label, cx, floor + 34, { size: 22, weight: 700, color: theme.muted, align: 'center', max: barWidth + gap });
   });
 
-  // いちばん当選した人
+  // 保有枚数が最多のメンバー
   box(ctx, PAD, 1150, INNER, 92, theme.radius * 0.7);
   fill();
-  text('いちばん当選した人', PAD + 36, 1208, { size: 28, weight: 900 });
+  text('保有枚数が最多のメンバー', PAD + 36, 1208, { size: 28, weight: 900 });
   if (card.topMember) {
     const count = `${card.topMember.won.toLocaleString('ja-JP')}枚`;
     text(count, W - PAD - 36, 1208, { size: 28, weight: 800, color: theme.muted, align: 'right', family: theme.num });

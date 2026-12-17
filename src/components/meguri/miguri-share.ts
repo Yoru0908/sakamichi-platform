@@ -2,7 +2,7 @@
 // The card text is always Japanese, whatever the UI language. It never carries future dates, venues or account info.
 // Period, card data and post text are pure (tested); the canvas drawing below is thin.
 import type { MiguriEntry, MiguriGroupId } from '@/utils/auth-api';
-import { entryLotteryCounts, isMiguriLotteryResult, lotteryResultCounts, type aggregateMiguriDashboard } from './meguri-helpers.ts';
+import { heldOf, isMiguriLotteryResult, laneMembers, type aggregateMiguriDashboard } from './meguri-helpers.ts';
 import { miguriTranslator } from '../../i18n/miguri.ts';
 
 export type MiguriPeriod = 'all' | number;
@@ -34,23 +34,23 @@ export type MiguriShareCard = {
   rate: number | null;
   wonDays: number;
   wonMembers: number;
-  /** The group with the most 当選枚数: picks the card style when it is left on 自動. */
+  /** The group with the most 保有枚数: picks the card style when it is left on 自動. */
   topGroup: MiguriGroupId | null;
   oshiType: string;
   ranking: Array<{ name: string; won: number }>;
-  /** 当選枚数 per month (per year across several years), up to today. */
+  /** 保有枚数 per month (per year across several years), up to today. */
   series: { title: string; bars: Array<{ label: string; won: number }> };
 };
 
 
 /**
- * 当選枚数 by month (or by year when 全期間 spans several years). Only dates up to today: a future month would show the schedule.
+ * 保有枚数 by month (or by year when 全期間 spans several years). Only dates up to today: a future month would show the schedule.
  * Months in between with no win are 0, so the bars keep their calendar spacing.
  */
 export function wonSeries(entries: CardEntry[], period: MiguriPeriod, today: string): MiguriShareCard['series'] {
   const rows = entries
     .filter(isMiguriLotteryResult)
-    .map((entry) => ({ date: entry.date, won: lotteryResultCounts(entry).won }))
+    .map((entry) => ({ date: entry.date, won: heldOf(entry) }))
     .filter((row) => yearOf(row.date) !== null && row.date <= today && row.won > 0);
   const byYear = period === 'all' && new Set(rows.map((row) => row.date.slice(0, 4))).size > 1;
   const sums = new Map<number, number>();
@@ -63,11 +63,11 @@ export function wonSeries(entries: CardEntry[], period: MiguriPeriod, today: str
   for (let key = Math.min(...keys); key <= Math.max(...keys); key += 1) {
     bars.push({ label: byYear ? String(key) : `${(key % 12) + 1}月`, won: sums.get(key) ?? 0 });
   }
-  return { title: byYear ? '年ごとの当選枚数' : '月ごとの当選枚数', bars };
+  return { title: byYear ? '年ごとの保有枚数' : '月ごとの保有枚数', bars };
 }
 
 /**
- * `entries` and `dashboard` are the dashboard's filtered view. 応募 / 当選 / ranking count the same results as its 中签率,
+ * `entries` and `dashboard` are the dashboard's filtered view. 応募 and 当選率 are draw results, while rankings use held tickets,
  * so the card's numbers are the ones on screen.
  */
 export function buildMiguriShareCard({ entries, dashboard, period, group, category, today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tokyo' }) }: {
@@ -82,12 +82,14 @@ export function buildMiguriShareCard({ entries, dashboard, period, group, catego
   const dates = entries.map((entry) => entry.date).filter((date) => yearOf(date) !== null && date <= today).sort();
   const won = new Map<string, number>();
   for (const entry of entries.filter(isMiguriLotteryResult)) {
-    const counts = lotteryResultCounts(entry);
-    if (counts.won > 0) won.set(entry.member, (won.get(entry.member) ?? 0) + counts.won);
+    const held = heldOf(entry);
+    if (held > 0) {
+      for (const name of laneMembers(entry)) won.set(name, (won.get(name) ?? 0) + held);
+    }
   }
   const wonByGroup = new Map<MiguriGroupId, number>();
   for (const entry of entries.filter(isMiguriLotteryResult)) {
-    if (entry.group) wonByGroup.set(entry.group, (wonByGroup.get(entry.group) ?? 0) + lotteryResultCounts(entry).won);
+    if (entry.group) wonByGroup.set(entry.group, (wonByGroup.get(entry.group) ?? 0) + heldOf(entry));
   }
   const topGroup = [...wonByGroup.entries()].filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
   const groups = new Set(entries.map((entry) => entry.group).filter(Boolean));
@@ -100,11 +102,11 @@ export function buildMiguriShareCard({ entries, dashboard, period, group, catego
     range: dates.length ? `${dates[0].replaceAll('-', '.')} – ${dates[dates.length - 1].replaceAll('-', '.')}` : null,
     spendYen: Math.round(dashboard.totalPaidSpendYen),
     applied: dashboard.totalApplied,
-    won: dashboard.totalWon,
+    won: dashboard.totalHeld,
     rate: dashboard.totalApplied > 0 ? dashboard.winRate : null,
     wonMembers: won.size,
     topGroup,
-    wonDays: new Set(entries.filter((entry) => yearOf(entry.date) !== null && entryLotteryCounts(entry).won > 0).map((entry) => entry.date)).size,
+    wonDays: new Set(entries.filter((entry) => yearOf(entry.date) !== null && heldOf(entry) > 0).map((entry) => entry.date)).size,
     // Without prices the shares fall back to ticket counts, and 推しタイプ (a spend concentration) would say DD.
     oshiType: spent ? ja(`oshi_${dashboard.oshiType}` as Parameters<typeof ja>[0]) : '—',
     ranking: [...won.entries()]
@@ -122,7 +124,7 @@ const yen = (value: number) => `¥${value.toLocaleString('ja-JP')}`;
 export function miguriShareText(card: MiguriShareCard, showSpend: boolean): string {
   return [
     card.title.join(''),
-    `応募 ${card.applied}枚 → 当選 ${card.won}枚${card.rate === null ? '' : `（当選率 ${pct(card.rate)}）`}`,
+    `応募 ${card.applied}枚 ／ 保有 ${card.won}枚${card.rate === null ? '' : `（当選率 ${pct(card.rate)}）`}`,
     showSpend && card.spendYen > 0 ? `支払総額 ${yen(card.spendYen)}` : null,
     '#ミーグリまとめ',
     'https://46log.com/miguri',
@@ -140,7 +142,7 @@ export const INNER = W - PAD * 2;
 
 export const MIGURI_SHARE_STYLES = ['sakura', 'nogi', 'hinata', 'receipt', 'forest', 'shuin', 'mint', 'poster', 'cocoa'] as const;
 export type MiguriShareStyleId = (typeof MIGURI_SHARE_STYLES)[number];
-/** 'auto' follows the group with the most 当選枚数. */
+/** 'auto' follows the group with the most 保有枚数. */
 export type MiguriShareStyle = MiguriShareStyleId | 'auto';
 
 type Strip = { kind: 'gradient'; from: string; to: string } | { kind: 'blocks'; color: string; on: number; off: number } | { kind: 'stripes'; a: string; b: string; size: number } | { kind: 'solid'; color: string };
@@ -249,37 +251,41 @@ export async function renderMiguriShareImage(card: MiguriShareCard, showSpend: b
   drawStrip(ctx, theme);
   const text = (value: string, x: number, y: number, options: TextOptions = {}) => draw(ctx, value, x, y, { color: theme.ink, family: theme.body, ...options });
 
-  text('46log MIGURI', PAD, 108, { size: 28, color: theme.brandColor, weight: 800 });
-  text(card.period === 'all' ? 'ALL TIME' : String(card.period), W - PAD, 108, { size: 28, color: theme.muted, weight: 800, align: 'right', family: theme.num });
-  text(card.title[0], PAD, 226, { size: 92, color: theme.titleColor, weight: 900, family: theme.title });
-  text(card.title[1], PAD, 326, { size: 92, weight: 900, family: theme.title });
-  text([card.range, card.scope].filter(Boolean).join(' · '), PAD, 382, { size: 30, color: theme.muted, weight: 500 });
-
-  // 当選 / 当選率
-  box(ctx, PAD, 420, INNER, 300, theme.radius);
-  if (theme.panel) {
-    ctx.fillStyle = theme.panel;
+  // Repeated petals echo the Replay cover, leaving the ranking and timeline unboxed.
+  ctx.save();
+  ctx.translate(W - PAD - 134, 192);
+  for (let i = 0; i < 13; i++) {
+    ctx.rotate(2 * Math.PI / 13);
+    ctx.globalAlpha = .27 + i * .042;
+    ctx.fillStyle = theme.acc;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(10, -50, 92, -42, 134, 0);
+    ctx.bezierCurveTo(110, 52, 40, 44, 0, 0);
     ctx.fill();
-  } else {
-    ctx.strokeStyle = theme.ink;
-    ctx.lineWidth = 3;
-    ctx.setLineDash([12, 9]);
-    ctx.stroke();
-    ctx.setLineDash([]);
   }
-  text('当選', PAD + 44, 484, { size: 30, color: theme.muted });
-  const wonText = String(card.won);
-  text(wonText, PAD + 40, 628, { size: 150, weight: 900, family: theme.num, max: 520 });
-  const wonWidth = Math.min(ctx.measureText(wonText).width, 520);
-  text('枚', PAD + 48 + wonWidth, 628, { size: 48, weight: 800 });
-  text('当選率', W - PAD - 44, 484, { size: 30, color: theme.muted, align: 'right' });
-  text(card.rate === null ? '—' : pct(card.rate), W - PAD - 44, 604, { size: 104, weight: 900, color: theme.hi, align: 'right', max: 360, family: theme.num });
-  text(`応募 ${card.applied}枚 · 当選した日 ${card.wonDays}日`, PAD + 44, 668, { size: 28, color: theme.muted, weight: 600, max: INNER - 88 });
-  text([`当選メンバー ${card.wonMembers}人`, card.oshiType !== '—' ? card.oshiType : null].filter(Boolean).join(' · '), PAD + 44, 704, { size: 28, color: theme.muted, weight: 600, max: INNER - 88 });
+  ctx.restore();
+  text('46log   /   MIGURI', PAD, 91, { size: 32, color: theme.brandColor, weight: 800 });
+  text(card.title[0], PAD, 196, { size: 82, color: theme.titleColor, weight: 900, family: theme.title });
+  text(card.title[1], PAD, 300, { size: 94, weight: 900, family: theme.title, max: INNER - 285 });
+  text([card.range, card.scope].filter(Boolean).join(' · '), PAD, 373, { size: 30, color: theme.muted, weight: 500 });
+  rule(ctx, theme, 413);
 
-  // 当選枚数ランキング
-  text('当選枚数ランキング', PAD, 792, { size: 32, weight: 800 });
-  if (showSpend && card.spendYen > 0) text(`支払総額 ${yen(card.spendYen)}`, W - PAD, 792, { size: 28, weight: 800, align: 'right', color: theme.muted, max: 460, family: theme.num });
+  // Align both headline numbers on one baseline even with a large ticket count.
+  text('保有', PAD, 477, { size: 33, color: theme.muted });
+  const wonText = card.won.toLocaleString('ja-JP');
+  text(wonText, PAD - 6, 622, { size: 146, weight: 900, family: theme.num, max: 448 });
+  const wonWidth = Math.min(ctx.measureText(wonText).width, 448);
+  text('枚', PAD + 12 + wonWidth, 618, { size: 44, weight: 800 });
+  text('当選率', W - PAD, 477, { size: 33, color: theme.muted, align: 'right' });
+  text(card.rate === null ? '—' : pct(card.rate), W - PAD, 622, { size: 114, weight: 900, color: theme.hi, align: 'right', max: 390, family: theme.num });
+  const stats = [`応募 ${card.applied}枚`, `保有日数 ${card.wonDays}日`, `対象メンバー ${card.wonMembers}人`];
+  if (card.oshiType !== '—') stats.push(card.oshiType);
+  text(stats.join('  ·  '), PAD, 695, { size: 32, color: theme.muted, weight: 600 });
+  rule(ctx, theme, 731);
+
+  text('保有枚数ランキング', PAD, 792, { size: 34, weight: 800 });
+  if (showSpend && card.spendYen > 0) text(`支払総額 ${yen(card.spendYen)}`, W - PAD, 792, { size: 30, weight: 800, align: 'right', color: theme.muted, max: 460, family: theme.num });
   const most = Math.max(1, ...card.ranking.map((row) => row.won));
   const barX = PAD + 360, barW = W - PAD - 150 - barX;
   card.ranking.forEach((row, index) => {
@@ -310,7 +316,7 @@ export async function renderMiguriShareImage(card: MiguriShareCard, showSpend: b
     ctx.fill();
     text(`${row.won}枚`, W - PAD, y + 34, { size: 32, weight: 800, align: 'right', max: 140, family: theme.num });
   });
-  if (!card.ranking.length) text('当選はまだありません', PAD, 846, { size: 28, color: theme.muted, weight: 500 });
+  if (!card.ranking.length) text('保有チケットはありません', PAD, 846, { size: 28, color: theme.muted, weight: 500 });
 
   // 月ごと / 年ごと
   const { bars } = card.series;

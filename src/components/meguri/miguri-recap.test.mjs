@@ -5,7 +5,7 @@ import { buildMiguriRecapCard, countAttendedLives, miguriRecapText, talkSecondsP
 
 const TODAY = '2026-10-26';
 const LIVES = Array.from({ length: 7 }, (_, i) => ({ id: `l${i}`, date: `2026-0${i + 2}-10`, title: 'ライブ' }));
-const online = (id, date, applied, won, extra = {}) => ({ id, member: '山川宇衣', date, slot: 1, tickets: won || applied, status: won ? 'won' : 'lost', source: 'fortunemusic', category: '個別ミーグリ', group: 'sakurazaka', eventSlug: 'e1', appliedTickets: applied, wonTickets: won, ...extra });
+const online = (id, date, applied, won, extra = {}) => ({ id, member: '山川宇衣', date, slot: 1, tickets: won || applied, status: won ? 'won' : 'lost', source: 'fortunemusic', category: '個別ミーグリ', group: 'sakurazaka', eventSlug: 'e1', appliedTickets: applied, wonTickets: won, paidTickets: won, ...extra });
 const real = (id, date, venue, applied, won) => ({ ...online(id, date, applied, won, { source: 'fortunemeets', category: 'リアミ', venue, eventSlug: 'e2' }) });
 const entries = [
   online('a', '2026-03-02', 10, 3), // 27 s
@@ -56,7 +56,7 @@ test('lives come from 参加ログ: marked, attended, that year, not 握手会 /
 
 test('recap post: no amounts, no dates', () => {
   const text = miguriRecapText(buildMiguriRecapCard({ entries, year: 2026, lives: LIVES, today: TODAY }));
-  assert.match(text, /^2026年の推し活 振り返り\n\nライブ 7本\nミーグリ 3日 \/ 当選 15枚\nサイン会 1回\n推しと話した時間 約5分\nいちばん当たったのは .+（\d+枚）\n\n#2026年ミーグリ振り返り #ミーグリ\n/);
+  assert.match(text, /^2026年の推し活 振り返り\n\nライブ 7本\nミーグリ 3日 \/ 保有 15枚\nサイン会 1回\n推しと話した時間 約5分\n保有枚数トップは .+（\d+枚）\n\n#2026年ミーグリ振り返り #ミーグリ\n/);
   assert.doesNotMatch(text, /¥|\d{4}-\d{2}/);
   assert.match(miguriRecapText(buildMiguriRecapCard({ entries, year: 2026, lives: null, today: TODAY })), /^2026年の推し活 振り返り\n\nミーグリ 3日/);
 });

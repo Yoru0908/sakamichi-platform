@@ -13,7 +13,21 @@ const BlogInteractions = lazy(() => import('./BlogInteractions'));
 type TabId = 'blog' | 'stats' | 'interactions';
 
 export default function BlogApp() {
-  const { route, navigate } = useBlogRouter();
+  const { route: current, navigate } = useBlogRouter();
+  // Keep the previous list mounted while reading, including loaded pages and filters.
+  const [listing, setListing] = useState(current.view === 'detail' ? null : current);
+  const reading = current.view === 'detail';
+  const route = reading && listing ? listing : current;
+  useEffect(() => {
+    if (!reading) {
+      setListing(current);
+      const top = history.state?.blogScroll;
+      if (typeof top === 'number') {
+        const frame = requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
+        return () => cancelAnimationFrame(frame);
+      }
+    }
+  }, [current, reading]);
   const [activeTab, setActiveTab] = useState<TabId>('blog');
   const [searchQuery, setSearchQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -55,29 +69,29 @@ export default function BlogApp() {
     if (searchRef.current) searchRef.current.value = '';
   }, []);
 
-  // Show blog detail or member page in their own layout (no top nav pills)
-  if (route.view === 'detail' && route.blogId) {
-    return (
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 16px' }}>
-        <BlogDetail blogId={route.blogId} onNavigate={navigate} />
-      </div>
-    );
-  }
+  const detail = reading && current.blogId ? (
+    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 16px' }}>
+      <BlogDetail blogId={current.blogId} onNavigate={navigate} />
+    </div>
+  ) : null;
+  if (!listing && reading) return detail;
 
   if (route.view === 'member' && route.member) {
-    return (
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 16px' }}>
+    return <>
+      <div hidden={reading} style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 16px' }}>
         <MemberPage member={route.member} group={route.group} onNavigate={navigate} />
       </div>
-    );
+      {detail}
+    </>;
   }
 
   // Grid view with compact inline navigation (matches original layout)
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+    <>
+    <div hidden={reading} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
       {/* Compact inline nav — same pattern as original */}
       <div className="blog-inline-nav">
-        <h1 className="blog-page-title">坂道博客翻译</h1>
+        {!reading && <h1 className="blog-page-title">坂道博客翻译</h1>}
         <div className="blog-nav-toolbar">
           <div className="blog-pills-row">
             {/* Group pills */}
@@ -146,5 +160,7 @@ export default function BlogApp() {
         </Suspense>
       )}
     </div>
+    {detail}
+    </>
   );
 }

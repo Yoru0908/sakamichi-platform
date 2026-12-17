@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import SoldOutMatrix from './SoldOutMatrix';
+import { t } from '@/i18n';
 import { useLanguage } from '@/i18n/use-language';
 import { miguriNow, miguriTranslator } from '@/i18n/miguri';
 import { manageNow, manageTranslator, type ManageTranslate } from '@/i18n/miguri-manage';
@@ -760,7 +761,22 @@ export default function MeguriPrototype() {
   }
 
   if (isLoading) {
-    return <div className="mx-auto max-w-[1600px] px-4 py-16 text-center text-sm text-[var(--text-tertiary)]">{tr('loading')}</div>;
+    return (
+      <section data-miguri-loading className="mx-auto max-w-[1600px] space-y-6 px-4 py-6 sm:px-6 lg:px-8" aria-busy="true">
+        <h1 className="sr-only">{tr('title')}</h1>
+        <span className="sr-only" role="status">{tr('loading')}</span>
+        <div aria-hidden="true" className="space-y-6 motion-safe:animate-pulse">
+          <div className="flex justify-between gap-4">
+            <div className="h-8 w-36 rounded-lg bg-[var(--bg-tertiary)]" />
+            <div className="h-8 w-24 rounded-lg bg-[var(--bg-tertiary)]" />
+          </div>
+          <div className="h-12 rounded-xl bg-[var(--bg-secondary)]" />
+          <div className="grid gap-4 md:grid-cols-3">
+            {[0, 1, 2].map(i => <div key={i} className="h-32 rounded-2xl bg-[var(--bg-secondary)]" />)}
+          </div>
+        </div>
+      </section>
+    );
   }
 
   if (!selectedEvent) {
@@ -769,6 +785,7 @@ export default function MeguriPrototype() {
         <div className="flex items-center gap-2">
           <Sparkles size={16} className="text-[var(--text-tertiary)]" />
           <h1 className="text-2xl font-bold text-[var(--text-primary)]">{tr('title')}</h1>
+          <a href="/miguri/history/" className="ml-auto text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
         </div>
         {error ? <p className="text-sm text-rose-600">{error}</p> : null}
         <MiguriDashboard
@@ -779,12 +796,25 @@ export default function MeguriPrototype() {
     );
   }
 
+  const pageActions = (
+    <div className="mg-page-actions">
+      <button type="button" onClick={() => setShowCalendarSubscription(true)} title={tr('calendarTitle')} aria-label={tr('calendar')}>
+        <CalendarDays size={16} /><span>{tr('calendar')}</span>
+      </button>
+      <button type="button" onClick={() => setShowImportModal(true)} title={tr('bulkImport')} aria-label={tr('bulkImport')}>
+        <ClipboardList size={16} /><span>{tr('bulkImport')}</span>
+      </button>
+    </div>
+  );
+
   return (
     <div className="mx-auto max-w-[1600px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="hidden items-center gap-2 lg:flex">
-        <Sparkles size={16} className="text-[var(--text-tertiary)]" />
-        <h1 className="text-2xl font-bold text-[var(--text-primary)]">{tr('title')}</h1>
-      </div>
+      {activeTab !== 'dashboard' && (
+        <div className="hidden items-center gap-2 lg:flex">
+          <Sparkles size={16} className="text-[var(--text-tertiary)]" />
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">{tr('title')}</h1>
+        </div>
+      )}
       {notice ? <p className="text-sm text-emerald-600">{notice}</p> : null}
       {error ? <p className="text-sm text-rose-600">{error}</p> : null}
 
@@ -799,7 +829,7 @@ export default function MeguriPrototype() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-[var(--text-primary)]">{mt('overview')}</h2>
-            <a href="/miguri/history" className="mt-1 inline-block text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
+            <a href="/miguri/history/" className="mt-1 inline-block text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
           </div>
           <button
             type="button"
@@ -883,7 +913,7 @@ export default function MeguriPrototype() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-semibold text-[var(--text-primary)]">{mt('overview')}</h2>
-                <a href="/miguri/history" className="mt-1 inline-block text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
+                <a href="/miguri/history/" className="mt-1 inline-block text-xs text-[var(--color-brand-nogi)] underline">{mt('historyLink')}</a>
               </div>
               <button
                 onClick={() => setIsSidebarOpen(false)}
@@ -946,114 +976,57 @@ export default function MeguriPrototype() {
           </div>
         </div>
 
-        <div className="min-w-0 w-full flex-1 space-y-6">
-          <div className="rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-4 sm:p-6">
-            <div className="flex flex-col gap-4 border-b border-[var(--border-secondary)] pb-8 md:flex-row md:items-start md:justify-between">
-              <div className="flex min-w-0 flex-1 items-start gap-4">
-                {activeTab !== 'dashboard' ? (
-                  <button
-                    onClick={() => setIsSidebarOpen((current) => !current)}
-                    className="mt-1 hidden h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-primary)] hover:text-[var(--text-primary)] lg:flex"
-                    title={isSidebarOpen ? mt('collapseList') : mt('expandList')}
-                  >
-                    {isSidebarOpen ? <PanelLeftClose size={20} /> : <PanelLeft size={20} />}
-                  </button>
-                ) : null}
+        <div className={`min-w-0 w-full flex-1 ${activeTab === 'dashboard' ? '' : 'space-y-6'}`}>
+          <div className={activeTab === 'dashboard' ? '' : 'rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-4 sm:p-6'}>
+            {activeTab === 'dashboard' ? (
+              <div className="mg-page-heading">
+                <div>
+                  <h1>{tr('dashboardTitle')}</h1>
+                  <p>{tr('dashboardIntro')}</p>
+                </div>
+                {pageActions}
+              </div>
+            ) : (
+              <div className="flex min-w-0 items-start gap-4">
+                <button
+                  onClick={() => setIsSidebarOpen((current) => !current)}
+                  className="mt-1 hidden h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-primary)] hover:text-[var(--text-primary)] lg:flex"
+                  title={isSidebarOpen ? mt('collapseList') : mt('expandList')}
+                >
+                  {isSidebarOpen ? <PanelLeftClose size={20} /> : <PanelLeft size={20} />}
+                </button>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     <h2 className="break-words whitespace-pre-wrap text-base font-black leading-snug text-[var(--text-primary)] sm:text-2xl lg:text-3xl">
-                      {activeTab === 'dashboard' ? tr('dashboardTitle') : selectedEvent.title}
+                      {selectedEvent.title}
                     </h2>
-                    {activeTab !== 'dashboard' ? (
-                      <span
-                        className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold sm:px-3 sm:py-1 sm:text-xs"
-                        style={{ backgroundColor: GROUP_META[selectedGroup].soft, color: GROUP_META[selectedGroup].color }}
-                      >
-                        {GROUP_META[selectedGroup].label}
-                      </span>
-                    ) : null}
+                    <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold sm:px-3 sm:py-1 sm:text-xs"
+                      style={{ backgroundColor: GROUP_META[selectedGroup].soft, color: GROUP_META[selectedGroup].color }}>
+                      {GROUP_META[selectedGroup].label}
+                    </span>
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:mt-3 sm:gap-x-4 sm:gap-y-2">
-                    {activeTab !== 'dashboard' ? (
-                      <>
-                        <a
-                          href={selectedEvent.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex min-h-11 items-center gap-1 text-[11px] font-medium text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] sm:text-xs"
-                        >
-                          {mt('sourcePage')} <ExternalLink size={12} className="sm:h-[14px] sm:w-[14px]" />
-                        </a>
-                        <div className="hidden h-3 w-[1px] bg-[var(--border-secondary)] sm:block" />
-                      </>
-                    ) : (
-                      <span className="text-xs leading-5 text-[var(--text-tertiary)]">
-                        {tr('dashboardIntro')}
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setShowCalendarSubscription(true)}
-                      className="flex min-h-11 items-center gap-1 text-[11px] font-medium text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] sm:gap-1.5 sm:text-xs"
-                      title={tr('calendarTitle')}
-                    >
-                      <CalendarDays size={12} className="sm:h-[14px] sm:w-[14px]" /> {tr('calendar')}
-                    </button>
-                    <div className="hidden h-3 w-[1px] bg-[var(--border-secondary)] sm:block" />
-                    <button onClick={() => setShowImportModal(true)} className="flex min-h-11 items-center gap-1 text-[11px] font-medium text-sky-600 hover:text-sky-700 sm:gap-1.5 sm:text-xs">
-                      <ClipboardList size={12} className="sm:h-[14px] sm:w-[14px]" /> {tr('bulkImport')}
-                    </button>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4">
+                    <a href={selectedEvent.sourceUrl} target="_blank" rel="noopener noreferrer"
+                      className="flex min-h-11 items-center gap-1 text-xs font-medium text-[var(--text-secondary)]">
+                      {mt('sourcePage')} <ExternalLink size={14} />
+                    </a>
+                    {pageActions}
                   </div>
                 </div>
               </div>
-            </div>
+            )}
 
-            {/* Tab switcher */}
-            <div className="mt-4 flex w-full items-center gap-1 overflow-x-auto rounded-xl border border-[var(--border-primary)] bg-[var(--bg-secondary)] p-1 sm:w-fit">
-              <button
-                type="button"
-                onClick={() => setActiveTab('dashboard')}
-                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors ${
-                  activeTab === 'dashboard'
-                    ? 'bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-sm'
-                    : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]'
-                }`}
-              >
-                <LayoutDashboard size={13} /> Dashboard
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('manage')}
-                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors ${
-                  activeTab === 'manage'
-                    ? 'bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-sm'
-                    : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]'
-                }`}
-              >
-                <ClipboardList size={13} /> {tr('tabManage')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('soldout')}
-                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors ${
-                  activeTab === 'soldout'
-                    ? 'bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-sm'
-                    : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]'
-                }`}
-              >
-                <BarChart3 size={13} /> {tr('tabSoldout')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('lottery')}
-                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors ${
-                  activeTab === 'lottery'
-                    ? 'bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-sm'
-                    : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]'
-                }`}
-              >
-                <Ticket size={13} /> {tr('tabLottery')}
-              </button>
+            <div className="mg-views" role="group" aria-label={tr('title')}>
+              {([
+                ['dashboard', LayoutDashboard, 'Dashboard'],
+                ['manage', ClipboardList, tr('tabManage')],
+                ['soldout', BarChart3, tr('tabSoldout')],
+                ['lottery', Ticket, tr('tabLottery')],
+              ] as const).map(([tab, Icon, label]) => (
+                <button type="button" key={tab} aria-pressed={activeTab === tab} onClick={() => setActiveTab(tab)}>
+                  <Icon size={15} /> {label}
+                </button>
+              ))}
             </div>
 
             {activeTab === 'soldout' ? (

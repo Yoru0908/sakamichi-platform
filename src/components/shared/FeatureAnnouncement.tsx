@@ -5,33 +5,33 @@ import type { Language } from '@/stores/language';
 
 // One-time popup (2026-10-28): desktop only, marked seen as soon as it shows. Bump the id for the next one.
 const STORAGE_KEY = 'feature-announcement-seen';
-const ANNOUNCEMENT_ID = 'miguri-lapse-resync-2026-10-28';
+const ANNOUNCEMENT_ID = 'miguri-sync-1.1.29.5-2026-12-15';
 const DESKTOP = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
 
 const COPY: Record<Language, { title: string; lead: string; points: string[]; note: string; go: string; close: string; x: string }> = {
   zh: {
     title: 'Music 履历已更新：请再同步一次',
-    lead: '之前没付款而失效的 Music 当选，被算进了持有张数和金额里，现在已修正：',
-    points: ['手续期限已过、整笔申请被官方取消（失效）的当选，不再计入持有张数和金额', '请到「咪咕力管理」重新同步一次 Music，旧记录才会被更正'],
-    note: '还在手续期限内、未付款的当选，官方页面上看不出来，暂时仍会计入；过期变成失效后再同步一次即可去掉。',
+    lead: 'Music 的中签数和保有数现在分开统计。',
+    points: ['中签率按抽选结果计算。只有已核实付款或保有的券才计入持券和金额。', '官方站点繁忙时扩展会自动等待并重试。请更新到扩展 1.1.29.6，再到「咪咕力管理」同步 Music。'],
+    note: '已付款但没使用的券仍计入。Meets 的应募费用计算方式不变。',
     go: '去同步',
     close: '知道了',
     x: '关闭',
   },
   ja: {
     title: 'Music 履歴を修正しました：もう一度同期してください',
-    lead: '未入金で失効した Music の当選が、所持枚数と金額に含まれていた問題を修正しました：',
-    points: ['手続き期限切れで応募ごとキャンセル（失効）になった当選は、所持枚数・金額に入らなくなります', '「ミーグリ管理」で Music をもう一度同期すると、これまでの記録が修正されます'],
-    note: '手続き期限内でまだ未入金の当選は公式ページから判別できないため、今は含まれます。失効になった後にもう一度同期すると外れます。',
+    lead: 'Music の当選数と保有数を分けて集計します。',
+    points: ['当選率は抽選結果から算出し、保有枚数と金額には入金または保有を確認できた分だけを含めます。', '公式サイトが混み合ったときは自動で待って再試行します。拡張機能を 1.1.29.6 に更新し、「ミーグリ管理」で Music を再同期してください。'],
+    note: '支払い済みの未使用券も含みます。Meets の応募費用の計算方法は変わりません。',
     go: '同期する',
     close: 'OK',
     x: '閉じる',
   },
   en: {
     title: 'Music history fixed: please sync again',
-    lead: 'Music wins that lapsed unpaid were counted as held tickets and spend. That is fixed:',
-    points: ['Wins from an application the official site cancelled for a missed payment deadline (失効) no longer count as held or as spend', 'Sync Music again in Miguri Manager to correct your existing records'],
-    note: 'Unpaid wins still inside the payment window cannot be told apart on the official page, so they count for now. Sync again after they lapse and they drop out.',
+    lead: 'Music now separates lottery wins from ticket holdings.',
+    points: ['Win rates use the original draw. Only confirmed payments or holdings count toward tickets and spending.', 'The extension now waits and retries when the official site is busy. Update to 1.1.29.6 and sync Music again in Miguri Manager.'],
+    note: 'Paid tickets still count if unused. Meets application costs are unchanged.',
     go: 'Go sync',
     close: 'Got it',
     x: 'Close',

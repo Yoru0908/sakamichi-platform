@@ -100,7 +100,7 @@ export interface MiguriEntry {
   appliedTickets: number;
   wonTickets: number;
   paidTickets: number;
-  /** 失効：未付款而失効的中签张数；实际持有 = wonTickets - lapsedTickets */
+  /** 失効：未付款而失効的中签张数；Music 保有还须以 paidTickets 为上限 */
   lapsedTickets?: number;
   /** Meets 保障：用 1 次落选后发的 R 序列号应募的张数（那张碟已在落选时算过）。null = 旧扩展同步，不知道 */
   rescueTickets?: number | null;
@@ -177,7 +177,7 @@ export interface MiguriImportRecord {
   appliedTickets: number;
   wonTickets: number;
   paidTickets: number;
-  /** 失効：未付款而失效的中签张数；实际持有 = wonTickets - lapsedTickets */
+  /** 失効：未付款而失效的中签张数；Music 保有还须以 paidTickets 为上限 */
   lapsedTickets?: number;
   unitPriceYen: number;
   spendYen: number;
@@ -317,6 +317,20 @@ export function createMiguriEntries(payload: CreateMiguriEntriesRequest): Promis
     body: JSON.stringify(payload),
   });
 }
+
+export type AppPayLedger = {
+  owner: string;
+  totals: { year: string; game: string; count: number; yen: number }[];
+};
+export type LedgerRow = { year:string; source:string; count:number; yen:number };
+export const ledgerTotals = () => miguriFetch<{shopOwner:string; totals:LedgerRow[]}>('/ledger', {cache:'no-store'});
+export const clearShop = (owner:string) => miguriFetch<{cleared:boolean}>('/shop', {
+  method:'DELETE', body:JSON.stringify({owner}),
+});
+export const appPayTotals = () => miguriFetch<AppPayLedger>('/app-pay');
+export const clearAppPay = (owner: string) => miguriFetch<{cleared: boolean}>('/app-pay', {
+  method: 'DELETE', body: JSON.stringify({owner}),
+});
 
 export function importMiguriEntries(records: MiguriImportRecord[]): Promise<ApiResponse<MiguriImportPayload>> {
   return miguriFetch<MiguriImportPayload>('/entries/import', {

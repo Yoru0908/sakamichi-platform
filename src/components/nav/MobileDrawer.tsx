@@ -6,7 +6,7 @@ import { $theme, toggleTheme } from '@/stores/theme';
 import { $auth } from '@/stores/auth';
 import { setLanguage, LANGUAGE_LABELS, type Language } from '@/stores/language';
 import { t } from '@/i18n';
-import { MOBILE_NAV_GROUPS } from '@/utils/navigation';
+import { pageHref, MOBILE_NAV_GROUPS } from '@/utils/navigation';
 import { X, Moon, Sun, Globe, User, LogIn, ChevronRight } from 'lucide-react';
 
 const LANGUAGES: Language[] = ['zh', 'en', 'ja'];
@@ -60,7 +60,7 @@ export default function MobileDrawer({ currentPath }: Props) {
               {group.items.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={pageHref(item.href)}
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noopener noreferrer' : undefined}
                   onClick={closeDrawer}

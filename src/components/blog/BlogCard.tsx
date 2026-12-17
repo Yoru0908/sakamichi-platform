@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 import type { BlogItem } from './blog-api';
-import { getCloudinaryUrl, getGroupColor, mapGroupName, nextImageCandidate } from './blog-config';
+import { blogMeta, getCloudinaryUrl, getGroupColor, mapGroupName, nextImageCandidate } from './blog-config';
 
 interface Props {
   blog: BlogItem;
@@ -22,6 +22,7 @@ function BlogCard({ blog, index, onNavigate }: Props) {
   const formattedDate = blog.formatted_date || blog.publish_date || '未知日期';
 
   const handleClick = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     onNavigate(`#blog/${blog.id}`);
   };
@@ -36,7 +37,7 @@ function BlogCard({ blog, index, onNavigate }: Props) {
 
   return (
     <a
-      href={`#blog/${blog.id}`}
+      href={`/blog/${blog.id}/`} data-astro-reload
       className="blog-card visible"
       onClick={handleClick}
     >
@@ -77,7 +78,7 @@ function BlogCard({ blog, index, onNavigate }: Props) {
           </span>
         </div>
         <div className="blog-meta mb-2">{formattedDate} {blog.group_name || ''}</div>
-        <h3 className="blog-title" lang="ja">{blog.title || ''}</h3>
+        <h3 className="blog-title" lang="ja">{blogMeta(blog).heading}</h3>
       </div>
     </a>
   );

@@ -8,7 +8,7 @@ import { miguriMessages, miguriTranslator } from '../../i18n/miguri.ts';
 
 const music = (id, member, date, applied, won, extra = {}) => ({
   id, member, date, slot: 1, tickets: won || applied, status: won ? 'won' : 'lost', source: 'fortunemusic',
-  category: '個別ミーグリ', group: 'sakurazaka', appliedTickets: applied, wonTickets: won, eventTitle: '櫻坂46 13thシングル', ...extra,
+  category: '個別ミーグリ', group: 'sakurazaka', appliedTickets: applied, wonTickets: won, paidTickets: won, eventTitle: '櫻坂46 13thシングル', ...extra,
 });
 const entries = [
   music('a', '山川宇衣', '2025-11-02', 10, 4),
@@ -31,7 +31,7 @@ test('years come from the records, newest first; undated records count only unde
   assert.deepEqual(inMiguriPeriod(entries, 2024), []);
 });
 
-test('2026 card: the dashboard totals for that year, ranking by 当選枚数, Japanese title', () => {
+test('2026 card: the dashboard totals for that year, ranking by 保有枚数, Japanese title', () => {
   const year = card(2026);
   const own = inMiguriPeriod(entries, 2026);
   assert.equal(year.applied, own.reduce((n, e) => n + e.appliedTickets, 0));
@@ -72,7 +72,7 @@ test('no prices → no 推しタイプ guess; empty period → zero card', () =>
 test('post text is Japanese; the amount only when 金額を載せる is on', () => {
   const year = card(2026);
   const withSpend = miguriShareText(year, true), without = miguriShareText(year, false);
-  assert.match(withSpend, /^2026年ミーグリまとめ\n応募 38枚 → 当選 16枚（当選率 42%）\n支払総額 ¥[\d,]+\n/);
+  assert.match(withSpend, /^2026年ミーグリまとめ\n応募 38枚 ／ 保有 16枚（当選率 42%）\n支払総額 ¥[\d,]+\n/);
   assert.doesNotMatch(without, /¥/);
   assert.doesNotMatch(withSpend, /支出の/); // the spend share per member is never posted
   assert.match(without, /#ミーグリまとめ\nhttps:\/\/46log\.com\/miguri$/);
@@ -87,7 +87,7 @@ test('dashboard dictionary: placeholders fill in; en has its own text', () => {
   assert.equal(Object.keys(miguriMessages.en).length, Object.keys(miguriMessages.zh).length);
 });
 
-test('style follows the group with the most 当選枚数; monthly series stops at today', () => {
+test('style follows the group with the most 保有枚数; monthly series stops at today', () => {
   const mixed = [
     music('a', '山川宇衣', '2026-03-02', 4, 3, { group: 'sakurazaka' }),
     music('b', '遠藤さくら', '2026-05-09', 10, 8, { group: 'nogizaka' }),
@@ -100,6 +100,6 @@ test('style follows the group with the most 当選枚数; monthly series stops a
   assert.equal(resolveMiguriShareStyle('receipt', c), 'receipt');
   assert.equal(resolveMiguriShareStyle('auto', { topGroup: null }), 'sakura');
   assert.deepEqual(c.series.bars, [{ label: '3月', won: 3 }, { label: '4月', won: 0 }, { label: '5月', won: 10 }]);
-  assert.equal(c.series.title, '月ごとの当選枚数');
-  assert.equal(card('all', [...mixed, music('e', '山川宇衣', '2025-11-02', 2, 1, { group: 'sakurazaka' })]).series.title, '年ごとの当選枚数');
+  assert.equal(c.series.title, '月ごとの保有枚数');
+  assert.equal(card('all', [...mixed, music('e', '山川宇衣', '2025-11-02', 2, 1, { group: 'sakurazaka' })]).series.title, '年ごとの保有枚数');
 });

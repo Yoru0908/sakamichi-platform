@@ -35,6 +35,7 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { labelKey: 'nav.events', href: '/events', icon: 'Ticket' },
       { labelKey: 'nav.event_history', href: '/events/history', icon: 'BookOpen' },
+      { labelKey: 'nav.ledger', href: '/events/ledger', icon: 'Archive' },
     ],
   },
   {
@@ -76,6 +77,7 @@ export const MOBILE_NAV_GROUPS: NavGroup[] = [
     items: [
       { labelKey: 'nav.events', href: '/events', icon: 'Ticket' },
       { labelKey: 'nav.event_history', href: '/events/history', icon: 'BookOpen' },
+      { labelKey: 'nav.ledger', href: '/events/ledger', icon: 'Archive' },
     ],
   },
   {
@@ -130,3 +132,8 @@ export const FOOTER_HELP_LINKS: NavItem[] = [
   { labelKey: 'footer.contact', href: '/contact' },
   { labelKey: 'footer.links', href: '/links' },
 ];
+
+// Keep navigation keys stable for active states and full reloads. Only format the rendered link.
+export function pageHref(href: string): string {
+  return /^\/[\w-]+(?:\/[\w-]+)*$/.test(href) ? href + '/' : href;
+}

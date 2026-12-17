@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Camera, FileText, Captions, Wrench, ArrowRight, Ticket, MapPin, MessageSquare } from 'lucide-astro';
 import { t, type TranslationKey } from '@/i18n';
-import { MAIJEV_TOOL_HREF } from '@/utils/navigation';
+import { pageHref, MAIJEV_TOOL_HREF } from '@/utils/navigation';
 
 type Tool = { titleKey: TranslationKey; descKey: TranslationKey; href: string; color: string; iconIdx: number; external?: boolean };
 const categories: { key: TranslationKey; tools: Tool[] }[] = [
@@ -39,7 +39,7 @@ const categories: { key: TranslationKey; tools: Tool[] }[] = [
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-3" data-i18n={category.key}>{t(category.key)}</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {category.tools.map((tool) => (
-            <a href={tool.href} target={tool.external ? '_blank' : undefined} rel={tool.external ? 'noopener noreferrer' : undefined}
+            <a href={pageHref(tool.href)} target={tool.external ? '_blank' : undefined} rel={tool.external ? 'noopener noreferrer' : undefined}
               class="group relative flex flex-col p-5 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--border-secondary)] transition-all duration-200">
               <div class="flex items-start justify-between mb-3">
                 <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style={`background: color-mix(in srgb, ${tool.color} 12%, transparent); color: ${tool.color};`}>

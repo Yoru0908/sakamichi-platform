@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useId } from 'react';
 import { useLanguage } from '@/i18n/use-language';
 import { t } from '@/i18n';
 import { ChevronDown } from 'lucide-react';
-import type { NavItem } from '@/utils/navigation';
+import { pageHref, type NavItem } from '@/utils/navigation';
 
 interface Props {
   item: NavItem;
@@ -78,7 +78,7 @@ export default function ToolsDropdown({ item, currentPath, pillState = 'idle' }:
     >
       <a
         ref={triggerRef}
-        href={item.href}
+        href={pageHref(item.href)}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         className="relative z-10 flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-full transition-colors"
@@ -104,7 +104,7 @@ export default function ToolsDropdown({ item, currentPath, pillState = 'idle' }:
             {item.children.map((child) => (
               <a
                 key={child.href}
-                href={child.href}
+                href={pageHref(child.href)}
                 target={child.external ? '_blank' : undefined}
                 rel={child.external ? 'noopener noreferrer' : undefined}
                 className={`block px-4 py-2.5 text-sm transition-colors ${

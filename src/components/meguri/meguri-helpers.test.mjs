@@ -121,37 +121,37 @@ test('prepareEntriesForCalendar prefers official Music data and excludes losses'
     {
       id: 'round-1', eventSlug: 'sakurazaka_202606', source: 'fortunemusic',
       member: '山川宇衣', date: '2026-06-14', slot: 6, tickets: 3,
-      wonTickets: 3, status: 'won',
+      wonTickets: 3, paidTickets: 3, status: 'won',
     },
     {
       id: 'round-2', eventSlug: 'sakurazaka_202606', source: 'fortunemusic',
       member: '山川宇衣', date: '2026-06-14', slot: 6, tickets: 3,
-      wonTickets: 3, status: 'won',
+      wonTickets: 3, paidTickets: 3, status: 'won',
     },
     {
       id: 'round-3-lost', eventSlug: 'sakurazaka_202606', source: 'fortunemusic',
       member: '山川宇衣', date: '2026-06-14', slot: 6, tickets: 3,
-      wonTickets: 0, status: 'lost',
+      wonTickets: 0, paidTickets: 0, status: 'lost',
     },
     {
       id: 'round-3-a', eventSlug: 'sakurazaka_202606', source: 'fortunemusic',
       member: '山川宇衣', date: '2026-06-14', slot: 6, tickets: 1,
-      wonTickets: 1, status: 'won',
+      wonTickets: 1, paidTickets: 1, status: 'won',
     },
     {
       id: 'round-3-b', eventSlug: 'sakurazaka_202606', source: 'fortunemusic',
       member: '山川宇衣', date: '2026-06-14', slot: 6, tickets: 2,
-      wonTickets: 2, status: 'won',
+      wonTickets: 2, paidTickets: 2, status: 'won',
     },
     {
       id: 'round-3-c', eventSlug: 'sakurazaka_202606', source: 'fortunemusic',
       member: '山川宇衣', date: '2026-06-14', slot: 6, tickets: 3,
-      wonTickets: 3, status: 'won',
+      wonTickets: 3, paidTickets: 3, status: 'won',
     },
     {
       id: 'round-3-d', eventSlug: 'sakurazaka_202606', source: 'fortunemusic',
       member: '山川宇衣', date: '2026-06-14', slot: 6, tickets: 1,
-      wonTickets: 1, status: 'won',
+      wonTickets: 1, paidTickets: 1, status: 'won',
     },
   ];
 
@@ -282,7 +282,7 @@ test('aggregateMiguriDashboard counts lost Meets CDs as paid in shares and break
       source: 'fortunemusic',
       category: '個別ミーグリ',
       appliedTickets: 10,
-      wonTickets: 6,
+      wonTickets: 6, paidTickets: 6,
       unitPriceYen: 2000,
       spendYen: 12000,
       applicationRound: '第1次',
@@ -572,7 +572,7 @@ test('aggregateMiguriDashboard applies the limited-edition discount only to Meet
       status: 'won',
       source: 'fortunemusic',
       category: '個別ミーグリ',
-      wonTickets: 1,
+      wonTickets: 1, paidTickets: 1,
       unitPriceYen: 2100,
       spendYen: 2100,
     },
@@ -765,7 +765,7 @@ test('countPendingDraftRecords sums slot counts across pending drafts', () => {
 test('失効 tickets keep 中签 and 中签率 but leave spend and calendar', async () => {
   const { resolveMiguriEntrySpend, prepareEntriesForCalendar } = await import('./meguri-helpers.ts');
   const entry = { id: 'x', eventSlug: 'e', member: '山川宇衣', date: '2026-10-18', slot: 1, tickets: 3, status: 'won', source: 'fortunemusic',
-    category: '個別ミーグリ', group: 'sakurazaka', appliedTickets: 5, wonTickets: 3, paidTickets: 0, lapsedTickets: 1, unitPriceYen: 1200, spendYen: 2400, signLots: 0 };
+    category: '個別ミーグリ', group: 'sakurazaka', appliedTickets: 5, wonTickets: 3, paidTickets: 2, lapsedTickets: 1, unitPriceYen: 1200, spendYen: 2400, signLots: 0 };
   assert.equal(resolveMiguriEntrySpend(entry).spendYen, 2400);
   assert.equal(prepareEntriesForCalendar([entry])[0].tickets, 2);
   assert.equal(prepareEntriesForCalendar([{ ...entry, lapsedTickets: 3 }]).length, 0);
@@ -911,7 +911,7 @@ test('buildMiguriWinRateTrend: with no pending entries each member total equals 
 test('下一站 and member counts schedule only held tickets: a 失効 application is not a session to attend', () => {
   const row = (id, member, lapsedTickets) => ({
     id, member, date: '2026-10-31', slot: 3, tickets: 3, status: 'won', source: 'fortunemusic', category: '個別ミーグリ',
-    appliedTickets: 3, wonTickets: 3, lapsedTickets, unitPriceYen: 1200, spendYen: 0, sourceSyncedAt: '2026-10-28T00:00:00.000Z',
+    appliedTickets: 3, wonTickets: 3, paidTickets: 3, lapsedTickets, unitPriceYen: 1200, spendYen: 0, sourceSyncedAt: '2026-10-28T00:00:00.000Z',
   });
   const dashboard = aggregateMiguriDashboard([row('a', '山崎天', 3), row('b', '谷口愛季', 1)], '2026-10-28');
   assert.deepEqual(dashboard.nextStops.map((stop) => [stop.date, stop.tickets]), [['2026-10-31', 2]]);

@@ -213,13 +213,23 @@ export function inferEventState(
   return 'ended';
 }
 
+/** Meets stores prizeInfo.members.join('・') as the lane key. Only expand it for member statistics. */
+export function laneMembers(entry: Pick<DashboardEntryLike, 'member' | 'source' | 'category'>): string[] {
+  if (entry.source === 'fortunemeets' && (entry.category === '全国ミーグリ' || entry.category === 'リアミ')
+      && entry.member.includes('・')) {
+    const names = entry.member.split('・').map(name => name.replace(/\s/g, ''));
+    if (names.every(Boolean)) return [...new Set(names)];
+  }
+  return [entry.member];
+}
+
 export function summarizeEntries<T extends EntryLike>(entries: T[]) {
   return {
     totalTickets: entries.reduce((sum, entry) => sum + entry.tickets, 0),
     totalSlots: new Set(
       entries.map((entry) => `${entry.date}::${entry.slot}::${entry.member}`),
     ).size,
-    uniqueMembers: new Set(entries.map((entry) => entry.member)).size,
+    uniqueMembers: new Set(entries.flatMap(laneMembers)).size,
     uniqueDates: new Set(entries.map((entry) => entry.date)).size,
   };
 }
@@ -281,6 +291,14 @@ function meetsDiscountMultiplier(value: number) {
   return 1 - discountPct / 100;
 }
 
+/** Music: a positive paid count is order/holding evidence. An unchecked legacy win is
+ * still a draw result, but it is not a confirmed purchase. Never subtract a lapse twice. */
+export function heldOf(entry: DashboardEntryLike) {
+  const available = Math.max(0, entryLotteryCounts(entry).won - (entry.lapsedTickets || 0));
+  if (entry.source !== 'fortunemusic') return available;
+  return Math.min(available, Math.max(0, entry.paidTickets ?? 0));
+}
+
 export function resolveMiguriEntrySpend(
   entry: DashboardEntryLike,
   meetsDiscountPct = 0,
@@ -295,11 +313,8 @@ export function resolveMiguriEntrySpend(
           : 0
       ),
   );
-  // 失効的券没有付款，不计入金额。
-  const countedTickets = entry.source === 'fortunemeets'
-    ? wonTickets
-    : Math.max(0, (entry.paidTickets || wonTickets) - (entry.lapsedTickets || 0));
   if (entry.source === 'fortunemusic') {
+    const countedTickets = heldOf(entry);
     return {
       spendYen: countedTickets * 1200,
       unitPriceYen: 1200,
@@ -348,6 +363,7 @@ export function resolveMiguriEntrySpend(
       unpricedTickets: meetsTickets > 0 && priceYen === 0 ? meetsTickets : 0,
     };
   }
+  const countedTickets = Math.max(0, (entry.paidTickets || wonTickets) - (entry.lapsedTickets || 0));
   if ((entry.spendYen || 0) > 0) {
     return {
       spendYen: entry.spendYen || 0,
@@ -444,7 +460,8 @@ export function aggregateMiguriDashboard(
 ) {
   // 失効 tickets were never paid for, so they are not a session you will attend: schedule what is still held.
   const scheduleEntries = entries.map((entry) => (
-    entry.lapsedTickets ? { ...entry, tickets: Math.max(0, entry.tickets - entry.lapsedTickets) } : entry
+    entry.source === 'fortunemusic' ? { ...entry, tickets: heldOf(entry) }
+    : entry.lapsedTickets ? { ...entry, tickets: Math.max(0, entry.tickets - entry.lapsedTickets) } : entry
   )).filter((entry) => (
     entry.tickets > 0
     && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
@@ -455,6 +472,8 @@ export function aggregateMiguriDashboard(
   const categorySpend = new Map<string, number>();
   const memberTickets = new Map<string, number>();
   const memberSpend = new Map<string, number>();
+  const memberResults = new Map<string, { member: string; applied: number; won: number; spend: number }>();
+  let hasSharedLanes = false;
   const roundSpend = new Map<string, number>();
   const heldTicketsById = new Map(scheduleEntries.map((entry) => [entry.id, entry.tickets]));
   let estimatedSpendYen = 0;
@@ -476,8 +495,21 @@ export function aggregateMiguriDashboard(
     const scheduledTickets = heldTicketsById.get(entry.id) ?? 0;
     categoryTickets.set(category, (categoryTickets.get(category) || 0) + scheduledTickets);
     categorySpend.set(category, (categorySpend.get(category) || 0) + spendYen);
-    memberTickets.set(entry.member, (memberTickets.get(entry.member) || 0) + scheduledTickets);
-    memberSpend.set(entry.member, (memberSpend.get(entry.member) || 0) + spendYen);
+    const members = laneMembers(entry);
+    if (members.length > 1) hasSharedLanes = true;
+    const counts = entryLotteryCounts(entry);
+    members.forEach((member, index) => {
+      // Split AFTER discounts and rescue deductions. Assign leftover yen in lane order.
+      const share = members.length === 1 ? spendYen
+        : Math.floor(spendYen / members.length) + Number(index < spendYen % members.length);
+      memberTickets.set(member, (memberTickets.get(member) || 0) + scheduledTickets);
+      const current = memberResults.get(member) ?? { member, applied: 0, won: 0, spend: 0 };
+      current.applied += counts.applied;
+      current.won += counts.won;
+      current.spend += share;
+      memberResults.set(member, current);
+      memberSpend.set(member, current.spend);
+    });
     if (spendYen > 0 && entry.applicationRound) {
       roundSpend.set(entry.applicationRound, (roundSpend.get(entry.applicationRound) || 0) + spendYen);
     }
@@ -537,6 +569,11 @@ export function aggregateMiguriDashboard(
   const totalApplied = eligibleResults.reduce((sum, entry) => sum + lotteryResultCounts(entry).applied, 0);
   const totalWon = eligibleResults.reduce((sum, entry) => sum + lotteryResultCounts(entry).won, 0);
   const totalLapsed = eligibleResults.reduce((sum, entry) => sum + Math.max(0, entry.lapsedTickets || 0), 0);
+  const totalHeld = eligibleResults.reduce((sum, entry) => sum + heldOf(entry), 0);
+  const unverifiedMusic = eligibleResults.reduce((sum, entry) => entry.source === 'fortunemusic'
+    ? sum + Math.max(0, lotteryResultCounts(entry).won - (entry.lapsedTickets || 0) - heldOf(entry)) : sum, 0);
+  const legacyMusic = eligibleResults.reduce((n, e) => e.source === 'fortunemusic' &&
+    !e.paidTickets && (e.spendYen ?? 0) > 0 ? n + Math.max(0, lotteryResultCounts(e).won - (e.lapsedTickets || 0)) : n, 0);
   const totalPaidSpendYen = Array.from(categorySpend.values()).reduce((sum, value) => sum + value, 0);
   const memberBreakdown = buildBreakdown(memberTickets, memberSpend);
   const categoryBreakdown = buildBreakdown(categoryTickets, categorySpend);
@@ -571,9 +608,12 @@ export function aggregateMiguriDashboard(
     unpricedWonTickets,
     totalApplied,
     totalWon,
+    totalHeld,
+    unverifiedMusic, legacyMusic,
+    memberTickets,
     totalLapsed,
     winRate: totalApplied > 0 ? totalWon / totalApplied : 0,
-    costPerWinYen: totalWon > 0 ? wonSpendYen / totalWon : 0,
+    costPerWinYen: totalHeld > 0 ? wonSpendYen / totalHeld : 0,
     topMember: topMember
       ? {
           name: topMember.label,
@@ -587,6 +627,8 @@ export function aggregateMiguriDashboard(
     nextStops,
     categoryBreakdown,
     memberBreakdown,
+    memberResults: [...memberResults.values()],
+    hasSharedLanes,
     spendTimeline: Array.from(roundSpend.entries())
       .map(([label, spendYen]) => ({ label, spendYen }))
       .sort((left, right) => left.label.localeCompare(right.label, 'ja'))
@@ -609,7 +651,7 @@ export function groupEntriesByDateAndSlot<T extends EntryLike>(entries: T[]) {
 
 type ReconciliableEntry = EntryLike & Partial<Pick<
   MiguriEntry,
-  'eventSlug' | 'source' | 'wonTickets' | 'lapsedTickets'
+  'eventSlug' | 'source' | 'wonTickets' | 'lapsedTickets' | 'paidTickets'
 >>;
 
 function reconciliationKey(entry: ReconciliableEntry) {
@@ -632,7 +674,7 @@ export function preferOfficialMusicEntries<T extends ReconciliableEntry>(entries
 export function prepareEntriesForCalendar<T extends ReconciliableEntry>(entries: T[]) {
   return preferOfficialMusicEntries(entries).flatMap((entry) => {
     if (entry.source !== 'fortunemusic') return [entry];
-    const heldTickets = Math.max(0, Number(entry.wonTickets || 0) - Number(entry.lapsedTickets || 0));
+    const heldTickets = heldOf(entry);
     if (heldTickets === 0) return [];
     return [{ ...entry, tickets: heldTickets } as T];
   });
@@ -741,7 +783,7 @@ export type MiguriRelease = { key: string; label: string; title: string };
 export type WinRatePoint = { applied: number; won: number };
 /** One result cell: a member's tickets in one 部 of one day, inside one release and one 类型/会场 section. */
 /** One result cell: a member's tickets in one 部 of one day, at one point (`release`) of one category (`section`). */
-export type WinRateCell = WinRatePoint & { release: string; section: string; date: string; slot: number; member: string };
+export type WinRateCell = WinRatePoint & { release: string; section: string; date: string; slot: number; member: string; members?: string[] };
 /** One x-axis point: a single, and for real-meet events one venue of it — 京都 第1部 and 東京 第1部 are separate lotteries. */
 export type WinRateRelease = MiguriRelease & { date: string; venue: string; single: string };
 /** Where 部 numbers compare: one category. Music 個別 第1部 and Meets リアミ 第1部 never share a column. */
@@ -751,7 +793,7 @@ export type WinRateTrend = {
   sections: WinRateSection[];
   cells: WinRateCell[];
 };
-export type WinRateTrendEntry = LotteryCountEntry & Pick<MiguriEntry, 'member' | 'date' | 'slot'>
+export type WinRateTrendEntry = LotteryCountEntry & Partial<Pick<MiguriEntry, 'source'>> & Pick<MiguriEntry, 'member' | 'date' | 'slot'>
   & Partial<Pick<MiguriEntry, 'eventSlug' | 'eventTitle' | 'group' | 'venue'>>;
 
 const SECTION_LABELS: Array<[NonNullable<MiguriEntry['category']>, string]> = [
@@ -819,8 +861,9 @@ export function buildMiguriWinRateTrend(entries: WinRateTrendEntry[]): WinRateTr
     sections.set(section.key, area);
     const slot = entry.slot > 0 ? entry.slot : 0;
     const key = [point.key, section.key, entry.date, slot, entry.member].join('\u0000');
+    const members = laneMembers(entry);
     const cell = cells.get(key)
-      || { release: point.key, section: section.key, date: entry.date || '', slot, member: entry.member, applied: 0, won: 0 };
+      || { ...(members.length > 1 ? { members } : {}), release: point.key, section: section.key, date: entry.date || '', slot, member: entry.member, applied: 0, won: 0 };
     cell.applied += counts.applied;
     cell.won += counts.won;
     cells.set(key, cell);
@@ -849,7 +892,7 @@ export type WinRatePivot<R, C> = {
 /** Every 中签率 view is this sum over cells: chart (member/部 × release), 单曲一览, 成员×部, 全日程 (date × 部). */
 export function pivotWinRate<R, C>(
   cells: WinRateCell[],
-  rowOf: (cell: WinRateCell) => R,
+  rowOf: (cell: WinRateCell) => R | R[],
   columnOf: (cell: WinRateCell) => C,
 ): WinRatePivot<R, C> {
   const sums = new Map<string, WinRatePoint>();
@@ -861,12 +904,15 @@ export function pivotWinRate<R, C>(
     sums.set(key, { applied: point.applied + cell.applied, won: point.won + cell.won });
   };
   for (const cell of cells) {
-    const row = rowOf(cell);
+    const keys = rowOf(cell);
     const column = columnOf(cell);
-    rows.set(row, true);
+    // Shared lanes contribute to each member row, but only once to column and grand totals.
+    for (const row of Array.isArray(keys) ? keys : [keys]) {
+      rows.set(row, true);
+      add(id('cell', row, column), cell);
+      add(id('row', row), cell);
+    }
     columns.set(column, true);
-    add(id('cell', row, column), cell);
-    add(id('row', row), cell);
     add(id('column', column), cell);
     add(id('total'), cell);
   }

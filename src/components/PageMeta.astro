@@ -1,0 +1,50 @@
+---
+import type { TranslationKey } from '@/i18n';
+import { publicPages } from '@/utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  titleKey?: TranslationKey;
+  descriptionKey?: TranslationKey;
+}
+
+const { title, description, titleKey, descriptionKey, image = '/images/sakamichi.jpg' } = Astro.props;
+const siteUrl = Astro.site || new URL('https://46log.com');
+// Cloudflare Pages serves directory indexes at URLs ending in a slash.
+const { pathname } = Astro.url;
+const path = pathname.endsWith('/') || pathname.endsWith('.html') ? pathname : pathname + '/';
+const canonicalURL = new URL(path, siteUrl);
+const privatePage = !publicPages.has(path);
+const ogImage = new URL(image, siteUrl).href;
+---
+<meta name="description" content={description} data-i18n-content={descriptionKey}>
+<meta name="theme-color" content="#742581">
+<meta name="robots" content={privatePage ? "noindex, follow, noimageindex" : "index, follow, noimageindex, max-snippet:-1"}>
+
+<title data-i18n={titleKey}>{title}</title>
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Favicons -->
+<link rel="icon" type="image/jpeg" href="/images/sakamichi.jpg">
+<link rel="apple-touch-icon" href="/images/sakamichi.jpg">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonicalURL}>
+<meta property="og:title" content={title} data-i18n-content={titleKey}>
+<meta property="og:description" content={description} data-i18n-content={descriptionKey}>
+<meta property="og:image" content={ogImage}>
+
+<meta property="og:site_name" content="46log · Sakamichi Tools">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title} data-i18n-content={titleKey}>
+<meta name="twitter:description" content={description} data-i18n-content={descriptionKey}>
+<meta name="twitter:image" content={ogImage}>
+
+{!privatePage && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': 'https://46log.com/#website', url: 'https://46log.com/', name: '46log', alternateName: 'Sakamichi Tools', description: '坂道系列非官方粉丝工具平台' },
+  { '@type': 'WebPage', '@id': canonicalURL.href + '#webpage', url: canonicalURL.href, name: title, description, isPartOf: { '@id': 'https://46log.com/#website' } }
+] }).replace(/</g, '\\u003c')} />}

@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { Copy, Download, ImageIcon, Share2, Shuffle, X } from "lucide-react";
+import MiguriSocialActions, { copyImage } from "./MiguriSocialActions";
+import { ReplayDialog } from "./ReplayDialog";
+import "./miguri-share-dialog.css";
+import { Check, Copy, Download, ImageIcon, Share2, Shuffle, X } from "lucide-react";
 import type { MiguriTranslate } from "@/i18n/miguri";
-import { getSakamichiHistory, type MiguriEntry } from "@/utils/auth-api";
+import type { MiguriEntry } from "@/utils/auth-api";
+import { loadLiveRecords } from "./miguri-lives";
 import { copyText, shareOrDownloadImage } from "../seichi/route-share";
 import { buildMiguriRecapCard, miguriRecapText, renderMiguriRecapImage } from "./miguri-recap";
 import {
-  MIGURI_SHARE_STYLES,
+  MIGURI_SHARE_STYLES, themeOf,
   miguriShareText,
   renderMiguriShareImage,
   type MiguriPeriod,
@@ -37,33 +41,14 @@ function download(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(href), 10_000);
 }
 
-/** Images can't be attached through a web post link, so the PNG goes on the clipboard for pasting into the composer. */
-async function copyImage(blob: Blob): Promise<boolean> {
-  try {
-    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 /** 'auto' (follows the group with the most wins) is part of the pool, so the default look stays one tap away. */
 const nextStyle = (except: MiguriShareStyle): MiguriShareStyle => {
   const pool = (["auto", ...MIGURI_SHARE_STYLES] as MiguriShareStyle[]).filter((id) => id !== except);
   return pool[Math.floor(Math.random() * pool.length)];
 };
 
-const chip = (on: boolean) =>
-  `min-h-10 rounded-full border px-4 text-xs font-semibold ${
-    on
-      ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-      : "border-[var(--border-primary)] text-[var(--text-secondary)]"
-  }`;
-const action =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border-primary)] px-3 text-xs font-bold text-[var(--text-primary)] hover:border-indigo-500/45 disabled:opacity-40";
-
 export default function MiguriShareDialog({ card, recapEntries, empty, years, period, onPeriod, tr, onClose }: Props) {
-  const [showSpend, setShowSpend] = useState(true);
+  const [showSpend, setShowSpend] = useState(false);
   const [style, setStyle] = useState<MiguriShareStyle>("auto");
   const [mode, setMode] = useState<"summary" | "recap">("summary");
   const [lives, setLives] = useState<{ records: Array<{ id: string; date: string; title: string }> | null } | null>(null);
@@ -73,7 +58,11 @@ export default function MiguriShareDialog({ card, recapEntries, empty, years, pe
     () => (year !== null && lives ? buildMiguriRecapCard({ entries: recapEntries, year, lives: lives.records }) : null),
     [recapEntries, year, lives],
   );
-  const [image, setImage] = useState<{ blob: Blob; url: string } | null>(null);
+  const source = recap ? recapCard : card;
+  const variant = [showSpend, style, recap, period].join("-");
+  const [rendered, setImage] = useState<{ blob: Blob; url: string; source: typeof source; variant: string } | null>(null);
+  const image = rendered?.source === source && rendered.variant === variant ? rendered : null;
+  const unavailable = recap ? !recapEntries.length : empty;
   const [failed, setFailed] = useState(false);
   const [status, setStatus] = useState("");
   const text = recap ? (recapCard ? miguriRecapText(recapCard) : "") : miguriShareText(card, showSpend);
@@ -83,16 +72,7 @@ export default function MiguriShareDialog({ card, recapEntries, empty, years, pe
   useEffect(() => {
     if (!recap || lives) return;
     let alive = true;
-    (async () => {
-      const records: Array<{ id: string; date: string; title: string }> = [];
-      for (let offset: number | null = 0, page = 0; offset !== null && page < 40; page += 1) {
-        const response = await getSakamichiHistory(offset);
-        if (!response.success || !response.data) return alive && setLives({ records: null });
-        records.push(...response.data.records);
-        offset = response.data.nextOffset;
-      }
-      if (alive) setLives({ records });
-    })().catch(() => alive && setLives({ records: null }));
+    loadLiveRecords().then((records) => alive && setLives({ records }));
     return () => {
       alive = false;
     };
@@ -102,27 +82,21 @@ export default function MiguriShareDialog({ card, recapEntries, empty, years, pe
     setImage(null);
     setFailed(false);
     setStatus("");
-    if (empty || (recap && !recapCard)) return;
+    if (unavailable || (recap && !recapCard)) return;
     let alive = true;
     let url = "";
     (recap && recapCard ? renderMiguriRecapImage(recapCard, style) : renderMiguriShareImage(card, showSpend, style))
       .then((blob) => {
         if (!alive) return;
         url = URL.createObjectURL(blob);
-        setImage({ blob, url });
+        setImage({ blob, url, source, variant });
       })
       .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [card, showSpend, style, empty, recap, recapCard]);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [card, showSpend, style, source, variant, unavailable, recap, recapCard]);
 
   const share = async () => {
     if (!image) return;
@@ -133,87 +107,69 @@ export default function MiguriShareDialog({ card, recapEntries, empty, years, pe
   const copyPicture = async () => {
     if (image) setStatus((await copyImage(image.blob)) ? tr("shareImageCopied") : tr("shareImageCopyFailed"));
   };
-  // Open the composer first (needs the click), then put the picture on the clipboard: paste it into the post box.
-  const post = async (url: string) => {
-    window.open(url, "_blank", "noopener,noreferrer");
-    if (image) setStatus((await copyImage(image.blob)) ? tr("sharePasteHint") : tr("shareImageCopyFailed"));
-  };
-
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/40 p-0 sm:items-center sm:p-4" onClick={onClose}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={tr("shareTitle")}
-        onClick={(event) => event.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-4 shadow-2xl sm:rounded-3xl sm:p-5"
-      >
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-bold text-[var(--text-primary)]">{tr("shareTitle")}</h2>
-          <button type="button" onClick={() => setStyle(nextStyle)} className={`${action} ml-auto min-h-10`}>
-            <Shuffle size={15} /> {tr("shareReroll")}
-          </button>
-          <button type="button" onClick={onClose} aria-label={tr("close")} className="grid h-10 w-10 place-items-center rounded-xl text-[var(--text-tertiary)] hover:bg-[var(--bg-secondary)]">
-            <X size={18} />
-          </button>
+    <ReplayDialog className="ms-dialog" label={tr("shareTitle")} onClose={onClose}>
+      <div className="ms-studio">
+        <header>
+          <h2>{tr("shareTitle")}</h2>
+          <select value={period} aria-label={tr("sharePeriod")}
+            onChange={e => onPeriod(e.target.value === "all" ? "all" : Number(e.target.value))}>
+            <option value="all">{tr("periodAll")}</option>
+            {years.map(y => <option key={y} value={y}>{tr("periodYear", { year: y })}</option>)}
+          </select>
+          <button type="button" onClick={onClose} aria-label={tr("close")}><X size={19} /></button>
+        </header>
+        <div className="ms-print">
+          {unavailable ? <p>{tr("shareEmpty")}</p>
+            : failed ? <p role="alert">{tr("shareFailed")}</p>
+            : image ? <img src={image.url} alt={text.split("\n").slice(0, 2).join(" ")} />
+            : <p role="status">{tr("shareMaking")}</p>}
         </div>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={tr("sharePeriod")}>
-          {(["all", ...years] as MiguriPeriod[]).map((value) => (
-            <button key={value} type="button" aria-pressed={period === value} onClick={() => onPeriod(value)} className={chip(period === value)}>
-              {value === "all" ? tr("periodAll") : tr("periodYear", { year: value })}
-            </button>
-          ))}
-        </div>
-        {year !== null ? (
-          <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={tr("shareModeSummary")}>
-            <button type="button" aria-pressed={mode === "summary"} onClick={() => setMode("summary")} className={chip(mode === "summary")}>{tr("shareModeSummary")}</button>
-            <button type="button" aria-pressed={mode === "recap"} onClick={() => setMode("recap")} className={chip(mode === "recap")}>{tr("shareModeRecap")}</button>
+        <div className="ms-settings">
+          {year !== null ? (
+            <div className="ms-modes" role="group" aria-label={tr("shareTitle")}>
+              <button type="button" aria-pressed={!recap} onClick={() => setMode("summary")}>{tr("shareModeSummary")}</button>
+              <button type="button" aria-pressed={recap} onClick={() => setMode("recap")}>{tr("shareModeRecap")}</button>
+            </div>
+          ) : <p>{tr("shareYearHint")}</p>}
+          <div className="ms-theme">
+            <strong>{tr("shareTheme")} · {style === "auto" ? tr("shareAuto") : style}</strong>
+            <button type="button" onClick={() => setStyle(nextStyle)}><Shuffle size={15} />{tr("shareReroll")}</button>
           </div>
-        ) : null}
-        {recap ? null : <label className="mt-3 flex min-h-10 items-center gap-2 text-sm text-[var(--text-secondary)]">
-          <input type="checkbox" checked={showSpend} onChange={(event) => setShowSpend(event.currentTarget.checked)} className="h-4 w-4 accent-indigo-600" />
-          {tr("shareShowSpend")}
-        </label>}
-
-        <div className="mt-3 grid aspect-[4/5] w-full place-items-center overflow-hidden rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-secondary)]">
-          {empty ? (
-            <p className="text-sm text-[var(--text-tertiary)]">{tr("shareEmpty")}</p>
-          ) : failed ? (
-            <p role="alert" className="text-sm text-rose-600">{tr("shareFailed")}</p>
-          ) : image ? (
-            <img src={image.url} alt={text.split("\n").slice(0, 2).join(" ")} className="h-full w-full object-contain" />
-          ) : (
-            <p className="text-sm text-[var(--text-tertiary)]" role="status">{tr("shareMaking")}</p>
-          )}
+          <div className="ms-swatches" role="group" aria-label={tr("shareTheme")}>
+            {(["auto", ...MIGURI_SHARE_STYLES] as const).map(id => {
+              const theme = themeOf(id, card);
+              const label = id === "auto" ? tr("shareAuto") : id;
+              const background = id === "auto" ? "conic-gradient(#eaa5be,#a6cfea,#b39bd0,#eaa5be)" : theme.acc;
+              return <button type="button" key={id} title={label} aria-label={label} aria-pressed={style === id} onClick={() => setStyle(id)}>
+                <span style={{ background, color: id === "auto" ? "#321431" : theme.onAcc }}>
+                  {style === id && <Check size={15} strokeWidth={3} />}
+                </span>
+              </button>;
+            })}
+          </div>
+          {recap ? <details><summary>{tr("shareRecapScope")}</summary><p>{tr("shareRecapNote")}</p></details>
+            : <label><input type="checkbox" checked={showSpend} onChange={e => setShowSpend(e.currentTarget.checked)} />{tr("shareShowSpend")}</label>}
+          {recap && lives && lives.records === null && <p role="status">{tr("shareRecapLiveFailed")}</p>}
         </div>
-
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <button type="button" onClick={share} disabled={!image} className={`${action} border-transparent bg-indigo-600 text-white hover:bg-indigo-700`}>
-            <Share2 size={15} /> {tr("shareImage")}
-          </button>
-          <button type="button" onClick={() => image && (download(image.blob, filename), setStatus(tr("shareSaved")))} disabled={!image} className={action}>
-            <Download size={15} /> {tr("shareSave")}
-          </button>
-          <button type="button" onClick={copy} disabled={empty} className={action}>
-            <Copy size={15} /> {tr("shareCopy")}
-          </button>
-          <button type="button" onClick={copyPicture} disabled={!image || !("ClipboardItem" in window)} className={action}>
-            <ImageIcon size={15} /> {tr("shareCopyImage")}
-          </button>
-          <button type="button" onClick={() => post(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`)} disabled={!image} className={action}>
-            {tr("shareX")}
-          </button>
-          <button type="button" onClick={() => post(`https://service.weibo.com/share/share.php?title=${encodeURIComponent(text)}`)} disabled={!image} className={action}>
-            {tr("shareWeibo")}
-          </button>
+        <div className="ms-share">
+          <div className="ms-primary">
+            <button type="button" onClick={share} disabled={!image}><Share2 size={16} />{tr("shareImage")}</button>
+            <button type="button" onClick={() => image && (download(image.blob, filename), setStatus(tr("shareSaved")))} disabled={!image}>
+              <Download size={16} />{tr("shareSave")}
+            </button>
+          </div>
+          <div className="ms-actions">
+            <button type="button" onClick={copyPicture} disabled={!image || typeof ClipboardItem === "undefined"}>
+              <ImageIcon size={15} />{tr("shareCopyImage")}
+            </button>
+            <button type="button" onClick={copy} disabled={unavailable || !text}><Copy size={15} />{tr("shareCopy")}</button>
+          </div>
+          <MiguriSocialActions image={image} link="https://46log.com/miguri/"
+            text={text.replace(/\nhttps:\/\/46log\.com\/miguri\/?$/, "")} filename={filename} onStatus={setStatus} />
+          <p role="status">{status || tr("shareHint")}</p>
         </div>
-        {status ? <p role="status" className="mt-2 text-xs font-semibold text-emerald-600">{status}</p> : null}
-        {recap ? <p className="mt-3 text-[11px] leading-5 text-[var(--text-tertiary)]">{tr("shareRecapNote")}</p> : null}
-        {recap && lives && lives.records === null ? <p role="status" className="mt-1 text-[11px] leading-5 text-amber-600">{tr("shareRecapLiveFailed")}</p> : null}
-        <p className="mt-3 text-[11px] leading-5 text-[var(--text-tertiary)]">{tr("shareNote")}</p>
-        <p className="mt-1 text-[11px] leading-5 text-[var(--text-tertiary)]">{tr("sharePrivacy")}</p>
       </div>
-    </div>
+    </ReplayDialog>
   );
 }

@@ -43,9 +43,14 @@ export function decodeRoute(param: string | null | undefined, maxStops = 12): Sh
   }
 }
 
-/** 現在のページ（= 地点キーが有効なデータセット）に対する共有 URL。他のクエリは持ち越さない。 */
+// A shared route and its room always belong to the map, even from a place permalink.
+export function mapPath(path: string): string {
+  return path.replace(/^\/seichi\/spot\/([a-z0-9-]+)-[a-f0-9]{16}\/?$/, '/seichi/$1/');
+}
+
+/** 地図の共有 URL。他のクエリは持ち越さない。 */
 export function buildShareUrl(origin: string, pathname: string, keys: string[], mode: ShareMode): string {
-  return `${origin}${pathname}?${ROUTE_PARAM}=${encodeRoute(keys, mode)}`;
+  return `${origin}${mapPath(pathname)}?${ROUTE_PARAM}=${encodeRoute(keys, mode)}`;
 }
 
 export const routeLetter = (index: number): string => (index < 26 ? String.fromCharCode(65 + index) : String(index + 1));
@@ -216,11 +221,12 @@ export async function renderRouteImage({ title = '巡礼ルート', mode, stops,
 }
 
 /** 共有シート → 失敗/非対応ならダウンロード。戻り値で実際に何が起きたかを返す。 */
-export async function shareOrDownloadImage(blob: Blob, opts: { filename: string; title: string; text: string }): Promise<'shared' | 'downloaded' | 'cancelled'> {
-  const file = new File([blob], opts.filename, { type: 'image/png' });
+/** Share sheet when the browser can share files, otherwise a download. `type` defaults to PNG (also used for the Replay MP4). */
+export async function shareOrDownloadImage(blob: Blob, opts: { filename: string; title: string; text: string; type?: string; url?: string }): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  const file = new File([blob], opts.filename, { type: opts.type ?? 'image/png' });
   if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: opts.title, text: opts.text });
+      await navigator.share({ files: [file], title: opts.title, text: opts.text, ...(opts.url ? { url: opts.url } : {}) });
       return 'shared';
     } catch (error) {
       if ((error as DOMException)?.name === 'AbortError') return 'cancelled';
