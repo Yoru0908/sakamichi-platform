@@ -52,10 +52,15 @@ const {
   <!-- Theme: prevent flash of wrong theme -->
   <script is:inline>
     (function() {
-      var t = localStorage.getItem('theme');
-      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
+      function applyTheme() {
+        var t = localStorage.getItem('theme');
+        var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
       }
+      applyTheme();
+      // ClientRouter replaces every <html> attribute on navigation and does not rerun this script,
+      // so the class must be put back after each swap (before the new page paints).
+      document.addEventListener('astro:after-swap', applyTheme);
     })();
   </script>
 

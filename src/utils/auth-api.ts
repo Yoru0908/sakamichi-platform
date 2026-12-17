@@ -587,16 +587,19 @@ export async function fetchMe(): Promise<ApiResponse<{ user: AuthUser }>> {
   return authFetch<{ user: AuthUser }>('/me');
 }
 
-export async function refreshToken(): Promise<boolean> {
-  try {
-    const res = await fetch(`${AUTH_BASE}/refresh`, {
-      method: 'POST',
-      credentials: 'include',
-    });
-    return res.ok;
-  } catch {
-    return false;
+// Refresh tokens are single-use (the server revokes the old one on rotation). Requests that hit 401 at the same
+// time must share one refresh call; otherwise the second call presents an already-revoked token, fails, and its
+// caller looks signed out until a full reload.
+let pendingRefresh: Promise<boolean> | null = null;
+
+export function refreshToken(): Promise<boolean> {
+  if (!pendingRefresh) {
+    // The timeout guarantees the shared promise settles, so one stalled connection cannot block every later refresh.
+    pendingRefresh = fetch(`${AUTH_BASE}/refresh`, { method: 'POST', credentials: 'include', signal: AbortSignal.timeout(10000) })
+      .then((res) => res.ok, () => false)
+      .finally(() => { pendingRefresh = null; });
   }
+  return pendingRefresh;
 }
 
 export async function verifyEmail(token: string): Promise<ApiResponse> {
