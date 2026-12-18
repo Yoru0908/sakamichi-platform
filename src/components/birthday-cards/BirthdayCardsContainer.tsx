@@ -11,6 +11,14 @@ interface Card {
   month?: string;
 }
 
+// A card after processedCards adds image, generation and birthday; this is what the grid renders and selects.
+interface ProcessedCard extends Card {
+  cleanName: string;
+  imageUrl: string;
+  generation: string;
+  birthday?: { month: number; day: number; string: string };
+}
+
 interface BirthdayCardsData {
   lastUpdate: string;
   source: string;
@@ -197,7 +205,7 @@ export default function BirthdayCardsContainer() {
   const [selectedMonth, setSelectedMonth] = useState<string>('');
   
   // 详情模态框状态
-  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
+  const [selectedCard, setSelectedCard] = useState<ProcessedCard | null>(null);
 
   // 获取数据
   useEffect(() => {
@@ -252,7 +260,7 @@ export default function BirthdayCardsContainer() {
   }, [selectedGroup, selectedGen]);
 
   // 预处理成员信息映射 (关联生日与期别)
-  const processedCards = useMemo(() => {
+  const processedCards = useMemo((): ProcessedCard[] => {
     if (!data?.cards) return [];
 
     return data.cards.map(card => {
