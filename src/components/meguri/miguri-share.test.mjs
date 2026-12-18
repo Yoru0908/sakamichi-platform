@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { aggregateMiguriDashboard } from './meguri-helpers.ts';
-import { buildMiguriShareCard, inMiguriPeriod, miguriShareText, miguriYears, resolveMiguriShareStyle } from './miguri-share.ts';
+import { buildMiguriShareCard, inMiguriPeriod, miguriShareText, miguriYears, pickReplayYear, replaySeasonYear, resolveMiguriShareStyle } from './miguri-share.ts';
 import { miguriMessages, miguriTranslator } from '../../i18n/miguri.ts';
 
 const music = (id, member, date, applied, won, extra = {}) => ({
@@ -102,4 +102,22 @@ test('style follows the group with the most 保有枚数; monthly series stops a
   assert.deepEqual(c.series.bars, [{ label: '3月', won: 3 }, { label: '4月', won: 0 }, { label: '5月', won: 10 }]);
   assert.equal(c.series.title, '月ごとの保有枚数');
   assert.equal(card('all', [...mixed, music('e', '山川宇衣', '2025-11-02', 2, 1, { group: 'sakurazaka' })]).series.title, '年ごとの保有枚数');
+});
+
+test('Replay defaults to the season year: December and the following January both open the ending year (JST)', () => {
+  assert.equal(replaySeasonYear(new Date('2026-12-18T03:00:00Z')), 2026);
+  assert.equal(replaySeasonYear(new Date('2027-01-20T03:00:00Z')), 2026);
+  assert.equal(replaySeasonYear(new Date('2026-11-30T14:59:00Z')), 2025); // 23:59 JST, still November
+  assert.equal(replaySeasonYear(new Date('2026-11-30T15:00:00Z')), 2026); // 00:00 JST on December 1
+  assert.equal(replaySeasonYear(new Date('2026-12-31T16:00:00Z')), 2026); // already January 2027 in JST
+
+  const december = new Date('2026-12-18T03:00:00Z');
+  // A January miguri applied for in December must not turn the default into 2027.
+  assert.equal(pickReplayYear('all', [2027, 2026, 2025], december), 2026);
+  assert.equal(pickReplayYear('all', [2027, 2025], december), 2025);
+  assert.equal(pickReplayYear('all', [2027], december), null);
+  assert.equal(pickReplayYear('all', [2027, 2026], new Date('2027-12-01T03:00:00Z')), 2027);
+  // A year picked by hand still plays, and a year without records does not.
+  assert.equal(pickReplayYear(2027, [2027, 2026], december), 2027);
+  assert.equal(pickReplayYear(2024, [2027, 2026], december), null);
 });

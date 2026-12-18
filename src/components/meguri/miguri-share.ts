@@ -16,6 +16,23 @@ export function miguriYears(entries: Array<Pick<MiguriEntry, 'date'>>): number[]
   return [...new Set(entries.map((entry) => yearOf(entry.date)).filter((year): year is number => year !== null))].sort((a, b) => b - a);
 }
 
+/**
+ * The year Replay opens for by default: December and every month up to the next November show the year that
+ * ended (or is ending) most recently, so 2026-12 and 2027-01 both show 2026. Records dated in a later year
+ * (a January miguri already applied for in December) must not move the default forward.
+ */
+export function replaySeasonYear(now = new Date()): number {
+  const jst = new Date(now.getTime() + 9 * 3600e3);
+  return jst.getUTCMonth() === 11 ? jst.getUTCFullYear() : jst.getUTCFullYear() - 1;
+}
+
+/** Replay year for the picked period: the picked year, or under 全期間 the newest year with records up to the season's year. */
+export function pickReplayYear(period: MiguriPeriod, yearsWithRecords: number[], now = new Date()): number | null {
+  if (period !== 'all') return yearsWithRecords.includes(period) ? period : null;
+  const season = replaySeasonYear(now);
+  return yearsWithRecords.find((year) => year <= season) ?? null;
+}
+
 /** One year by the miguri date (JST calendar date). Entries without a date only count under 'all'. */
 export function inMiguriPeriod<T extends Pick<MiguriEntry, 'date'>>(entries: T[], period: MiguriPeriod): T[] {
   return period === 'all' ? entries : entries.filter((entry) => yearOf(entry.date) === period);

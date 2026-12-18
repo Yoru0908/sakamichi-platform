@@ -40,6 +40,7 @@ import {
   buildMiguriShareCard,
   inMiguriPeriod,
   miguriYears,
+  pickReplayYear,
   type MiguriPeriod,
 } from "./miguri-share";
 import { useLanguage } from "@/i18n/use-language";
@@ -578,13 +579,13 @@ export default function MiguriDashboard({
   const [pickedPeriod, setPeriod] = useState<MiguriPeriod>("all");
   const period: MiguriPeriod = pickedPeriod !== "all" && !years.includes(pickedPeriod) ? "all" : pickedPeriod;
   const [sharing, setSharing] = useState(false);
-  // Replay plays one year: the picked one, or the newest year with records when 全期間 is selected.
+  // Replay plays one year: the picked one, or under 全期間 the season's year (2026-12 and 2027-01 both open 2026).
   const replayYears = useMemo(() => miguriYears(entries.filter((entry) =>
     isMiguriLotteryResult(entry) || (entry.category === "サイン会" && entry.status !== "planned"
       && entry.date <= new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" })
       && entryLotteryCounts(entry).won > (entry.lapsedTickets ?? 0))
   )), [entries]);
-  const replayYear = period === "all" ? replayYears[0] : replayYears.includes(period) ? period : null;
+  const replayYear = pickReplayYear(period, replayYears);
   const [replaying, setReplaying] = useState<"play" | "link" | null>(null);
   // 期间 applies before 组合 / 类型: the totals, ranking, trend and share card all count the same year.
   const periodEntries = useMemo(() => inMiguriPeriod(entries, period), [entries, period]);
