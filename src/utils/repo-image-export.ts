@@ -86,11 +86,10 @@ export async function exportRepoElementAsPng(root: HTMLElement, filename: string
     await inlineImages(root);
 
     // modern-screenshot 是 html-to-image 的改进版
-    // 修复了 Safari/WebKit 的 SVG foreignObject 图片解码问题
+    // 修复了 Safari/WebKit 的 SVG foreignObject 图片解码问题（features.fixSvgXmlDecode 默认开启）
     const dataUrl = await domToPng(root, {
       scale: EXPORT_PIXEL_RATIO,
       backgroundColor: '#ffffff',
-      fixSvgXmlDecode: true,
       onCloneEachNode: preserveBorderLayout,
     });
 

@@ -22,7 +22,7 @@ function App() {
   const [messages, setMessages] = useState(initial);
   const [template, setTemplate] = useState(0);
   const Template = [Meguri, Line, Oshi][template];
-  const data: RepoData = { memberId: 'test', memberName: 'Fixture', groupId: 'sakurazaka', groupName: '櫻坂46', memberImageUrl: photo, eventDate: '2026/9/15', eventType: 'ミーグリ', slotNumber: 1, ticketCount: 1, messages, tags: [] };
+  const data: RepoData = { memberId: 'test', memberName: 'Fixture', nickname: '', groupId: 'sakurazaka', groupName: '櫻坂46', memberImageUrl: photo, eventDate: '2026/9/15', eventType: 'ミーグリ', slotNumber: 1, ticketCount: 1, messages, tags: [] };
   return <>
     <ChatEditor messages={messages} onChange={setMessages} memberName="Fixture" groupColor="#f19db5" />
     <button id="reload" onClick={() => setMessages(JSON.parse(JSON.stringify(messages)))}>JSON reload</button>

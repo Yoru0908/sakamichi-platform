@@ -24,11 +24,12 @@ const GROUP_GENERATION_MAP: Record<string, Record<string, string>> = {
 };
 
 // Build from member-images.json at module init
-const images = (memberImagesData as { images: Record<string, MemberImageEntry> }).images;
+// JSON imports infer literal shapes (e.g. status: string); the shared entry type is the real contract.
+const images = (memberImagesData as unknown as { images: Record<string, MemberImageEntry> }).images;
 for (const [rawName, info] of Object.entries(images)) {
   if (!isActiveMemberEntry(info)) continue;
-  const slug = GROUP_SLUG_MAP[info.group];
-  if (!slug) continue;
+  const slug = info.group ? GROUP_SLUG_MAP[info.group] : undefined;
+  if (!slug || !info.generation) continue;
   const clean = rawName.replace(/[\s\u3000]+/g, '');
   if (!GROUP_GENERATION_MAP[slug][clean]) {
     GROUP_GENERATION_MAP[slug][clean] = info.generation;

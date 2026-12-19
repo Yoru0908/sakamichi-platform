@@ -45,7 +45,11 @@ export function withArchivedImages(html: string): string {
 }
 
 // For React <img onError>.
-export function nextImageCandidate(e: { currentTarget: HTMLImageElement }, originalUrl: string): void {
+// Typed structurally so this module also type-checks in Pages Functions (no DOM lib).
+export function nextImageCandidate(
+  e: { currentTarget: { getAttribute(name: string): string | null; src: string } },
+  originalUrl: string,
+): void {
   const img = e.currentTarget;
   const list = imageCandidates(originalUrl);
   const i = list.indexOf(img.getAttribute('src') || '');
@@ -98,9 +102,9 @@ export function mapGroupName(groupName: string): GroupKey {
 }
 
 export function getApiBaseUrl(): string {
-  if (typeof window === 'undefined') return API_BASE;
-  // Always use production API — local API requires explicit opt-in
-  return (window as any).__BLOG_API_BASE || API_BASE;
+  // Always use production API — local API requires explicit opt-in.
+  // globalThis is window in the browser; on the server the override is never set.
+  return (globalThis as { __BLOG_API_BASE?: string }).__BLOG_API_BASE || API_BASE;
 }
 
 /** Format blog date: "2025/10/19 22:45:00" → "2025.10.19 22:45" */

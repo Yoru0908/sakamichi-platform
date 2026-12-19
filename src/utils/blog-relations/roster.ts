@@ -11,11 +11,13 @@ export const normalizeName = (value: string) => value.normalize('NFKC').replace(
 const GENERATION_OVERRIDES: Record<string, string> = { '林瑠奈': '四期生', '松尾美佑': '四期生', '佐藤璃果': '四期生' };
 
 const byName = new Map<string, Member>();
-for (const [displayName, info] of Object.entries(source.images)) {
+// Not every entry has a generation (e.g. graduated members), so type the JSON explicitly.
+const images = (source as { images: Record<string, { group: string; generation?: string }> }).images;
+for (const [displayName, info] of Object.entries(images)) {
   const name = displayName.replace(/\s/g, '');
   const key = normalizeName(name);
   const group: Group = info.group.includes('乃木坂') ? 'nogizaka' : info.group.includes('日向坂') ? 'hinatazaka' : 'sakurazaka';
-  const member = byName.get(key) || { name, group, generation: GENERATION_OVERRIDES[name] || info.generation || '期别未知', aliases: [] };
+  const member: Member = byName.get(key) || { name, group, generation: GENERATION_OVERRIDES[name] || info.generation || '期别未知', aliases: [] };
   // Only explicit whitespace-separated names supply surname/given-name aliases.
   // Never guess the split of an unsegmented Japanese name.
   for (const part of displayName.trim().split(/\s+/)) {

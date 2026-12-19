@@ -5,7 +5,11 @@
     "**/*"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    "functions",
+    "workers",
+    "r2-video-worker",
+    "src_backup_20260314_163725"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",

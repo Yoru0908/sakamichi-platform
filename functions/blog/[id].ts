@@ -49,7 +49,7 @@ export const onRequest: PagesFunction = async ({ request, params, env, data:cont
   if (!isBlogId(id)) return missing();
   if (url.pathname !== blogPath(id)) {
     url.pathname = blogPath(id);
-    return Response.redirect(url, 308);
+    return Response.redirect(url.toString(), 308);
   }
   try {
     const item = await article(id, context.publicDirectory as string | undefined);
