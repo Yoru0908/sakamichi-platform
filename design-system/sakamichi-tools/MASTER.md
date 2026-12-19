@@ -463,7 +463,7 @@ Content below navbar: pt-16 to prevent overlap
 
 ### 5.1 Icon Library: Lucide
 
-- Use `lucide-astro` for Astro components
+- Use `@lucide/astro` for Astro components
 - Use `lucide-react` for React Islands
 - Standard size: `w-5 h-5` (20px) for UI, `w-4 h-4` (16px) for inline
 - Stroke width: 1.5 (default) for large icons, 2 for small icons

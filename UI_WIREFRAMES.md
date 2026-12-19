@@ -4,7 +4,7 @@
 > 所有页面共享统一导航、页脚和设计 Token。
 > 参考：`CONTENT_PLATFORM_ARCHITECTURE.md` v2、`design-system/sakamichi-tools/MASTER.md`（设计系统）
 >
-> **图标标注说明**：`[icon:Name]` 表示 Lucide 图标组件，实际实现时使用 `lucide-astro` / `lucide-react`。
+> **图标标注说明**：`[icon:Name]` 表示 Lucide 图标组件，实际实现时使用 `@lucide/astro` / `lucide-react`。
 > 完整图标映射表见 Design System MASTER.md 第 5.2 节。
 
 ---
