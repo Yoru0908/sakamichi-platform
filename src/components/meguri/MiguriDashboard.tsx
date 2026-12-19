@@ -36,6 +36,7 @@ import MiguriShareDialog from "./MiguriShareDialog";
 import { replayTranslator } from "@/i18n/miguri-replay";
 
 const MiguriReplay = lazy(() => import("./MiguriReplay"));
+import OrderCheckNotice from "./OrderCheckNotice";
 import {
   buildMiguriShareCard,
   inMiguriPeriod,
@@ -963,12 +964,7 @@ export default function MiguriDashboard({
                 )}
               </div>
             </div>
-            {dashboard.unverifiedMusic > 0 && (
-              <p className="text-xs leading-5 text-[var(--text-secondary)]">
-                {tr("musicUnverified", { n: dashboard.unverifiedMusic })}
-                {dashboard.legacyMusic > 0 && <span className="block">{tr("musicLegacy", { n: dashboard.legacyMusic, yen: (dashboard.legacyMusic*1200).toLocaleString("ja-JP") })}</span>}
-              </p>
-            )}
+            <OrderCheckNotice count={dashboard.unverifiedMusic} legacy={dashboard.legacyMusic} />
             {hasMeetsEntries ? (
               <div className="block border-t border-[var(--border-primary)] pt-4">
                 <span className="flex items-center justify-between gap-4 text-sm font-bold text-[var(--text-primary)]">

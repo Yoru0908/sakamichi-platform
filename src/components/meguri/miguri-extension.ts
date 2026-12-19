@@ -21,8 +21,43 @@ export type MiguriExtensionAutoState = {
   imported: number;
 };
 
+/** Music 订单核对 as the extension reports it (order-check-v1): a state and two counts, never order content. */
+export type MiguriOrderCheck = {
+  enabled: boolean;
+  last: { state: "checked" | "disabled"; orders: number; pages: number; at: string } | null;
+};
+
+export type MiguriOrderNotice = "legacy" | "off" | "pending" | "left";
+
+/**
+ * Which notice to show for unverified Music wins.
+ * legacy: no extension, or one that cannot report order checks → the plain text hint.
+ * off: order checks are not enabled → offer to open the extension options.
+ * pending: enabled, but no sync has read the order history yet → sync again.
+ * left: the order history was read and these wins still have no matching order.
+ */
+export function orderCheckNotice(orderCheck: MiguriOrderCheck | null): MiguriOrderNotice {
+  if (!orderCheck) return "legacy";
+  if (!orderCheck.enabled) return "off";
+  return orderCheck.last?.state === "checked" ? "left" : "pending";
+}
+
+function parseOrderCheck(value: unknown): MiguriOrderCheck | null {
+  if (!value || typeof value !== "object") return null;
+  const { enabled, last } = value as { enabled?: unknown; last?: Record<string, unknown> | null };
+  if (typeof enabled !== "boolean") return null;
+  const state = last?.state;
+  return {
+    enabled,
+    last: last && (state === "checked" || state === "disabled")
+      ? { state, orders: Number(last.orders) || 0, pages: Number(last.pages) || 0, at: typeof last.at === "string" ? last.at : "" }
+      : null,
+  };
+}
+
 export type MiguriExtensionEvent =
   | { type: "PONG"; version: string; appPay: boolean; shop: boolean }
+  | { type: "ORDER_CHECK"; orderCheck: MiguriOrderCheck }
   | { type: "SHOP_ERROR" }
   | { type: "APP_PAY_SAVED" }
   | { type: "STARTED"; syncSource: "fortunemusic" | "fortunemeets" }
@@ -48,6 +83,11 @@ export function requestMiguriExtensionResult() {
 
 export function acknowledgeMiguriExtensionResult(completedAt?: string) {
   post("ACK_RESULT", { completedAt: completedAt || "" });
+}
+
+/** Opens the extension's own options page (needs a user click). The permission is granted there, never from this page. */
+export function openMiguriExtensionOptions() {
+  post("OPEN_OPTIONS");
 }
 
 export function startShop(shop: string, lang: string) {
@@ -89,6 +129,9 @@ export function subscribeMiguriExtension(
     if (message.type === "PONG" && typeof message.version === "string") {
       const capabilities = Array.isArray(message.capabilities) ? message.capabilities : [];
       listener({ type: "PONG", version: message.version, appPay: capabilities.includes("app-pay-v1"), shop: capabilities.includes("shop-v1") });
+    } else if (message.type === "ORDER_CHECK") {
+      const orderCheck = parseOrderCheck(message.orderCheck);
+      if (orderCheck) listener({ type: "ORDER_CHECK", orderCheck });
     } else if (message.type === "SHOP_ERROR") {
       listener({ type: "SHOP_ERROR" });
     } else if (message.type === "APP_PAY_SAVED") {
