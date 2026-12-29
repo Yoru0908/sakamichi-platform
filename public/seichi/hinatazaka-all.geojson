@@ -264638,13 +264638,13 @@
       },
       "properties": {
         "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0206cfe4470f0cf636fc",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:0206cfe4470f0cf636fc",
-        "name": "STUDIO FROD(5)",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:da103130243891edef26",
+        "name": "STUDIO FROD(4)",
         "category": "映画・ドラマ・TV番組・雑誌・新聞",
         "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
         "categoryColor": "#5BC2AE",
         "address": "",
-        "sceneTitle": "STUDIO FROD(5)",
+        "sceneTitle": "STUDIO FROD(4)",
         "sceneNote": "2024.02.14発売「週刊少年サンデー」2024年no.12正源司陽子ソログラビア撮影場所。",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -264673,7 +264673,66 @@
             "日向坂46",
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
-          "name": "STUDIO FROD(5)",
+          "name": "STUDIO FROD(4)",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.1946684,
+          34.4041105
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:812bb368efd64b6367f8",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:812bb368efd64b6367f8",
+        "name": "尾道駅前広場（なぎさの女神像付近）",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "尾道駅前広場（なぎさの女神像付近）",
+        "sceneNote": "2026.11.25配信「朝だ！生です旅サラダ」旅サラダプラスのロケスタート地点。（富田鈴花）https://www.youtube.com/watch?v=anjBMNLPpsA https://www.youtube.com/embed/anjBMNLPpsA",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "https://img.youtube.com/vi/anjBMNLPpsA/hqdefault.jpg",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhxZ9pShksH5c0-CqOKEnjlXWrs4Zi9WMi8zquCm7fDsf4x9jejNhtgxBgpls9UPQ8apyA3qkYagHoBMLN66LXAF9tjTXkKFt9Q5AQ0HTgmhb9IaL7_M2v9WjWj_uDI-Y_OErIfvGBn4RS95--MEBA343O61E5DLy6TexId-Fo7v8ICXi1IYFOuol_Dv91JcEdHV_KCkYDGvVlvPfhzBmPOogn37a4WiiabqLI4XjPhsVPzXztPWe5Hhpk%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiaRGlNOkgMTIgfPa7-u57_4VmnUpBLOmKu4HoXhHEhG86Fx0SpZRL0VD7himm3lDtBCDn50bEQMWMBmLuwr1zrEU5BDJbb7F0fuVs-Yjqp4g6hAK9OqaTu8uIE8fEhGFgwmMRssTOGxgD1EzVZ98noWRQVbu86-0sLg2u45cm8s4GiEbw8vXwOb2KnrZfC7DbJAeERsZu9oGqS8Bqc7ComYxSxcnxZmWi1A9OkKvhFC48DWnPmNskozMw%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZi2mxDgoQt0rHAWKx35a5jCFh7PNSwjslbmQksvjIF3tUo1jVu5Wiw8O8a8BPzB6VnVqB4goSbODpDNDTbp5hrgu33gz42q6ErnCgABB_8dONcunM2kKA7Y_weeiBnLru6nNGl32VvmezKNDdqqSyKiPB5T8tq5NXgumhz0rpPQoQr5LP0S0ODSsFC_WJKYHDn4WnZbUhXLldU8oF0fyCu5g3rTyAtF5SkAWBeHnvROLGIPJgPL6ytiHos%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZitFnHP_Q4mXLnv6VSxcCYvcwpoXPFFGuJtsmHjZsvAhHpUIRge6P3LK2uDHVaXoGw5i4IWkf5GD2N4GAcMlcuiLPTdURD_NXNjXmup6fjw6tBECdwUDhyyQJ599N0bSjMJzDosvWu-vlzSgOJkiskHMOGzSx6ouMzZPzQh37HQ52_elQX9ncSi3tsxi2Dr82sMPmk2fBFDYvs_0JnxMoqWaCVi8JPaIaQs8fBnbYONtBiIiuJhQeO6wJE%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "尾道駅前広場（なぎさの女神像付近）",
           "group": "日向坂46"
         },
         "classification": {
