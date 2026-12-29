@@ -251084,6 +251084,61 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.8315618,
+          35.6519256
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:3e6123f8f96da3db6037",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:3e6123f8f96da3db6037",
+        "name": "マリーナ&グリル",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "マリーナ&グリル",
+        "sceneNote": "2026.09.06 O.A.「有吉ぃぃeeeee!!」#356で正源司陽子が訪れた場所 https://x.com/ariyoshieeeee/status/2096599550278385839",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4F0kl14bMhzLh5alu-Nrxm52gDZh_OseuGnEYKzyCciHpUcsDzJ0NdCKC-PQUzhNJZz5PipaKCZVlqJsbDFIbaszdq8f83P4BTBas2ZswQ03K-jUwqXdkF47tOsYb2JS-OgkK7WdOZvfGcieBrw4r_lN_7T2ZdF4je5_7SAau2vs2aWZp0fFMLfnO8gR_w7U1MPm9CC75eupk7Es0UXPq7ec8owvRefgZDiwMbM6bxV5HVE5PR627Uai0%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "マリーナ&グリル",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.154085,
           35.2508283
         ]
@@ -251673,61 +251728,6 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "フラワーカフェ ロザージュ",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.8315618,
-          35.6519256
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:3e6123f8f96da3db6037",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:3e6123f8f96da3db6037",
-        "name": "マリーナ&グリル",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "マリーナ&グリル",
-        "sceneNote": "正源司陽子が有吉ぃぃeeeeeで訪れた場所 https://x.com/ariyoshieeeee/status/2096599550278385839",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR4F0kl14bMhzLh5alu-Nrxm52gDZh_OseuGnEYKzyCciHpUcsDzJ0NdCKC-PQUzhNJZz5PipaKCZVlqJsbDFIbaszdq8f83P4BTBas2ZswQ03K-jUwqXdkF47tOsYb2JS-OgkK7WdOZvfGcieBrw4r_lN_7T2ZdF4je5_7SAau2vs2aWZp0fFMLfnO8gR_w7U1MPm9CC75eupk7Es0UXPq7ec8owvRefgZDiwMbM6bxV5HVE5PR627Uai0%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "マリーナ&グリル",
           "group": "日向坂46"
         },
         "classification": {
@@ -264733,6 +264733,67 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "尾道駅前広場（なぎさの女神像付近）",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8356101,
+          35.6506246
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:67e13410589a1e6b41e2",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:67e13410589a1e6b41e2",
+        "name": "東京夢の島マリーナ第3/4駐車場",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "東京夢の島マリーナ第3/4駐車場",
+        "sceneNote": "2026.12.25 O.A.「富田鈴花のクルマで話そ。」ロケスタート地点。https://abema.tv/video/title/221-367?s=221-367_s1&eg=221-367_eg0",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiJ294mPa_uKRKkqDnoZ3CoUthFDtRREsqssuTjHr2ZlHIl8k8h_s4-SOp2BvWqLjsQcedVFkZ_0rN2CW6_zU6AOvVBmAXi5utd10Kx8c5j6ozZgN-ycZRa1pldWOrXXZjr30-5hqX2qIZ3hEf2kvdtDtQJUjWORyWSm0juJQEr1YQ4rU94OcvXaUxWLe5CFM1zLoDUgeG8-SkZD3f88bNDTsiuPusBenFf19CehIUu4RbenapH_kFcSKM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgNWt1mMIGnNaA8IeNXzx0TpfYVG4KXXlZPHHq6InHBFh__4T5GmBU3gXAs_JP-DtzMGjTNE0_z-UwNx_kPqb2ZTLQ4iBRHT-OoVliWOxH1wMr6K3q91yZFwO-XDmXrl8sAilOfkhKEXs47N4sdS8xYRXebs0VH2Jf11EP0wkqUCWTbOAa_8C-3gnfvVakWCQfI5EeyVEd8AVxExRBpB9Py_rrk6o2FjMGCNWK0cBpR_obDMHCSwbCwiAI%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgv5xv6PoKTYUfTkbPCocK00xR98MLnnf58Y6gT4-S9czomh0lQjhzzJfGlWsEL-nSYEqC5ZCGlXdS3bZjjQf4stRNZJFlR8yT3SvKH13MwbPzqIFKncwO4H5hBLFOjvdIj0aGV0I9n7uWxzRA9lNCQ3CMOYNHW4LvBoA6uIS7MIDoUO3vfNX6roJUZMWCx83FPUvWjM4P_CnsKQ_yYCDotj3H3qMtj9QX9YZcW1cxHnUCmXruljS6er1c%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZiV1FBNCqPEPIJXDiRy_3xpCKVz8BHafxy5053rpMN6U08HHXPYohNjiORgvF55h6t5pcEKSYKLSM1JlWUKdiGArMjaPWn9i1WWYBUbMnDnYu_qKpjZ8ucs3y5ma9qGCkyA3yuTbdg0P_5S_LTeRpilk03LUT3raIM22exBy-eCe8U3u0SDKPh-DC5YsqUThExUo7YV_R1JZC9w0vX1LwHVofzKrpvMyY-riD2_J62kOYlOGlNkJCpnwBo%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgfgiiyf0unLVFOwD3L1sVRKWqgzhthcH9ilhv9r9E6k9ISSIFrd_5E3-WKFImBUbhGlDrHopVX52LWkdiVwYWbK-ZCI41urycrLI_R-N80C7NLI53REL7OPvqdToET8B7zh8jVOKw51SSELM9h-hpDnMObLYeSwJCORNNhdsS6wH8c0KyuCiRFkP7fOlZmZ1VA4fdyrRPambi3OeJzwE41cv8dfoFYWdr1UqtE2Eis1y8T9mOvIW1v85I%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjACdo44tvTOTL114A7ZbDdwpp1knryGuyB-Z5rqOEvAWdswX528LAdfd1gSaDhcqPaaOoM3ROpevj7tSQttQf_esoPSYrLlzoulTwEKgHb9KTIqbiyzJrDjTKADeRS2m6PirmicDO_74mqqrOOunvk0_8Si38_e50IlurjarQQTsNBloFKqbin9ztJD6KupUbv8AninJJxIn-db4qpgIx0-ZEjI1qUk6QlyZf6k5SQGl_ucVf7E-G-f0g%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgrCuGU1s8g0NMHT8r69yF9_GHq3sVkv817VCEUgeuGevvDFWDPAMHO8ph1pVDPW3APp9eTZDcpP0F0PtWeEH9YU5YimCM5an_45UoXlytzryd2CZmUAxH0UeGbCYIJXGQCU92gbIMIpDMm6-JmC4UDdk6jgwJLyHv5NXelg9zNbHTBrvh173_vLZ4bVHQPhQWeRwkXIgGR3IMuUaAW92UZ3LWUkkkQIit3uBfVHPuz8ZPEcEwkRZfzKr8%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "東京夢の島マリーナ第3/4駐車場",
           "group": "日向坂46"
         },
         "classification": {
