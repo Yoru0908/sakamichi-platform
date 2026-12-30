@@ -264949,7 +264949,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "Honda Cars 東京中央 桜新町店",
-        "sceneNote": "2026.10.31「向井長田のくるま温泉ちゃんねる」で丹生明里が訪れた自動車ディーラー。",
+        "sceneNote": "2026.08.08 O.A.「向井長田のくるま温泉ちゃんねる」で丹生明里が訪れた自動車ディーラー。",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -265040,6 +265040,176 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "両国テラス",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7485718,
+          35.6230405
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:f60117a8cdbb2b67770d",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:f60117a8cdbb2b67770d",
+        "name": "炭火×薪火×レストラン RIDE",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "炭火×薪火×レストラン RIDE",
+        "sceneNote": "2026.12.28 O.A.「ZIP!」グルメキテルネ！で佐々木美玲が訪れたお店。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhqdwGv5I8Dbf9ra2fuXmhlCJxJ3XQb68cKn51QTv4mEDkXt4cBqsXtzoJ5JIkw6b0LHVLg4gF6sBG0mTaKLiDzS_BZWjmQn4J_1l_MegF8uF6VMY6sF49DATB84Zyb4YFXa0bj4ex4CIPPCnkfVxxGol7juA5jc3DmbkHCC1-uaUdIQDdkbt8Ncl7v2a4MVKdP0yitLsl4xrwO4WAJ-2qG9GkF4jl9hJx6yMG3Ob6SFAaYGx298tfUCK0%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZifHsAD8WAvyLEJ5QN9gtPcExDyjJtCp0h-TQuHsFlUjjGjNL9Ul3FOIs3qyj42YAZIrbkEC0okLW9fqvqkLf2ykaDMepbLLgol7tD1uUWSPeDoi3jGjB2pTFMd-aDxxtcnhJiRzyg4Os8G89s5uTbPtJZvMK7u_7EeBxUND1-GFFToTCwL3hnrZsAvfv8YRUIpvJlFTjLVFXJtseI1PYxwtgBYVh4hFV6gNMzAWN04V0DCDDXpArCkoik%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZj5HVz2LKjriBcxtKqri5UUM-17tXWxYzLRGQ79ZC23huiEzoC9WrWQ9MeTP8lZnQJbj9O0Fp2e78CIL4aEGkkXU9AJtgDWBg0DFbbNcuWboMDxVsPZ58mIYFVVHJw1lot7QY2KRYGMIE1MgHV058mE0qks2EIWW1qhWFafJs8lsgajAUQWCRvSCPU3Vr2sgRhr-YDDdlBhe4qqoLGqbJMvSury03W1AaHLjFSgzKG9ekc-v_tSZL8qiU4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgxZnVa0hptJZPBMebHZ6GC6V3zx9V08gZfqo9epbR97miHxeVjCTtoi2r9pS4wwKDM_PUQDOjLQgVcGU4NGFITZ_V7SzEM9iVErIukwV3OfIBxoPnhFvm7DoynoaJeGeGmvNb-bB5xM98CoBhZBqwdmcAVkJn1oxDO-ZmiptT1JJf4s_SX5b-NEDIOV2tzsKFSrAA6p_Ce4QSfgqqm7j-ZhisjMKrTtJXu2-a69Qnm_7d3nhT3XU5WeOU%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "炭火×薪火×レストラン RIDE",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7981041,
+          35.701461
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:ea403e6bb629a4e7b1a8",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:ea403e6bb629a4e7b1a8",
+        "name": "ボンズハウス",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "ボンズハウス",
+        "sceneNote": "2026.12.28 O.A.「ZIP!」グルメキテルネ！で佐々木美玲が訪れたお店。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhH9vU5LKjjlYz6XSqKuvGlKBcPNAYW1kUgIoRTvg8_wfErByI7VQiuz-VensohNR7_zAoeA0suvtxWWrtw-rKFCZQPcX9YUYenDnJtwqaXjWjEtEs0dpOxL2blY8fGUk4L1__ZApASG8CnvpMzU-YhdScORHnVqUn0MLBx3mBkFNF9YUuDKTgO3YfHWD1Vo1v0POHsEZTDTLUBWaScblYnSE85y43XhP1VL84HHNqcMS9bSfC3PgvtxYs%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgTbew4bXKOpWKoYcLhaX4hTFJn5vqWr0nuClKeiK0anUyLqx2zT-78TixKyaNfFNfmdeLgVgcw3Iu2IS8zz0FvCUct5clVZAuUHuR1ncmg5S5ptEoN5mvdecI-PKzG6f1WdtjXyx65Bd8YRSazuPnB4l33eb3R3L9F-CYwkCIMxl3qlwUmlixrB-iVo7b70RTBTT7AahGGNK7xMo8rsL-4o8c1e7PQRs1f04ithsjLC9QzbBzJtYPd4O4%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgCZvjyVp_9krSybE7dNX4sZFfPdW2aKry2rS-FDWpMZOgHbK-KQnQiAVmtzoMgl8UxjNyV3dq3XTMYj-SWL20E0EfH0BnykjHAom9AjR9RShk1Yg2eNQlDnFrmye-lEMELXy2H0L0AwLWugunDVtgZvcRaw5PVm743_HOuYOPCfqpOb-LLkNRDcieBI3oq4722IvxMRSEC3GT-o3szWoD9f26--os3NHo_nabo83XHKc-aCozozkq_110%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZjoQy8a0Zc3Vvp-yLhb9HAr2CYn_7wUNR6-BvbVbwFnL7ooeeIFPoTHcWApO-wBFzNYjaenp66EkZJhwdCv6PXj4VO2PkYsm-5EQRUvOEDAFIJZQpUEleyCCkHvnP_Qpco7GTvXiterVGOEMyK1fFh3BRExR69PhF2VTo_So7SHynzvCMYLEssBv8UAe9LIQb-a7qCE-lzTeobM7qp8PTvzlFIrA6XOnMM6SCLrPrgIndu7iKbRc4bR7h8%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZhhLVUJ1AONzZj8bG9TetPC7ZXWf3K_l8DLtHFik6NWTPMpRiBpAFpXwPYVThXHaSbR458_zsNq1cDh28SPsfjEgq31uK7PprPH1A_shyosqKAsZ9Aw5KSUDRc5cMSHDPQZnvoKNfslw-3fHkXX3m7QZS1tc00gSnaYC7Vua5A_7prgJpDbndVjKtXX_SmNmyTNmPHshQSI1UM-8C6qWHSPYOUPIM0QdrnvBosuujzYDvfLy01WuVqCo9c%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "ボンズハウス",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7277857,
+          35.6616095
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:f296ecabec14fb28a72a",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:f296ecabec14fb28a72a",
+        "name": "ゴリゴリバーガータップルーム",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "ゴリゴリバーガータップルーム",
+        "sceneNote": "2026.12.06 O.A.「有吉ぃぃeeeee!!」で加藤史帆が訪れたハンバーガー屋さん。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "ゴリゴリバーガータップルーム",
           "group": "日向坂46"
         },
         "classification": {
