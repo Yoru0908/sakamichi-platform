@@ -178085,7 +178085,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "JR東日本 軽井沢駅(北口)",
-        "sceneNote": "齊藤京子が出演した「ざわつく！路線バスの旅」2024.8.9O.A.のロケスタート地点。",
+        "sceneNote": "2024.08.09 O.A.「ざわつく！路線バスの旅」のロケスタート地点。(齊藤京子)",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -178142,7 +178142,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "ガトゥ デ クロシェット前の歩道",
-        "sceneNote": "2024.8.9 O.A.「ざわつく！路線バスの旅」で齊藤京子がかき氷とラーメン愛を熱弁したポイント。",
+        "sceneNote": "2024.08.09 O.A.「ざわつく！路線バスの旅」で齊藤京子がかき氷とラーメン愛を熱弁したポイント。",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -178198,7 +178198,7 @@
         "categoryColor": "#5BC2AE",
         "address": "",
         "sceneTitle": "APPLE PIE lab 軽井沢",
-        "sceneNote": "2024.8.9 O.A.「ざわつく！路線バスの旅」で齊藤京子が訪れたお店。",
+        "sceneNote": "2024.08.09 O.A.「ざわつく！路線バスの旅」で齊藤京子が訪れたお店。",
         "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
         "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
         "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
@@ -178226,6 +178226,64 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "APPLE PIE lab 軽井沢",
+          "group": "日向坂46"
+        },
+        "classification": {
+          "category": "映画・ドラマ・TV番組・雑誌・新聞",
+          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.6343436,
+          36.3572605
+        ]
+      },
+      "properties": {
+        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:a9e27efd8a70fa2f3c8f",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:a9e27efd8a70fa2f3c8f",
+        "name": "らくやき 陶画堂",
+        "category": "映画・ドラマ・TV番組・雑誌・新聞",
+        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
+        "categoryColor": "#5BC2AE",
+        "address": "",
+        "sceneTitle": "らくやき 陶画堂",
+        "sceneNote": "2024.08.09 O.A.「ざわつく！路線バスの旅」で齊藤京子たちが楽焼きの絵付けをしたお店。",
+        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+        "tags": [
+          "日向坂46",
+          "映画・ドラマ・TV番組・雑誌・新聞"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7egSw41l5r4Xd3MgLvFSs33zWO_pp9H3bezLU4vR6xku82BC_IuXBQMP_2i0tXQl3up4VWaoXqywuBuXde2F9M2fVjIFcJanPVuaM8JIQfM6uBbxjF1VocJTRPqaGefCCvWymOiOhHhN_v2jWi-WiRCf8CpV4HNxn78CeXruL4sLx8On8hwmom_8ueGlLg7iQJfcxkrW9wdNIkSIT4rke5rLpe90ZhRiCNQfITRaAookB7Aww00mDiOGg%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5LZygaItez4CWyCXQQdnRa32fHDRi8uslw_ylL5Pnd1P5IjaQSPk3Vx0PW3MG4WrnX-k6blolSd55KQFTAcegqwuJ3S9xnaM-0qihZDme7NgI6Hx5xF-iAPeuobbMrPr1nz1GiE0wdVYzje9eIw9EADpRPM6GZ77Lk32Z30CThyxtyEeFPJzignoE2KDES5CD33-YirTesdpRFG6zeMdTP0R0FiHgwDv_GWosm4AntWTxSLizsx8QS5AU%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR76NAv8l0Og6AW2lHRXHdoU39bo94r4b52SstRdl3Gx8JC7ssqTdhjfZH5BY2_6pd_WJnNInB2En3NyG0_6fo5wa_kKo1-0OAcpuLrf4PKvT4mDwVXdSVTYQsOtH8NsDZSPU6Lt5SdbcnjfZuubft5DVq3kmwmmSyzz6N9wrNjrxdtH5Xxga4-vMO7tw98P3RQUgcCm4jI7MzT2BjmAfXbPZY-3v2_ulBDtZ0MNml8HTDNTKRrW1CDSfAM%3Ffife%3Ds16383",
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5dpoX3Rsd97OlJZmHNkGmR0eH0j1ZXDAYXmD9US3ou7bbf0T3uxJM300sb8ln5Ofhnu5hAUrqT4LoAuYv44JfX6dd0-CBUKfjCCP1ZEvh4TvLgyzjlbrk7iI261jpiNNPgLX-X-U4JETbRZbDjZCT1hXmDQQmxVLQKtZqrQocavnCDzJwYzckcGCXU0VdhSIXXbjghp0z-wBF9VHCK3S53eFVtWlchHv-64Ew2N9jut4ZdQkG4aQUHOpw%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "清水ひなた 日向坂46聖地マイマップ",
+          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
+          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
+          "tags": [
+            "日向坂46",
+            "映画・ドラマ・TV番組・雑誌・新聞"
+          ],
+          "name": "らくやき 陶画堂",
           "group": "日向坂46"
         },
         "classification": {
@@ -200484,7 +200542,7 @@
       },
       "properties": {
         "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:1ecf20e638cba33aa9f2",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:1ecf20e638cba33aa9f2:86aa2cc851",
+        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:1ecf20e638cba33aa9f2",
         "name": "浅草きんぎょ",
         "category": "映画・ドラマ・TV番組・雑誌・新聞",
         "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
@@ -222504,64 +222562,6 @@
             "映画・ドラマ・TV番組・雑誌・新聞"
           ],
           "name": "瓦割りカワラナ(1)",
-          "group": "日向坂46"
-        },
-        "classification": {
-          "category": "映画・ドラマ・TV番組・雑誌・新聞",
-          "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-          "method": "source-layer",
-          "status": "source"
-        },
-        "classificationCandidates": {
-          "members": [],
-          "projects": [],
-          "contentTypes": []
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.6343436,
-          36.3572605
-        ]
-      },
-      "properties": {
-        "id": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:a9e27efd8a70fa2f3c8f",
-        "sourceKey": "mymaps:14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ:a9e27efd8a70fa2f3c8f",
-        "name": "らくやき 陶画堂",
-        "category": "映画・ドラマ・TV番組・雑誌・新聞",
-        "subcategory": "映画・ドラマ・TV番組・雑誌・新聞",
-        "categoryColor": "#5BC2AE",
-        "address": "",
-        "sceneTitle": "らくやき 陶画堂",
-        "sceneNote": "2024.8.9 O.A.「ざわつく！路線バスの旅」で齊藤京子たちが楽焼きの絵付けをしたお店。",
-        "sourceLabel": "清水ひなた 日向坂46聖地マイマップ",
-        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-        "tags": [
-          "日向坂46",
-          "映画・ドラマ・TV番組・雑誌・新聞"
-        ],
-        "images": [
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR7egSw41l5r4Xd3MgLvFSs33zWO_pp9H3bezLU4vR6xku82BC_IuXBQMP_2i0tXQl3up4VWaoXqywuBuXde2F9M2fVjIFcJanPVuaM8JIQfM6uBbxjF1VocJTRPqaGefCCvWymOiOhHhN_v2jWi-WiRCf8CpV4HNxn78CeXruL4sLx8On8hwmom_8ueGlLg7iQJfcxkrW9wdNIkSIT4rke5rLpe90ZhRiCNQfITRaAookB7Aww00mDiOGg%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5LZygaItez4CWyCXQQdnRa32fHDRi8uslw_ylL5Pnd1P5IjaQSPk3Vx0PW3MG4WrnX-k6blolSd55KQFTAcegqwuJ3S9xnaM-0qihZDme7NgI6Hx5xF-iAPeuobbMrPr1nz1GiE0wdVYzje9eIw9EADpRPM6GZ77Lk32Z30CThyxtyEeFPJzignoE2KDES5CD33-YirTesdpRFG6zeMdTP0R0FiHgwDv_GWosm4AntWTxSLizsx8QS5AU%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR76NAv8l0Og6AW2lHRXHdoU39bo94r4b52SstRdl3Gx8JC7ssqTdhjfZH5BY2_6pd_WJnNInB2En3NyG0_6fo5wa_kKo1-0OAcpuLrf4PKvT4mDwVXdSVTYQsOtH8NsDZSPU6Lt5SdbcnjfZuubft5DVq3kmwmmSyzz6N9wrNjrxdtH5Xxga4-vMO7tw98P3RQUgcCm4jI7MzT2BjmAfXbPZY-3v2_ulBDtZ0MNml8HTDNTKRrW1CDSfAM%3Ffife%3Ds16383",
-          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3AAjQbR5dpoX3Rsd97OlJZmHNkGmR0eH0j1ZXDAYXmD9US3ou7bbf0T3uxJM300sb8ln5Ofhnu5hAUrqT4LoAuYv44JfX6dd0-CBUKfjCCP1ZEvh4TvLgyzjlbrk7iI261jpiNNPgLX-X-U4JETbRZbDjZCT1hXmDQQmxVLQKtZqrQocavnCDzJwYzckcGCXU0VdhSIXXbjghp0z-wBF9VHCK3S53eFVtWlchHv-64Ew2N9jut4ZdQkG4aQUHOpw%3Ffife%3Ds16383"
-        ],
-        "members": [],
-        "source": {
-          "provider": "清水ひなた 日向坂46聖地マイマップ",
-          "url": "https://www.google.com/maps/d/viewer?mid=14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "mapId": "14Otcijw10dc-Fyu1P-q-BygLgiLK2sQ",
-          "layer": "映画・ドラマ・TV番組・雑誌・新聞",
-          "tags": [
-            "日向坂46",
-            "映画・ドラマ・TV番組・雑誌・新聞"
-          ],
-          "name": "らくやき 陶画堂",
           "group": "日向坂46"
         },
         "classification": {
