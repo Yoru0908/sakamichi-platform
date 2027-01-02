@@ -3590,6 +3590,60 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          121.5138363,
+          25.0557105
+        ]
+      },
+      "properties": {
+        "id": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:951ae98c2bacfcf0b12c",
+        "sourceKey": "mymaps:16UuI7FsZ44eye0vxkXhEnBNu44I2NqE:951ae98c2bacfcf0b12c",
+        "name": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - LSY林三益旗艦店 彩妝刷具毛筆文墨",
+        "category": "2025&2026 Taipei",
+        "subcategory": "2025&2026 Taipei",
+        "categoryColor": "#3b82f6",
+        "address": "",
+        "sceneTitle": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - LSY林三益旗艦店 彩妝刷具毛筆文墨",
+        "sceneNote": "Note: NHK外景節目 書法！ URL: Tags: Comment:",
+        "sourceLabel": "FULL of Sakurazaka46 OVERSEA Map",
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+        "referenceUrl": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+        "tags": [
+          "海外",
+          "2025&2026 Taipei"
+        ],
+        "images": [
+          "/api/proxy-image?url=https%3A%2F%2Fmymaps.usercontent.google.com%2Fhostedimage%2Fm%2F%2A%2F3ABkJAZgn7-3i69ZfNLb1PLzNEdAHQ8L-gdS2fteo2c2KLudua54OLaEj1JyMYTFmop8NVTsxs7AHieMqjDUVENjCgkEzfGCI3ILQAGLtcyqPs-j7kwrYdLVJ94ezLsTcBYXWg3zK92Jad4Ti0yAD-xrTxW2wjteHpDyOLgbsDGj9wjy5gSxEp-GNncaDekw05V6DQiDoA5CQ4aKgnVEjOCylQNwpctk12E1LYOq7eFbVFWC6Ph30giYqpOlOVoA%3Ffife%3Ds16383"
+        ],
+        "members": [],
+        "source": {
+          "provider": "FULL of Sakurazaka46 OVERSEA Map",
+          "url": "https://www.google.com/maps/d/viewer?mid=16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+          "mapId": "16UuI7FsZ44eye0vxkXhEnBNu44I2NqE",
+          "layer": "2025&2026 Taipei",
+          "tags": [
+            "海外",
+            "2025&2026 Taipei"
+          ],
+          "name": "藤吉夏鈴 山下瞳月 的野美青 山崎天 - LSY林三益旗艦店 彩妝刷具毛筆文墨"
+        },
+        "classification": {
+          "category": "2025&2026 Taipei",
+          "subcategory": "2025&2026 Taipei",
+          "method": "source-layer",
+          "status": "source"
+        },
+        "classificationCandidates": {
+          "members": [],
+          "projects": [],
+          "contentTypes": []
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           114.0412819,
           22.3129666
         ]
